@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cast PapaStreams</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      background: #070707;
+      color: #fff;
+    }
+    .cast-panel {
+      width: min(96vw, 520px);
+      padding: 24px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+      text-align: center;
+    }
+    .cast-panel h1 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+    .cast-panel p {
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 18px;
+    }
+    .cast-panel button {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, #c850c0, #4158d0);
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .cast-panel button:active {
+      transform: scale(0.98);
+    }
+    .cast-panel audio {
+      width: 100%;
+      margin-top: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.03);
+    }
+  </style>
+</head>
+<body>
+  <div class="cast-panel">
+    <h1>Cast PapaStreams</h1>
+    <p>Use your browser's cast or remote playback menu to send the audio to a device. Tap "Start stream" first if autoplay is blocked.</p>
+    <button id="startCast">Start stream</button>
+    <audio id="castAudio" controls preload="none"></audio>
+  </div>
+  <script src="cast.js"></script>
+</body>
+</html>

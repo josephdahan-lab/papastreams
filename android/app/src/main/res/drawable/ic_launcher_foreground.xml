@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Gradient circle background -->
+    <path
+        android:fillColor="#C850C0"
+        android:pathData="M54,18 C54,18 72,36 72,54 C72,72 54,90 54,90 C54,90 36,72 36,54 C36,36 54,18 54,18 Z"/>
+    <!-- Music note -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54 28v46c-2.65-1.52-5.72-2.4-9-2.4C35.16 71.6 27 79.76 27 89.6s8.16 18 18 18 18-8.16 18-18V42h18V28H54z"
+        android:scaleX="0.5"
+        android:scaleY="0.5"
+        android:translateX="27"
+        android:translateY="27"/>
+</vector>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_dark">#FF0D0D0D</color>
+    <color name="card_bg">#FF1A1A2E</color>
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_muted">#99FFFFFF</color>
+    <color name="text_dim">#55FFFFFF</color>
+    <color name="accent">#FFC850C0</color>
+    <color name="accent2">#FF4158D0</color>
+    <color name="ic_launcher_background">#FF1A1A2E</color>
+</resources>

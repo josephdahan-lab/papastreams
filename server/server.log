@@ -1,0 +1,1408 @@
+
+> papastreams-server@1.0.0 start
+> node server.js
+
+Loaded 29670 songs from cache
+Loaded 29670 songs (shuffled)
+
+PapaStreams is live!
+  Web player  : http://localhost:3000
+  Audio stream : http://localhost:3000/stream
+
+  Library:
+    29670 songs
+    1947 artists
+    4283 albums
+    297.3 GB total
+
+ffmpeg error: ffmpeg version 6.1.1-3ubuntu5
+ffmpeg error: Copyright (c) 2000-2023 the FFmpeg developers
+  built with gcc 13 (Ubuntu 13.2.0-23ubuntu3)
+  configuration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared
+  libavutil      58. 29.100 / 58. 29.100
+  libavcodec     60. 31.102 / 60. 31.102
+  libavformat    60. 16.100 / 60. 16.100
+  libavdevice    60.  3.100 / 60.  3.100
+  libavfilter     9. 12.100 /  9. 12.100
+  libswscale      7.  5.100 /  7.  5.100
+  libswresample   4. 12.100 /  4. 12.100
+  libpostproc    57.  3.100 / 57.  3.100
+ffmpeg error: [mp3 @ 0x55ef08c25ec0] Estimating duration from bitrate, this may be inaccurate
+Input #0, mp3, from '/mnt/plex/Music/mp3/The strokes/Room on fire/2-Reptilia.mp3':
+  Metadata:
+    title           : Reptilia
+    iTunNORM        :  000008A5 0000090A 00001C35 00001F11 00030D57 00030D57 00006552 00006A02 00027145 00009C85
+    publisher       : RCA
+    genre           : Other
+    album           : Room on Fire
+    album_artist    : The Strokes
+    track           : 2
+    composer        : Julian Casablancas
+    artist          : The Strokes
+    date            : 2003
+    id3v2_priv.WM/MediaClassPrimaryID: \xbc}`\xd1#\xe3\xe2K\x86\xa1H\xa4*(D\x1e
+    id3v2_priv.WM/MediaClassSecondaryID: \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00
+    id3v2_priv.PeakValue: \x85v\x00\x00
+    id3v2_priv.AverageLevel: \xd9\x1a\x00\x00
+    id3v2_priv.WM/WMContentID: \xac\xee\x1c\xf4gi\x1aM\xb4\x8e#\x0c\xfeZt|
+    id3v2_priv.WM/UniqueFileIdentifier: A\x00M\x00G\x00a\x00_\x00i\x00d\x00=\x00R\x00 \x00 \x00 \x006\x005\x008\x007\x008\x000\x00;\x00A\x00M\x00G\x00p\x00_\x00i\x00d\x00=\x00P\x00 \x00 \x00 \x004\x007\x008\x002\x006\x000\x00;\x00A\x00M\x00G\x00t\x00_\x00i\x00d\x00=\x00T\x00 \x00 \x006\x006\x00
+    id3v2_priv.WM/WMCollectionID: ?\x08\xfd\x03}1\x5cK\xb1\xc2\xe0)\x95\xc3/a
+    id3v2_priv.WM/WMCollectionGroupID: ?\x08\xfd\x03}1\x5cK\xb1\xc2\xe0)\x95\xc3/a
+    id3v2_priv.WM/Provider: A\x00M\x00G\x00\x00\x00
+  Duration: 00:03:42.67, start: 0.000000, bitrate: 160 kb/s
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 160 kb/s
+  Stream #0:1: Video: mjpeg (Baseline), yuvj420p(pc, bt470bg/unknown/unknown), 299x300 [SAR 1:1 DAR 299:300], 90k tbr, 90k tbn (attached pic)
+    Metadata:
+      comment         : Cover (front)
+Stream mapping:
+  Stream #0:0 -> #0:0 (mp3 (mp3float) -> mp3 (libmp3lame))
+Press [q] to stop, [?] for help
+▶ Now playing: The Strokes – Reptilia
+ffmpeg error: Output #0, mp3, to 'pipe:1':
+  Metadata:
+    TIT2            : Reptilia
+    iTunNORM        :  000008A5 0000090A 00001C35 00001F11 00030D57 00030D57 00006552 00006A02 00027145 00009C85
+    TPUB            : RCA
+    TCON            : Other
+    TALB            : Room on Fire
+    TPE2            : The Strokes
+    TRCK            : 2
+    TCOM            : Julian Casablancas
+    TPE1            : The Strokes
+    TDRC            : 2003
+    id3v2_priv.WM/MediaClassPrimaryID: \xbc}`\xd1#\xe3\xe2K\x86\xa1H\xa4*(D\x1e
+    id3v2_priv.WM/MediaClassSecondaryID: \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00
+    id3v2_priv.PeakValue: \x85v\x00\x00
+    id3v2_priv.AverageLevel: \xd9\x1a\x00\x00
+    id3v2_priv.WM/WMContentID: \xac\xee\x1c\xf4gi\x1aM\xb4\x8e#\x0c\xfeZt|
+    id3v2_priv.WM/UniqueFileIdentifier: A\x00M\x00G\x00a\x00_\x00i\x00d\x00=\x00R\x00 \x00 \x00 \x006\x005\x008\x007\x008\x000\x00;\x00A\x00M\x00G\x00p\x00_\x00i\x00d\x00=\x00P\x00 \x00 \x00 \x004\x007\x008\x002\x006\x000\x00;\x00A\x00M\x00G\x00t\x00_\x00i\x00d\x00=\x00T\x00 \x00 \x006\x006\x00
+    id3v2_priv.WM/WMCollectionID: ?\x08\xfd\x03}1\x5cK\xb1\xc2\xe0)\x95\xc3/a
+    id3v2_priv.WM/WMCollectionGroupID: ?\x08\xfd\x03}1\x5cK\xb1\xc2\xe0)\x95\xc3/a
+    id3v2_priv.WM/Provider: A\x00M\x00G\x00\x00\x00
+    TSSE            : Lavf60.16.100
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 128 kb/s
+    Metadata:
+      encoder         : Lavc60.31.102 libmp3lame
+size=       0kB time=N/A bitrate=N/A speed=N/A
+ffmpeg error: size=     222kB time=00:00:14.13 bitrate= 128.4kbits/s speed=28.2x
+ffmpeg error: size=     504kB time=00:00:32.18 bitrate= 128.2kbits/s speed=32.1x
+ffmpeg error: size=     750kB time=00:00:47.96 bitrate= 128.1kbits/s speed=31.9x
+ffmpeg error: size=    1025kB time=00:01:05.54 bitrate= 128.1kbits/s speed=32.7x
+ffmpeg error: size=    1296kB time=00:01:22.88 bitrate= 128.1kbits/s speed=33.1x
+ffmpeg error: size=    1470kB time=00:01:34.01 bitrate= 128.1kbits/s speed=31.3x
+ffmpeg error: size=    1742kB time=00:01:51.46 bitrate= 128.1kbits/s speed=31.8x
+ffmpeg error: size=    1988kB time=00:02:07.19 bitrate= 128.0kbits/s speed=31.8x
+ffmpeg error: size=    2229kB time=00:02:22.68 bitrate= 128.0kbits/s speed=31.7x
+ffmpeg error: size=    2456kB time=00:02:37.15 bitrate= 128.0kbits/s speed=31.4x
+ffmpeg error: size=    2715kB time=00:02:53.68 bitrate= 128.0kbits/s speed=31.5x
+ffmpeg error: size=    2958kB time=00:03:09.28 bitrate= 128.0kbits/s speed=31.5x
+ffmpeg error: size=    3266kB time=00:03:29.00 bitrate= 128.0kbits/s speed=32.1x
+ffmpeg error: [out#0/mp3 @ 0x55ef08c3fa40] video:0kB audio:3480kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.022452%
+size=    3480kB time=00:03:42.64 bitrate= 128.1kbits/s speed=32.4x
+⏹ ffmpeg closed after 7.1s
+ffmpeg error: ffmpeg version 6.1.1-3ubuntu5
+ffmpeg error: Copyright (c) 2000-2023 the FFmpeg developers
+  built with gcc 13 (Ubuntu 13.2.0-23ubuntu3)
+  configuration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared
+  libavutil      58. 29.100 / 58. 29.100
+  libavcodec     60. 31.102 / 60. 31.102
+  libavformat    60. 16.100 / 60. 16.100
+  libavdevice    60.  3.100 / 60.  3.100
+  libavfilter     9. 12.100 /  9. 12.100
+  libswscale      7.  5.100 /  7.  5.100
+  libswresample   4. 12.100 /  4. 12.100
+  libpostproc    57.  3.100 / 57.  3.100
+ffmpeg error: [mp3 @ 0x5c7a4e455ec0]
+ffmpeg error: Estimating duration from bitrate, this may be inaccurate
+ffmpeg error: Input #0, mp3, from '/mnt/plex/Music/mp3/Carole Fredericks/1996 - Springfield/13 - So I Pray.mp3':
+ffmpeg error: Metadata:
+ffmpeg error: title           :
+ffmpeg error: So I Pray
+ffmpeg error: track           :
+ffmpeg error: 13/14
+ffmpeg error: artist          :
+ffmpeg error: Carole Fredericks
+ffmpeg error: album           :
+ffmpeg error: Springfield
+ffmpeg error: comment         :
+ffmpeg error: 000013A5 000013A8 000046E0 0000475C 0002E647 0002E647 00008000 00008000 00009C85 00024A35
+ffmpeg error: publisher       :
+ffmpeg error: CDF Music Legacy, LLC
+ffmpeg error: album_artist    :
+ffmpeg error: Carole Fredericks
+ffmpeg error: genre           :
+ffmpeg error: Blues
+ffmpeg error: date            :
+ffmpeg error: 1996
+ffmpeg error: id3v2_priv.WM/MediaClassSecondaryID:
+ffmpeg error: \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00
+ffmpeg error: id3v2_priv.WM/MediaClassPrimaryID:
+ffmpeg error: \xbc}`\xd1#\xe3\xe2K\x86\xa1H\xa4*(D\x1e
+ffmpeg error: id3v2_priv.WM/Provider: A\x00M\x00G\x00\x00\x00
+    id3v2_priv.WM/WMContentID: 5\xa0]\x8d{$\xaeJ\x9a\xa8\xe0|\xdb'\xfeL
+    id3v2_priv.WM/WMCollectionID: V\xf32\xb9rZLM\xbedt\x14C?\x88\x1f
+    id3v2_priv.WM/WMCollectionGroupID: V\xf32\xb9rZLM\xbedt\x14C?\x88\x1f
+    id3v2_priv.WM/UniqueFileIdentifier: A\x00M\x00G\x00a\x00_\x00i\x00d\x00=\x00R\x00 \x00 \x00 \x006\x001\x002\x008\x009\x006\x00;\x00A\x00M\x00G\x00p\x00_\x00i\x00d\x00=\x00P\x00 \x00 \x00 \x00 \x007\x007\x006\x007\x001\x00;\x00A\x00M\x00G\x00t\x00_\x00i\x00d\x00=\x00T\x00 \x00 \x007\x008\x00
+  Duration: 00:04:49.24, start: 0.000000, bitrate: 128 kb/s
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 128 kb/s
+  Stream #0:1: Video: mjpeg (Baseline), yuvj420p(pc, bt470bg/unknown/unknown), 174x174 [SAR 72:72 DAR 1:1], 90k tbr, 90k tbn (attached pic)
+    Metadata:
+      comment         : Cover (front)
+Stream mapping:
+  Stream #0:0 -> #0:0 (mp3 (mp3float) -> mp3 (libmp3lame))
+Press [q] to stop, [?] for help
+▶ Now playing: Carole Fredericks – So I Pray
+ffmpeg error: Output #0, mp3, to 'pipe:1':
+  Metadata:
+    TIT2            : So I Pray
+    TRCK            : 13/14
+    TPE1            : Carole Fredericks
+    TALB            : Springfield
+    comment         :  000013A5 000013A8 000046E0 0000475C 0002E647 0002E647 00008000 00008000 00009C85 00024A35
+    TPUB            : CDF Music Legacy, LLC
+    TPE2            : Carole Fredericks
+    TCON            : Blues
+    TDRC            : 1996
+    id3v2_priv.WM/MediaClassSecondaryID: \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00
+    id3v2_priv.WM/MediaClassPrimaryID: \xbc}`\xd1#\xe3\xe2K\x86\xa1H\xa4*(D\x1e
+    id3v2_priv.WM/Provider: A\x00M\x00G\x00\x00\x00
+    id3v2_priv.WM/WMContentID: 5\xa0]\x8d{$\xaeJ\x9a\xa8\xe0|\xdb'\xfeL
+    id3v2_priv.WM/WMCollectionID: V\xf32\xb9rZLM\xbedt\x14C?\x88\x1f
+    id3v2_priv.WM/WMCollectionGroupID: V\xf32\xb9rZLM\xbedt\x14C?\x88\x1f
+    id3v2_priv.WM/UniqueFileIdentifier: A\x00M\x00G\x00a\x00_\x00i\x00d\x00=\x00R\x00 \x00 \x00 \x006\x001\x002\x008\x009\x006\x00;\x00A\x00M\x00G\x00p\x00_\x00i\x00d\x00=\x00P\x00 \x00 \x00 \x00 \x007\x007\x006\x007\x001\x00;\x00A\x00M\x00G\x00t\x00_\x00i\x00d\x00=\x00T\x00 \x00 \x007\x008\x00
+    TSSE            : Lavf60.16.100
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 128 kb/s
+    Metadata:
+      encoder         : Lavc60.31.102 libmp3lame
+size=       0kB time=N/A bitrate=N/A speed=N/A
+ffmpeg error: size=     319kB time=00:00:20.35 bitrate= 128.5kbits/s speed=40.7x
+ffmpeg error: size=     585kB time=00:00:37.40 bitrate= 128.2kbits/s speed=37.4x
+ffmpeg error: size=     848kB time=00:00:54.25 bitrate= 128.0kbits/s speed=36.1x
+ffmpeg error: size=    1146kB time=00:01:13.24 bitrate= 128.1kbits/s speed=36.6x
+ffmpeg error: size=    1424kB time=00:01:31.06 bitrate= 128.1kbits/s speed=36.4x
+ffmpeg error: size=    1728kB time=00:01:50.60 bitrate= 128.0kbits/s speed=36.8x
+ffmpeg error: size=    2035kB time=00:02:10.14 bitrate= 128.1kbits/s speed=37.2x
+ffmpeg error: size=    2335kB time=00:02:29.39 bitrate= 128.1kbits/s speed=37.3x
+ffmpeg error: size=    2587kB time=00:02:45.53 bitrate= 128.0kbits/s speed=36.7x
+ffmpeg error: size=    2780kB time=00:02:57.89 bitrate= 128.0kbits/s speed=35.4x
+ffmpeg error: size=    3059kB time=00:03:15.71 bitrate= 128.0kbits/s speed=35.4x
+ffmpeg error: size=    3364kB time=00:03:35.27 bitrate= 128.0kbits/s speed=35.7x
+ffmpeg error: size=    3689kB time=00:03:56.06 bitrate= 128.0kbits/s speed=36.2x
+ffmpeg error: size=    4043kB time=00:04:18.71 bitrate= 128.0kbits/s speed=36.8x
+ffmpeg error: size=    4357kB time=00:04:38.85 bitrate= 128.0kbits/s speed=  37x
+ffmpeg error: [out#0/mp3 @ 0x5c7a4e45dac0] video:0kB audio:4520kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.016249%
+size=    4520kB time=00:04:49.20 bitrate= 128.0kbits/s speed=37.6x
+⏹ ffmpeg closed after 7.8s
+ffmpeg error: ffmpeg version 6.1.1-3ubuntu5
+ffmpeg error: Copyright (c) 2000-2023 the FFmpeg developers
+ffmpeg error: built with gcc 13 (Ubuntu 13.2.0-23ubuntu3)
+ffmpeg error: configuration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared
+ffmpeg error: libavutil      58. 29.100 / 58. 29.100
+ffmpeg error: libavcodec     60. 31.102 / 60. 31.102
+ffmpeg error: libavformat    60. 16.100 / 60. 16.100
+ffmpeg error: libavdevice    60.  3.100 / 60.  3.100
+ffmpeg error: libavfilter     9. 12.100 /  9. 12.100
+ffmpeg error: libswscale      7.  5.100 /  7.  5.100
+ffmpeg error: libswresample   4. 12.100 /  4. 12.100
+ffmpeg error: libpostproc    57.  3.100 / 57.  3.100
+ffmpeg error: [mp3 @ 0x63670c00dec0] Estimating duration from bitrate, this may be inaccurate
+Input #0, mp3, from '/mnt/plex/Music/mp3/Led Zeppelin/BBC Sessions_ Led Zeppelin [Live]/1-05 The Girl I Love She Got Long Black Wavy Hair.mp3':
+  Metadata:
+    title           : The Girl I Love She Got Long Black Wavy Hair
+    artist          : Led Zeppelin
+    TCM             : Jimmy Page/John Bonham/John Estes/John Paul Jones/Robert Plant
+    track           : 5/14
+    TPA             : 1/2
+    album           : BBC Sessions: Led Zeppelin [Live]
+    genre           : Rock
+    encoded_by      : iTunes v6.0.2.23
+    iTunNORM        :  00000DE8 00000F4B 0000778B 0000862B 00028500 00028500 000073A3 00007425 0000137D 0001D3C1
+    iTunSMPB        :  00000000 00000210 00000864 00000000007B528C 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+    iTunes_CDDB_IDs : 14+CA338B860F39B384EAF4B654CDCF614A+756713
+    TT1             : TodM (H)
+    date            : 1997
+  Duration: 00:03:03.33, start: 0.000000, bitrate: 327 kb/s
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 320 kb/s
+  Stream #0:1: Video: mjpeg (Baseline), yuvj420p(pc, bt470bg/unknown/unknown), 944x947 [SAR 200:200 DAR 944:947], 90k tbr, 90k tbn (attached pic)
+    Metadata:
+      comment         : Other
+Stream mapping:
+  Stream #0:0 -> #0:0 (mp3 (mp3float) -> mp3 (libmp3lame))
+Press [q] to stop, [?] for help
+▶ Now playing: Led Zeppelin – The Girl I Love She Got Long Black Wavy Hair
+ffmpeg error: Output #0, mp3, to 'pipe:1':
+  Metadata:
+    TIT2            : The Girl I Love She Got Long Black Wavy Hair
+    TPE1            : Led Zeppelin
+    TCM             : Jimmy Page/John Bonham/John Estes/John Paul Jones/Robert Plant
+    TRCK            : 5/14
+    TPA             : 1/2
+    TALB            : BBC Sessions: Led Zeppelin [Live]
+    TCON            : Rock
+    TENC            : iTunes v6.0.2.23
+    iTunNORM        :  00000DE8 00000F4B 0000778B 0000862B 00028500 00028500 000073A3 00007425 0000137D 0001D3C1
+    iTunSMPB        :  00000000 00000210 00000864 00000000007B528C 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+    iTunes_CDDB_IDs : 14+CA338B860F39B384EAF4B654CDCF614A+756713
+    TT1             : TodM (H)
+    TDRC            : 1997
+    TSSE            : Lavf60.16.100
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 128 kb/s
+    Metadata:
+      encoder         : Lavc60.31.102 libmp3lame
+size=       0kB time=N/A bitrate=N/A speed=N/A
+ffmpeg error: size=     262kB time=00:00:16.90 bitrate= 127.1kbits/s speed=33.8x
+ffmpeg error: size=     600kB time=00:00:38.34 bitrate= 128.1kbits/s speed=38.3x
+ffmpeg error: size=     908kB time=00:00:58.09 bitrate= 128.1kbits/s speed=38.7x
+ffmpeg error: size=    1196kB time=00:01:16.48 bitrate= 128.1kbits/s speed=38.2x
+ffmpeg error: size=    1496kB time=00:01:35.68 bitrate= 128.1kbits/s speed=38.3x
+ffmpeg error: size=    1799kB time=00:01:55.12 bitrate= 128.0kbits/s speed=38.4x
+ffmpeg error: size=    2070kB time=00:02:12.41 bitrate= 128.0kbits/s speed=37.8x
+ffmpeg error: size=    2379kB time=00:02:32.19 bitrate= 128.0kbits/s speed=  38x
+ffmpeg error: size=    2653kB time=00:02:49.77 bitrate= 128.0kbits/s speed=37.7x
+ffmpeg error: [out#0/mp3 @ 0x63670c011240] video:0kB audio:2865kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.023350%
+size=    2866kB time=00:03:03.30 bitrate= 128.1kbits/s speed=38.1x
+⏹ ffmpeg closed after 5.0s
+ffmpeg error: ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+  built with gcc 13 (Ubuntu 13.2.0-23ubuntu3)
+  configuration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared
+  libavutil      58. 29.100 / 58. 29.100
+  libavcodec     60. 31.102 / 60. 31.102
+  libavformat    60. 16.100 / 60. 16.100
+  libavdevice    60.  3.100 / 60.  3.100
+  libavfilter     9. 12.100 /  9. 12.100
+  libswscale      7.  5.100 /  7.  5.100
+  libswresample   4. 12.100 /  4. 12.100
+  libpostproc    57.  3.100 / 57.  3.100
+ffmpeg error: [mp3 @ 0x5bf7f0737ec0] Estimating duration from bitrate, this may be inaccurate
+Input #0, mp3, from '/mnt/plex/Music/mp3/Pascal Obispo/Superflu/07-Superflu.mp3':
+  Metadata:
+    artist          : Pascal Obispo
+    album           : Superflu
+    title           : Superflu
+    track           : 7
+    genre           : Rock
+    iTunNORM        :  000008E0 0000095F 00001E85 0000204C 00030D57 00022325 0000757F 00007664 00030D57 00030D57
+    date            : 1999
+  Duration: 00:04:15.32, start: 0.000000, bitrate: 192 kb/s
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 192 kb/s
+  Stream #0:1: Video: mjpeg (Baseline), yuvj420p(pc, bt470bg/unknown/unknown), 301x300 [SAR 1:1 DAR 301:300], 90k tbr, 90k tbn (attached pic)
+    Metadata:
+      comment         : Other
+Stream mapping:
+  Stream #0:0 -> #0:0 (mp3 (mp3float) -> mp3 (libmp3lame))
+Press [q] to stop, [?] for help
+▶ Now playing: Pascal Obispo – Superflu
+ffmpeg error: Output #0, mp3, to 'pipe:1':
+  Metadata:
+    TPE1            : Pascal Obispo
+    TALB            : Superflu
+    TIT2            : Superflu
+    TRCK            : 7
+    TCON            : Rock
+    iTunNORM        :  000008E0 0000095F 00001E85 0000204C 00030D57 00022325 0000757F 00007664 00030D57 00030D57
+    TDRC            : 1999
+    TSSE            : Lavf60.16.100
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 128 kb/s
+    Metadata:
+      encoder         : Lavc60.31.102 libmp3lame
+size=       0kB time=N/A bitrate=N/A speed=N/A
+ffmpeg error: size=     317kB time=00:00:20.21 bitrate= 128.3kbits/s speed=40.4x
+ffmpeg error: size=     585kB time=00:00:37.40 bitrate= 128.1kbits/s speed=37.4x
+ffmpeg error: size=     874kB time=00:00:55.92 bitrate= 128.0kbits/s speed=37.2x
+ffmpeg error: size=    1137kB time=00:01:12.77 bitrate= 128.0kbits/s speed=36.3x
+ffmpeg error: size=    1408kB time=00:01:30.09 bitrate= 128.0kbits/s speed=  36x
+ffmpeg error: size=    1697kB time=00:01:48.61 bitrate= 128.0kbits/s speed=36.2x
+ffmpeg error: size=    2042kB time=00:02:10.69 bitrate= 128.0kbits/s speed=37.3x
+ffmpeg error: size=    2308kB time=00:02:27.64 bitrate= 128.0kbits/s speed=36.9x
+ffmpeg error: size=    2615kB time=00:02:47.36 bitrate= 128.0kbits/s speed=37.2x
+ffmpeg error: size=    2943kB time=00:03:08.31 bitrate= 128.0kbits/s speed=37.6x
+ffmpeg error: size=    3155kB time=00:03:21.92 bitrate= 128.0kbits/s speed=36.7x
+ffmpeg error: size=    3415kB time=00:03:38.54 bitrate= 128.0kbits/s speed=36.4x
+ffmpeg error: size=    3672kB time=00:03:55.02 bitrate= 128.0kbits/s speed=36.1x
+ffmpeg error: size=    3919kB time=00:04:10.82 bitrate= 128.0kbits/s speed=35.8x
+ffmpeg error: [out#0/mp3 @ 0x5bf7f073e480] video:0kB audio:3990kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.006511%
+ffmpeg error: size=    3990kB time=00:04:15.29 bitrate= 128.0kbits/s speed=35.9x
+⏹ ffmpeg closed after 7.2s
+ffmpeg error: ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+  built with gcc 13 (Ubuntu 13.2.0-23ubuntu3)
+  configuration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared
+  libavutil      58. 29.100 / 58. 29.100
+  libavcodec     60. 31.102 / 60. 31.102
+  libavformat    60. 16.100 / 60. 16.100
+  libavdevice    60.  3.100 / 60.  3.100
+  libavfilter     9. 12.100 /  9. 12.100
+  libswscale      7.  5.100 /  7.  5.100
+  libswresample   4. 12.100 /  4. 12.100
+  libpostproc    57.  3.100 / 57.  3.100
+ffmpeg error: [mp3 @ 0x5f9724449ec0] Skipping 1044 bytes of junk at 60343.
+ffmpeg error: [mp3 @ 0x5f9724449ec0] Estimating duration from bitrate, this may be inaccurate
+Input #0, mp3, from '/mnt/plex/Music/mp3/Whitey/Great Shakes/12 don't blame this all on me.mp3':
+  Metadata:
+    artist          : Whitey
+    album           : Great Shakes
+    track           : 12
+    title           : Don't Blame This All On Me
+    date            : 2007
+  Duration: 00:04:15.25, start: 0.000000, bitrate: 321 kb/s
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 320 kb/s
+  Stream #0:1: Video: mjpeg (Progressive), yuvj444p(pc, bt470bg/unknown/unknown), 960x960 [SAR 72:72 DAR 1:1], 90k tbr, 90k tbn (attached pic)
+    Metadata:
+      comment         : Cover (front)
+Stream mapping:
+  Stream #0:0 -> #0:0 (mp3 (mp3float) -> mp3 (libmp3lame))
+Press [q] to stop, [?] for help
+▶ Now playing: Whitey – Don't Blame This All On Me
+ffmpeg error: Output #0, mp3, to 'pipe:1':
+  Metadata:
+    TPE1            : Whitey
+    TALB            : Great Shakes
+    TRCK            : 12
+    TIT2            : Don't Blame This All On Me
+    TDRC            : 2007
+    TSSE            : Lavf60.16.100
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 128 kb/s
+    Metadata:
+      encoder         : Lavc60.31.102 libmp3lame
+size=       0kB time=N/A bitrate=N/A speed=N/A
+ffmpeg error: size=     283kB time=00:00:18.10 bitrate= 128.1kbits/s speed=36.1x
+ffmpeg error: size=     576kB time=00:00:36.83 bitrate= 128.0kbits/s speed=36.8x
+ffmpeg error: size=     825kB time=00:00:52.82 bitrate= 128.0kbits/s speed=35.2x
+ffmpeg error: size=    1106kB time=00:01:10.74 bitrate= 128.1kbits/s speed=35.3x
+ffmpeg error: size=    1392kB time=00:01:29.05 bitrate= 128.0kbits/s speed=35.6x
+ffmpeg error: size=    1651kB time=00:01:45.64 bitrate= 128.0kbits/s speed=35.2x
+ffmpeg error: size=    1909kB time=00:02:02.14 bitrate= 128.0kbits/s speed=34.9x
+ffmpeg error: size=    2203kB time=00:02:20.95 bitrate= 128.0kbits/s speed=35.2x
+ffmpeg error: size=    2472kB time=00:02:38.17 bitrate= 128.0kbits/s speed=35.1x
+ffmpeg error: size=    2703kB time=00:02:52.98 bitrate= 128.0kbits/s speed=34.6x
+ffmpeg error: size=    2915kB time=00:03:06.54 bitrate= 128.0kbits/s speed=33.9x
+ffmpeg error: size=    3085kB time=00:03:17.46 bitrate= 128.0kbits/s speed=32.9x
+ffmpeg error: size=    3379kB time=00:03:36.19 bitrate= 128.0kbits/s speed=33.2x
+ffmpeg error: size=    3626kB time=00:03:52.04 bitrate= 128.0kbits/s speed=33.1x
+ffmpeg error: size=    3792kB time=00:04:02.65 bitrate= 128.0kbits/s speed=32.3x
+ffmpeg error: [out#0/mp3 @ 0x5f972444c8c0] video:0kB audio:3989kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.003795%
+size=    3989kB time=00:04:15.21 bitrate= 128.0kbits/s speed=32.4x
+⏹ ffmpeg closed after 8.0s
+ffmpeg error: ffmpeg version 6.1.1-3ubuntu5
+ffmpeg error: Copyright (c) 2000-2023 the FFmpeg developers
+ffmpeg error: built with gcc 13 (Ubuntu 13.2.0-23ubuntu3)
+ffmpeg error: configuration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared
+ffmpeg error: libavutil      58. 29.100 / 58. 29.100
+ffmpeg error: libavcodec     60. 31.102 / 60. 31.102
+ffmpeg error: libavformat    60. 16.100 / 60. 16.100
+ffmpeg error: libavdevice    60.  3.100 / 60.  3.100
+ffmpeg error: libavfilter     9. 12.100 /  9. 12.100
+ffmpeg error: libswscale      7.  5.100 /  7.  5.100
+ffmpeg error: libswresample   4. 12.100 /  4. 12.100
+ffmpeg error: libpostproc    57.  3.100 / 57.  3.100
+ffmpeg error: [mp3 @ 0x5a6123adfec0]
+ffmpeg error: Skipping 819 bytes of junk at 13369.
+ffmpeg error: [mp3 @ 0x5a6123adfec0] Estimating duration from bitrate, this may be inaccurate
+Input #0, mp3, from '/mnt/plex/Music/mp3/A trier/Blues/Gota/Gota - 01 - Let's Get Started.mp3':
+  Metadata:
+    comment         : Made with RealJukebox (tm)
+    publisher       : Instinct
+    track           : 1
+    album           : Let's Get Started
+    TLEN            : 247000
+    album_artist    : Gota
+ffmpeg error: title           : Let's Get Started
+    genre           : Jazz
+    composer        : Gota Yashiki
+    artist          : Gota
+    date            : 1999
+    id3v2_priv.WM/MediaClassSecondaryID: \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00
+    id3v2_priv.WM/MediaClassPrimaryID: \xbc}`\xd1#\xe3\xe2K\x86\xa1H\xa4*(D\x1e
+    id3v2_priv.WM/Provider: A\x00M\x00G\x00\x00\x00
+    id3v2_priv.WM/WMContentID: 4\xecIi-\xae\xddE\x93\xba|L8\xce6\x8b
+    id3v2_priv.WM/WMCollectionID: \xa3"\xa0\xf6\xc6\x17<D\x8f\xa6\xb6R@\xbd^P
+    id3v2_priv.WM/WMCollectionGroupID: \xa3"\xa0\xf6\xc6\x17<D\x8f\xa6\xb6R@\xbd^P
+    id3v2_priv.WM/UniqueFileIdentifier: A\x00M\x00G\x00a\x00_\x00i\x00d\x00=\x00R\x00 \x00 \x00 \x003\x008\x005\x008\x002\x009\x00;\x00A\x00M\x00G\x00p\x00_\x00i\x00d\x00=\x00P\x00 \x00 \x00 \x00 \x008\x001\x002\x007\x002\x00;\x00A\x00M\x00G\x00t\x00_\x00i\x00d\x00=\x00T\x00 \x00 \x002\x004\x00
+  Duration: 00:04:07.41, start: 0.000000, bitrate: 192 kb/s
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 192 kb/s
+  Stream #0:1: Video: mjpeg (Baseline), yuvj420p(pc, bt470bg/unknown/unknown), 200x200, 90k tbr, 90k tbn (attached pic)
+    Metadata:
+      title           : thumbnail
+      comment         : Cover (front)
+ffmpeg error: Stream mapping:
+  Stream #0:0 -> #0:0 (mp3 (mp3float) -> mp3 (libmp3lame))
+Press [q] to stop, [?] for help
+▶ Now playing: Gota – Let's Get Started
+ffmpeg error: Output #0, mp3, to 'pipe:1':
+  Metadata:
+    comment         : Made with RealJukebox (tm)
+    TPUB            : Instinct
+    TRCK            : 1
+    TALB            : Let's Get Started
+    TLEN            : 247000
+    TPE2            : Gota
+    TIT2            : Let's Get Started
+    TCON            : Jazz
+    TCOM            : Gota Yashiki
+    TPE1            : Gota
+    TDRC            : 1999
+    id3v2_priv.WM/MediaClassSecondaryID: \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00
+    id3v2_priv.WM/MediaClassPrimaryID: \xbc}`\xd1#\xe3\xe2K\x86\xa1H\xa4*(D\x1e
+    id3v2_priv.WM/Provider: A\x00M\x00G\x00\x00\x00
+    id3v2_priv.WM/WMContentID: 4\xecIi-\xae\xddE\x93\xba|L8\xce6\x8b
+    id3v2_priv.WM/WMCollectionID: \xa3"\xa0\xf6\xc6\x17<D\x8f\xa6\xb6R@\xbd^P
+    id3v2_priv.WM/WMCollectionGroupID: \xa3"\xa0\xf6\xc6\x17<D\x8f\xa6\xb6R@\xbd^P
+    id3v2_priv.WM/UniqueFileIdentifier: A\x00M\x00G\x00a\x00_\x00i\x00d\x00=\x00R\x00 \x00 \x00 \x003\x008\x005\x008\x002\x009\x00;\x00A\x00M\x00G\x00p\x00_\x00i\x00d\x00=\x00P\x00 \x00 \x00 \x00 \x008\x001\x002\x007\x002\x00;\x00A\x00M\x00G\x00t\x00_\x00i\x00d\x00=\x00T\x00 \x00 \x002\x004\x00
+    TSSE            : Lavf60.16.100
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 128 kb/s
+    Metadata:
+      encoder         : Lavc60.31.102 libmp3lame
+size=       0kB time=N/A bitrate=N/A speed=N/A
+ffmpeg error: size=     262kB time=00:00:16.79 bitrate= 127.7kbits/s speed=33.5x
+ffmpeg error: size=     539kB time=00:00:34.43 bitrate= 128.2kbits/s speed=34.4x
+ffmpeg error: size=     797kB time=00:00:50.96 bitrate= 128.2kbits/s speed=33.9x
+ffmpeg error: size=    1102kB time=00:01:10.50 bitrate= 128.1kbits/s speed=35.2x
+ffmpeg error: size=    1374kB time=00:01:27.95 bitrate= 128.0kbits/s speed=35.2x
+ffmpeg error: size=    1615kB time=00:01:43.28 bitrate= 128.1kbits/s speed=34.4x
+ffmpeg error: size=    1893kB time=00:02:01.07 bitrate= 128.0kbits/s speed=34.6x
+ffmpeg error: size=    2178kB time=00:02:19.36 bitrate= 128.0kbits/s speed=34.8x
+ffmpeg error: size=    2453kB time=00:02:36.91 bitrate= 128.1kbits/s speed=34.8x
+ffmpeg error: size=    2759kB time=00:02:56.51 bitrate= 128.0kbits/s speed=35.2x
+ffmpeg error: size=    3059kB time=00:03:15.71 bitrate= 128.0kbits/s speed=35.5x
+ffmpeg error: size=    3326kB time=00:03:32.79 bitrate= 128.0kbits/s speed=35.4x
+ffmpeg error: size=    3604kB time=00:03:50.55 bitrate= 128.0kbits/s speed=35.4x
+ffmpeg error: [out#0/mp3 @ 0x5a6123ae6cc0] video:0kB audio:3866kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.017682%
+size=    3867kB time=00:04:07.38 bitrate= 128.0kbits/s speed=35.7x
+⏹ ffmpeg closed after 7.0s
+ffmpeg error: ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+  built with gcc 13 (Ubuntu 13.2.0-23ubuntu3)
+  configuration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared
+  libavutil      58. 29.100 / 58. 29.100
+  libavcodec     60. 31.102 / 60. 31.102
+  libavformat    60. 16.100 / 60. 16.100
+  libavdevice    60.  3.100 / 60.  3.100
+  libavfilter     9. 12.100 /  9. 12.100
+  libswscale      7.  5.100 /  7.  5.100
+  libswresample   4. 12.100 /  4. 12.100
+  libpostproc    57.  3.100 / 57.  3.100
+ffmpeg error: [mp3float @ 0x5866c4c79a40] overread, skip -4 enddists: -2 -2
+ffmpeg error: [mp3 @ 0x5866c4c71ec0] Estimating duration from bitrate, this may be inaccurate
+Input #0, mp3, from '/mnt/plex/Music/mp3/Madonna/Madonna - 1989 - Like A Prayer/05 - Promise To Try.mp3':
+  Metadata:
+    album           : Like a Prayer
+    artist          : Madonna
+    album_artist    : Madonna
+    composer        : Madonna/Patrick Leonard
+    encoded_by      : RioPort MP3 3.11
+    genre           : newage
+    publisher       : WEA
+    title           : Promise to Try
+    track           : 5
+    date            : 1988
+    id3v2_priv.WM/MediaClassSecondaryID: \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00
+    id3v2_priv.WM/MediaClassPrimaryID: \xbc}`\xd1#\xe3\xe2K\x86\xa1H\xa4*(D\x1e
+    id3v2_priv.WM/Provider: A\x00M\x00G\x00\x00\x00
+    id3v2_priv.WM/WMContentID: \xbdW\xd3DT\x1d(A\x83\xd6D8\xa2PS;
+    id3v2_priv.WM/WMCollectionID: Vk\xf17|\xf6\x7fN\x8d@\xe5\x16V\xc5X\xba
+    id3v2_priv.WM/WMCollectionGroupID: Vk\xf17|\xf6\x7fN\x8d@\xe5\x16V\xc5X\xba
+    id3v2_priv.WM/UniqueFileIdentifier: A\x00M\x00G\x00a\x00_\x00i\x00d\x00=\x00R\x00 \x00 \x00 \x00 \x001\x002\x002\x000\x008\x00;\x00A\x00M\x00G\x00p\x00_\x00i\x00d\x00=\x00P\x00 \x00 \x00 \x00 \x006\x004\x005\x006\x005\x00;\x00A\x00M\x00G\x00t\x00_\x00i\x00d\x00=\x00T\x00 \x00 \x002\x007\x00
+  Duration: 00:03:37.65, start: 0.000000, bitrate: 128 kb/s
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 128 kb/s
+  Stream #0:1: Video: mjpeg (Baseline), yuvj420p(pc, bt470bg/unknown/unknown), 176x176 [SAR 96:96 DAR 1:1], 90k tbr, 90k tbn (attached pic)
+    Metadata:
+      comment         : Cover (front)
+Stream mapping:
+  Stream #0:0 -> #0:0 (mp3 (mp3float) -> mp3 (libmp3lame))
+Press [q] to stop, [?] for help
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -2 -2
+▶ Now playing: Madonna – Promise to Try
+ffmpeg error: Output #0, mp3, to 'pipe:1':
+  Metadata:
+    TALB            : Like a Prayer
+    TPE1            : Madonna
+    TPE2            : Madonna
+    TCOM            : Madonna/Patrick Leonard
+    TENC            : RioPort MP3 3.11
+    TCON            : newage
+    TPUB            : WEA
+    TIT2            : Promise to Try
+    TRCK            : 5
+    TDRC            : 1988
+    id3v2_priv.WM/MediaClassSecondaryID: \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00
+    id3v2_priv.WM/MediaClassPrimaryID: \xbc}`\xd1#\xe3\xe2K\x86\xa1H\xa4*(D\x1e
+    id3v2_priv.WM/Provider: A\x00M\x00G\x00\x00\x00
+    id3v2_priv.WM/WMContentID: \xbdW\xd3DT\x1d(A\x83\xd6D8\xa2PS;
+    id3v2_priv.WM/WMCollectionID: Vk\xf17|\xf6\x7fN\x8d@\xe5\x16V\xc5X\xba
+    id3v2_priv.WM/WMCollectionGroupID: Vk\xf17|\xf6\x7fN\x8d@\xe5\x16V\xc5X\xba
+    id3v2_priv.WM/UniqueFileIdentifier: A\x00M\x00G\x00a\x00_\x00i\x00d\x00=\x00R\x00 \x00 \x00 \x00 \x001\x002\x002\x000\x008\x00;\x00A\x00M\x00G\x00p\x00_\x00i\x00d\x00=\x00P\x00 \x00 \x00 \x00 \x006\x004\x005\x006\x005\x00;\x00A\x00M\x00G\x00t\x00_\x00i\x00d\x00=\x00T\x00 \x00 \x002\x007\x00
+    TSSE            : Lavf60.16.100
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 128 kb/s
+    Metadata:
+      encoder         : Lavc60.31.102 libmp3lame
+size=       0kB time=N/A bitrate=N/A speed=N/A
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -6 enddists: -5 -5
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -2 -2
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -7 enddists: -6 -6
+[mp3float @ 0x5866c4ca6080] overread, skip -6 enddists: -5 -5
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -2 -2
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -4 -4
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -6 enddists: -5 -5
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -6 enddists: -5 -5
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -4 -4
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: size=     351kB time=00:00:22.44 bitrate= 128.2kbits/s speed=44.8x
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: Last message repeated 1 times
+[mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: Last message repeated 1 times
+[mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -2 -2
+ffmpeg error: Last message repeated 1 times
+[mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -3 -3
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: Last message repeated 1 times
+[mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -4 -4
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+[mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -4 -4
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -6 enddists: -5 -5
+ffmpeg error: size=     690kB time=00:00:44.09 bitrate= 128.1kbits/s speed=44.1x
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -4 -4
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: [mp3float @ 0x5866c4ca6080]
+ffmpeg error: overread, skip -4 enddists: -1 -1
+ffmpeg error: Last message repeated 2 times
+[mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -4 -4
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: Last message repeated 1 times
+[mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -4 -4
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: size=     986kB time=00:01:03.06 bitrate= 128.1kbits/s speed=  42x
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -4 -4
+ffmpeg error: Last message repeated 1 times
+[mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -3 -3
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -4 -4
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+[mp3float @ 0x5866c4ca6080] overread, skip -6 enddists: -5 -5
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: Last message repeated 1 times
+[mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -2 -2
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -6 enddists: -5 -5
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: Last message repeated 1 times
+[mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: Last message repeated 2 times
+[mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -4 -4
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -2 -2
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -4 -4
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: size=    1301kB time=00:01:23.22 bitrate= 128.1kbits/s speed=41.6x
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -2 -2
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -2 -2
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -4 -4
+ffmpeg error: Last message repeated 2 times
+[mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+[mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -4 -4
+[mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+[mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -2 -2
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: Last message repeated 1 times
+[mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -4 -4
+ffmpeg error: Last message repeated 1 times
+[mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -3 -3
+ffmpeg error: size=    1677kB time=00:01:47.28 bitrate= 128.1kbits/s speed=42.9x
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: Last message repeated 1 times
+[mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -2 -2
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -2 -2
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -4 -4
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -6 enddists: -5 -5
+ffmpeg error: size=    2039kB time=00:02:10.40 bitrate= 128.1kbits/s speed=43.4x
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -6 enddists: -5 -5
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -2 -2
+ffmpeg error: size=    2362kB time=00:02:31.11 bitrate= 128.1kbits/s speed=43.2x
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -6 enddists: -5 -5
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -4 -4
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -2 -2
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: [mp3float @ 0x5866c4ca6080]
+ffmpeg error: overread, skip -4 enddists: -2 -2
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -6 enddists: -5 -5
+[mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -3 -3
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -4 -4
+[mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: Last message repeated 1 times
+[mp3float @ 0x5866c4ca6080] overread, skip -6 enddists: -5 -5
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -6 enddists: -5 -5
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -2 -2
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: size=    2716kB time=00:02:53.74 bitrate= 128.0kbits/s speed=43.4x
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -2 -2
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: Last message repeated 1 times
+[mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -4 -4
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: Last message repeated 1 times
+[mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: Last message repeated 1 times
+[mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -4 -4
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: size=    3050kB time=00:03:15.13 bitrate= 128.0kbits/s speed=43.3x
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -3 -3
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: [mp3float @ 0x5866c4ca6080]
+ffmpeg error: overread, skip -5 enddists: -4 -4
+ffmpeg error: [mp3float @ 0x5866c4ca6080]
+ffmpeg error: overread, skip -6 enddists: -5 -5
+ffmpeg error: [mp3float @ 0x5866c4ca6080]
+ffmpeg error: overread, skip -5 enddists: -2 -2
+ffmpeg error: Last message repeated 2 times
+[mp3float @ 0x5866c4ca6080] overread, skip -7 enddists: -6 -6
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -4 -4
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -6 enddists: -5 -5
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -6 enddists: -4 -4
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -6 enddists: -5 -5
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -7 enddists: -6 -6
+ffmpeg error: Last message repeated 1 times
+[mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -2 -2
+ffmpeg error: Last message repeated 1 times
+[mp3float @ 0x5866c4ca6080] overread, skip -6 enddists: -5 -5
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -6 enddists: -4 -4
+ffmpeg error: Last message repeated 1 times
+[mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -1 -1
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -2 -2
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -7 enddists: -6 -6
+ffmpeg error: [mp3float @ 0x5866c4ca6080]
+ffmpeg error: overread, skip -5 enddists: -2 -2
+ffmpeg error: Last message repeated 1 times
+ffmpeg error: [mp3float @ 0x5866c4ca6080]
+ffmpeg error: overread, skip -4 enddists: -2 -2
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -7 enddists: -6 -6
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -6 enddists: -4 -4
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -2 -2
+ffmpeg error: Last message repeated 1 times
+size=    3378kB time=00:03:36.16 bitrate= 128.0kbits/s speed=43.2x
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -7 enddists: -6 -6
+ffmpeg error: Last message repeated 2 times
+[mp3float @ 0x5866c4ca6080] overread, skip -6 enddists: -5 -5
+ffmpeg error: Last message repeated 1 times
+[mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -3 -3
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -7 enddists: -6 -6
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -4 enddists: -2 -2
+ffmpeg error: [mp3float @ 0x5866c4ca6080] overread, skip -5 enddists: -2 -2
+ffmpeg error: [out#0/mp3 @ 0x5866c4c8bc00] video:0kB audio:3401kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.019266%
+size=    3402kB time=00:03:37.62 bitrate= 128.1kbits/s speed=43.3x
+⏹ ffmpeg closed after 5.1s
+ffmpeg error: ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+  built with gcc 13 (Ubuntu 13.2.0-23ubuntu3)
+  configuration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared
+  libavutil      58. 29.100 / 58. 29.100
+  libavcodec     60. 31.102 / 60. 31.102
+  libavformat    60. 16.100 / 60. 16.100
+  libavdevice    60.  3.100 / 60.  3.100
+  libavfilter     9. 12.100 /  9. 12.100
+  libswscale      7.  5.100 /  7.  5.100
+  libswresample   4. 12.100 /  4. 12.100
+  libpostproc    57.  3.100 / 57.  3.100
+ffmpeg error: [mp3 @ 0x5766c85feec0] Estimating duration from bitrate, this may be inaccurate
+Input #0, mp3, from '/mnt/plex/Music/mp3/Tina Turner/Twenty Four Seven/02-tina_turner-all_the_women-1999-apc.mp3':
+  Metadata:
+    album           : Twenty Four Seven
+    genre           : Pop
+    publisher       : Virgin Records Us
+    title           : All The Woman
+    track           : 2
+    artist          : Tina Turner
+    comment         :  000008C4 00000833 000039A1 000037EE 0002E675 0002E675 00008000 00008000 00011170 00009C40
+    album_artist    : Tina Turner
+    composer        : Andy Watkins/Paul Wilson/Tracie Ackerman
+    date            : 2000
+    id3v2_priv.WM/MediaClassSecondaryID: \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00
+    id3v2_priv.WM/MediaClassPrimaryID: \xbc}`\xd1#\xe3\xe2K\x86\xa1H\xa4*(D\x1e
+    id3v2_priv.WM/Provider: A\x00M\x00G\x00\x00\x00
+    id3v2_priv.WM/WMContentID: \xe6\xd8T\xd2b\x07\xc0H\xaa\xb2[Y\x95O\xa4\xa2
+    id3v2_priv.WM/WMCollectionID: \xbctM\xec\xe7o%G\x84\x02\xc8\xb6\xfd\xdc.\xdc
+    id3v2_priv.WM/WMCollectionGroupID: \xbctM\xec\xe7o%G\x84\x02\xc8\xb6\xfd\xdc.\xdc
+    id3v2_priv.WM/UniqueFileIdentifier: A\x00M\x00G\x00a\x00_\x00i\x00d\x00=\x00R\x00 \x00 \x00 \x004\x004\x007\x000\x009\x001\x00;\x00A\x00M\x00G\x00p\x00_\x00i\x00d\x00=\x00P\x00 \x00 \x00 \x00 \x00 \x005\x007\x001\x004\x00;\x00A\x00M\x00G\x00t\x00_\x00i\x00d\x00=\x00T\x00 \x00 \x003\x004\x00
+  Duration: 00:04:02.87, start: 0.000000, bitrate: 192 kb/s
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 192 kb/s
+  Stream #0:1: Video: mjpeg (Baseline), yuvj420p(pc, bt470bg/unknown/unknown), 300x271 [SAR 1:1 DAR 300:271], 90k tbr, 90k tbn (attached pic)
+    Metadata:
+      comment         : Cover (front)
+Stream mapping:
+  Stream #0:0 -> #0:0 (mp3 (mp3float) -> mp3 (libmp3lame))
+Press [q] to stop, [?] for help
+▶ Now playing: Tina Turner – All The Woman
+ffmpeg error: Output #0, mp3, to 'pipe:1':
+  Metadata:
+    TALB            : Twenty Four Seven
+    TCON            : Pop
+    TPUB            : Virgin Records Us
+    TIT2            : All The Woman
+    TRCK            : 2
+    TPE1            : Tina Turner
+    comment         :  000008C4 00000833 000039A1 000037EE 0002E675 0002E675 00008000 00008000 00011170 00009C40
+    TPE2            : Tina Turner
+    TCOM            : Andy Watkins/Paul Wilson/Tracie Ackerman
+    TDRC            : 2000
+    id3v2_priv.WM/MediaClassSecondaryID: \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00
+    id3v2_priv.WM/MediaClassPrimaryID: \xbc}`\xd1#\xe3\xe2K\x86\xa1H\xa4*(D\x1e
+    id3v2_priv.WM/Provider: A\x00M\x00G\x00\x00\x00
+    id3v2_priv.WM/WMContentID: \xe6\xd8T\xd2b\x07\xc0H\xaa\xb2[Y\x95O\xa4\xa2
+    id3v2_priv.WM/WMCollectionID: \xbctM\xec\xe7o%G\x84\x02\xc8\xb6\xfd\xdc.\xdc
+    id3v2_priv.WM/WMCollectionGroupID: \xbctM\xec\xe7o%G\x84\x02\xc8\xb6\xfd\xdc.\xdc
+    id3v2_priv.WM/UniqueFileIdentifier: A\x00M\x00G\x00a\x00_\x00i\x00d\x00=\x00R\x00 \x00 \x00 \x004\x004\x007\x000\x009\x001\x00;\x00A\x00M\x00G\x00p\x00_\x00i\x00d\x00=\x00P\x00 \x00 \x00 \x00 \x00 \x005\x007\x001\x004\x00;\x00A\x00M\x00G\x00t\x00_\x00i\x00d\x00=\x00T\x00 \x00 \x003\x004\x00
+    TSSE            : Lavf60.16.100
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 128 kb/s
+    Metadata:
+      encoder         : Lavc60.31.102 libmp3lame
+size=       0kB time=N/A bitrate=N/A speed=N/A
+ffmpeg error: size=     294kB time=00:00:18.75 bitrate= 128.3kbits/s speed=37.5x
+ffmpeg error: size=     539kB time=00:00:34.43 bitrate= 128.2kbits/s speed=34.4x
+ffmpeg error: size=     826kB time=00:00:52.82 bitrate= 128.2kbits/s speed=35.2x
+ffmpeg error: size=    1119kB time=00:01:11.60 bitrate= 128.0kbits/s speed=35.8x
+ffmpeg error: size=    1421kB time=00:01:30.90 bitrate= 128.1kbits/s speed=36.3x
+ffmpeg error: size=    1740kB time=00:01:51.30 bitrate= 128.1kbits/s speed=37.1x
+ffmpeg error: size=    2051kB time=00:02:11.26 bitrate= 128.0kbits/s speed=37.5x
+ffmpeg error: size=    2346kB time=00:02:30.10 bitrate= 128.1kbits/s speed=37.5x
+ffmpeg error: size=    2638kB time=00:02:48.75 bitrate= 128.0kbits/s speed=37.5x
+ffmpeg error: size=    2906kB time=00:03:05.94 bitrate= 128.1kbits/s speed=37.2x
+ffmpeg error: size=    3175kB time=00:03:23.15 bitrate= 128.0kbits/s speed=36.9x
+ffmpeg error: size=    3474kB time=00:03:42.30 bitrate= 128.0kbits/s speed=  37x
+ffmpeg error: [out#0/mp3 @ 0x5766c8606100] video:0kB audio:3801kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.020349%
+size=    3802kB time=00:04:03.20 bitrate= 128.1kbits/s speed=37.4x
+⏹ ffmpeg closed after 6.6s
+ffmpeg error: ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+  built with gcc 13 (Ubuntu 13.2.0-23ubuntu3)
+  configuration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared
+  libavutil      58. 29.100 / 58. 29.100
+  libavcodec     60. 31.102 / 60. 31.102
+  libavformat    60. 16.100 / 60. 16.100
+  libavdevice    60.  3.100 / 60.  3.100
+  libavfilter     9. 12.100 /  9. 12.100
+  libswscale      7.  5.100 /  7.  5.100
+  libswresample   4. 12.100 /  4. 12.100
+  libpostproc    57.  3.100 / 57.  3.100
+ffmpeg error: Input #0, flac, from '/mnt/plex/Music/FLAC/Tony Bennett/MTV Unplugged/20-Autumn Leaves _ Indian Summer.flac':
+  Metadata:
+    TITLE           : Autumn Leaves / Indian Summer
+    Album           : MTV Unplugged
+    Artist          : Tony Bennett
+    Genre           : Jazz
+    DATE            : 1994
+    track           : 20
+  Duration: 00:05:49.60, start: 0.000000, bitrate: 817 kb/s
+  Stream #0:0: Audio: flac, 44100 Hz, stereo, s16
+  Stream #0:1: Video: mjpeg (Baseline), yuvj420p(pc, bt470bg/unknown/unknown), 500x500 [SAR 1:1 DAR 1:1], 90k tbr, 90k tbn (attached pic)
+    Metadata:
+      comment         : Cover (front)
+Stream mapping:
+  Stream #0:0 -> #0:0 (flac (native) -> mp3 (libmp3lame))
+Press [q] to stop, [?] for help
+▶ Now playing: Tony Bennett – Autumn Leaves / Indian Summer
+ffmpeg error: Output #0, mp3, to 'pipe:1':
+  Metadata:
+    TIT2            : Autumn Leaves / Indian Summer
+    TALB            : MTV Unplugged
+    TPE1            : Tony Bennett
+    TCON            : Jazz
+    TDRC            : 1994
+    TRCK            : 20
+    TSSE            : Lavf60.16.100
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, s16p, 128 kb/s
+    Metadata:
+      encoder         : Lavc60.31.102 libmp3lame
+size=       0kB time=N/A bitrate=N/A speed=N/A
+ffmpeg error: size=     222kB time=00:00:14.21 bitrate= 128.1kbits/s speed=  28x
+ffmpeg error: size=     457kB time=00:00:29.17 bitrate= 128.2kbits/s speed=  29x
+ffmpeg error: size=     713kB time=00:00:45.66 bitrate= 128.0kbits/s speed=30.3x
+ffmpeg error: size=     976kB time=00:01:02.43 bitrate= 128.0kbits/s speed=31.1x
+ffmpeg error: size=    1277kB time=00:01:21.71 bitrate= 128.0kbits/s speed=32.6x
+ffmpeg error: size=    1546kB time=00:01:38.95 bitrate= 128.0kbits/s speed=32.9x
+ffmpeg error: size=    1798kB time=00:01:55.04 bitrate= 128.0kbits/s speed=32.8x
+ffmpeg error: size=    2014kB time=00:02:08.86 bitrate= 128.0kbits/s speed=32.1x
+ffmpeg error: size=    2267kB time=00:02:25.03 bitrate= 128.0kbits/s speed=32.2x
+ffmpeg error: size=    2514kB time=00:02:40.91 bitrate= 128.0kbits/s speed=32.1x
+ffmpeg error: size=    2784kB time=00:02:58.15 bitrate= 128.0kbits/s speed=32.3x
+ffmpeg error: size=    3017kB time=00:03:13.07 bitrate= 128.0kbits/s speed=32.1x
+ffmpeg error: size=    3261kB time=00:03:28.66 bitrate= 128.0kbits/s speed=  32x
+ffmpeg error: size=    3485kB time=00:03:42.98 bitrate= 128.0kbits/s speed=31.8x
+ffmpeg error: size=    3753kB time=00:04:00.14 bitrate= 128.0kbits/s speed=31.9x
+ffmpeg error: size=    3995kB time=00:04:15.68 bitrate= 128.0kbits/s speed=31.9x
+ffmpeg error: size=    4183kB time=00:04:27.70 bitrate= 128.0kbits/s speed=31.4x
+ffmpeg error: size=    4450kB time=00:04:44.76 bitrate= 128.0kbits/s speed=31.5x
+ffmpeg error: size=    4667kB time=00:04:58.68 bitrate= 128.0kbits/s speed=31.3x
+ffmpeg error: size=    4927kB time=00:05:15.29 bitrate= 128.0kbits/s speed=31.4x
+ffmpeg error: size=    5171kB time=00:05:30.94 bitrate= 128.0kbits/s speed=31.4x
+ffmpeg error: size=    5416kB time=00:05:46.59 bitrate= 128.0kbits/s speed=31.4x
+ffmpeg error: [out#0/mp3 @ 0x635dfcd15800] video:0kB audio:5463kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.003235%
+size=    5463kB time=00:05:49.59 bitrate= 128.0kbits/s speed=31.4x
+⏹ ffmpeg closed after 11.2s
+ffmpeg error: ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+  built with gcc 13 (Ubuntu 13.2.0-23ubuntu3)
+  configuration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared
+  libavutil      58. 29.100 / 58. 29.100
+  libavcodec     60. 31.102 / 60. 31.102
+  libavformat    60. 16.100 / 60. 16.100
+  libavdevice    60.  3.100 / 60.  3.100
+  libavfilter     9. 12.100 /  9. 12.100
+  libswscale      7.  5.100 /  7.  5.100
+  libswresample   4. 12.100 /  4. 12.100
+  libpostproc    57.  3.100 / 57.  3.100
+ffmpeg error: [mp3 @ 0x5c2b31431ec0]
+ffmpeg error: Estimating duration from bitrate, this may be inaccurate
+ffmpeg error: Input #0, mp3, from '/mnt/plex/Music/mp3/The Rolling Stones/Steel Wheels/12 Slipping Away.mp3':
+ffmpeg error: Metadata:
+ffmpeg error: title           :
+ffmpeg error: Slipping Away
+ffmpeg error: artist          :
+ffmpeg error: The Rolling Stones
+ffmpeg error: TCM             : K. Richards/M. Jagger
+    album           : Steel Wheels
+    track           : 12/12
+    TPA             : 1/1
+    TT1             : TodM (F)
+    genre           : Rock
+    encoded_by      : iTunes v6.0.2.23
+    iTunNORM        :  000002D5 0000029F 00002909 000038F6 0003ADD6 0003B5B1 00007405 0000748F 0002B8D6 00035387
+    iTunSMPB        :  00000000 00000210 00000768 0000000000B4CA08 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+    iTunes_CDDB_IDs : 12+AC95F4520279E535E5639467590404AD+439632
+    date            : 1989
+  Duration: 00:04:28.72, start: 0.000000, bitrate: 340 kb/s
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 320 kb/s
+  Stream #0:1: Video: mjpeg (Baseline), yuvj420p(pc, bt470bg/unknown/unknown), 940x941, 90k tbr, 90k tbn (attached pic)
+    Metadata:
+      comment         : Other
+Stream mapping:
+  Stream #0:0 -> #0:0 (mp3 (mp3float) -> mp3 (libmp3lame))
+Press [q] to stop, [?] for help
+▶ Now playing: The Rolling Stones – Slipping Away
+ffmpeg error: Output #0, mp3, to 'pipe:1':
+  Metadata:
+    TIT2            : Slipping Away
+    TPE1            : The Rolling Stones
+    TCM             : K. Richards/M. Jagger
+    TALB            : Steel Wheels
+    TRCK            : 12/12
+    TPA             : 1/1
+    TT1             : TodM (F)
+    TCON            : Rock
+    TENC            : iTunes v6.0.2.23
+    iTunNORM        :  000002D5 0000029F 00002909 000038F6 0003ADD6 0003B5B1 00007405 0000748F 0002B8D6 00035387
+    iTunSMPB        :  00000000 00000210 00000768 0000000000B4CA08 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+    iTunes_CDDB_IDs : 12+AC95F4520279E535E5639467590404AD+439632
+    TDRC            : 1989
+    TSSE            : Lavf60.16.100
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 128 kb/s
+    Metadata:
+      encoder         : Lavc60.31.102 libmp3lame
+size=       0kB time=N/A bitrate=N/A speed=N/A
+ffmpeg error: size=     278kB time=00:00:17.73 bitrate= 128.3kbits/s speed=35.5x
+ffmpeg error: size=     554kB time=00:00:35.42 bitrate= 128.1kbits/s speed=35.4x
+ffmpeg error: size=     874kB time=00:00:55.85 bitrate= 128.1kbits/s speed=37.2x
+ffmpeg error: size=    1197kB time=00:01:16.53 bitrate= 128.1kbits/s speed=38.3x
+ffmpeg error: size=    1500kB time=00:01:35.97 bitrate= 128.0kbits/s speed=38.4x
+ffmpeg error: size=    1750kB time=00:01:51.96 bitrate= 128.0kbits/s speed=37.1x
+ffmpeg error: size=    2010kB time=00:02:08.60 bitrate= 128.0kbits/s speed=36.5x
+ffmpeg error: size=    2316kB time=00:02:28.16 bitrate= 128.0kbits/s speed=36.9x
+ffmpeg error: size=    2613kB time=00:02:47.21 bitrate= 128.0kbits/s speed=  37x
+ffmpeg error: size=    2901kB time=00:03:05.65 bitrate= 128.0kbits/s speed=36.9x
+ffmpeg error: size=    3207kB time=00:03:25.16 bitrate= 128.0kbits/s speed=37.1x
+ffmpeg error: size=    3490kB time=00:03:43.37 bitrate= 128.0kbits/s speed=  37x
+ffmpeg error: size=    3778kB time=00:04:01.76 bitrate= 128.0kbits/s speed=  37x
+ffmpeg error: size=    4100kB time=00:04:22.37 bitrate= 128.0kbits/s speed=37.3x
+ffmpeg error: [out#0/mp3 @ 0x5c2b314354c0] video:0kB audio:4199kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.013930%
+ffmpeg error: size=    4200kB time=00:04:28.69 bitrate= 128.0kbits/s speed=37.4x
+⏹ ffmpeg closed after 7.5s
+ffmpeg error: ffmpeg version 6.1.1-3ubuntu5
+ffmpeg error: Copyright (c) 2000-2023 the FFmpeg developers
+ffmpeg error: built with gcc 13 (Ubuntu 13.2.0-23ubuntu3)
+ffmpeg error: configuration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared
+ffmpeg error: libavutil      58. 29.100 / 58. 29.100
+ffmpeg error: libavcodec     60. 31.102 / 60. 31.102
+ffmpeg error: libavformat    60. 16.100 / 60. 16.100
+ffmpeg error: libavdevice    60.  3.100 / 60.  3.100
+ffmpeg error: libavfilter     9. 12.100 /  9. 12.100
+ffmpeg error: libswscale      7.  5.100 /  7.  5.100
+ffmpeg error: libswresample   4. 12.100 /  4. 12.100
+ffmpeg error: libpostproc    57.  3.100 / 57.  3.100
+ffmpeg error: Input #0, flac, from '/mnt/plex/Music/FLAC/John Fahey/John Fahey - 1980 - Yes! Jesus Loves Me (Guitar Hymns)/06 For All The Beauty Of The Earth.flac':
+  Metadata:
+    ALBUM           : Yes! Jesus Loves Me (Guitar Hymns)
+    ARTIST          : John Fahey
+    DATE            : 1980
+    GENRE           : Gospel
+    TITLE           : For All The Beauty Of The Earth
+    TOTALTRACKS     : 20
+    track           : 6
+  Duration: 00:01:36.99, start: 0.000000, bitrate: 708 kb/s
+  Stream #0:0: Audio: flac, 44100 Hz, stereo, s16
+ffmpeg error: Stream mapping:
+  Stream #0:0 -> #0:0 (flac (native) -> mp3 (libmp3lame))
+Press [q] to stop, [?] for help
+▶ Now playing: John Fahey – For All The Beauty Of The Earth
+ffmpeg error: Output #0, mp3, to 'pipe:1':
+  Metadata:
+    TALB            : Yes! Jesus Loves Me (Guitar Hymns)
+    TPE1            : John Fahey
+    TDRC            : 1980
+    TCON            : Gospel
+    TIT2            : For All The Beauty Of The Earth
+    TOTALTRACKS     : 20
+    TRCK            : 6
+    TSSE            : Lavf60.16.100
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, s16p, 128 kb/s
+    Metadata:
+      encoder         : Lavc60.31.102 libmp3lame
+ffmpeg error: size=       0kB time=00:00:00.00 bitrate=1718.6kbits/s speed=1.28x
+ffmpeg error: size=     295kB time=00:00:18.88 bitrate= 128.1kbits/s speed=37.6x
+ffmpeg error: size=     592kB time=00:00:37.90 bitrate= 128.0kbits/s speed=37.8x
+ffmpeg error: size=     889kB time=00:00:56.92 bitrate= 127.9kbits/s speed=37.8x
+ffmpeg error: size=    1167kB time=00:01:14.68 bitrate= 128.0kbits/s speed=37.2x
+ffmpeg error: size=    1469kB time=00:01:34.01 bitrate= 128.0kbits/s speed=37.5x
+ffmpeg error: [libmp3lame @ 0x62ad9d393cc0] Trying to remove 1152 samples, but the queue is empty
+ffmpeg error: [out#0/mp3 @ 0x62ad9d390dc0] video:0kB audio:1516kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.014748%
+size=    1517kB time=00:01:36.99 bitrate= 128.1kbits/s speed=38.3x
+⏹ ffmpeg closed after 2.7s
+ffmpeg error: ffmpeg version 6.1.1-3ubuntu5
+ffmpeg error: Copyright (c) 2000-2023 the FFmpeg developers
+ffmpeg error: built with gcc 13 (Ubuntu 13.2.0-23ubuntu3)
+ffmpeg error: configuration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared
+ffmpeg error: libavutil      58. 29.100 / 58. 29.100
+ffmpeg error: libavcodec     60. 31.102 / 60. 31.102
+ffmpeg error: libavformat    60. 16.100 / 60. 16.100
+ffmpeg error: libavdevice    60.  3.100 / 60.  3.100
+ffmpeg error: libavfilter     9. 12.100 /  9. 12.100
+ffmpeg error: libswscale      7.  5.100 /  7.  5.100
+ffmpeg error: libswresample   4. 12.100 /  4. 12.100
+ffmpeg error: libpostproc    57.  3.100 / 57.  3.100
+ffmpeg error: [mp3 @ 0x6441f42d0ec0] Estimating duration from bitrate, this may be inaccurate
+ffmpeg error: Input #0, mp3, from '/mnt/plex/Music/mp3/Genesis/cd 4 - Ray wilson/...Calling all stations...Singles/14-Nowhere Else To Turn (Bonus).mp3':
+  Metadata:
+    album           : ...Calling all stations...Singles
+    artist          : Genesis
+    title           : Nowhere else to turn
+    track           : 14
+    iTunNORM        :  00000730 000006C3 00001667 000015A8 00009C85 00009C57 00006915 00007088 0003D090 0003D090
+  Duration: 00:04:33.59, start: 0.000000, bitrate: 192 kb/s
+  Stream #0:0: Audio: mp2, 44100 Hz, stereo, fltp, 192 kb/s
+  Stream #0:1: Video: mjpeg (Baseline), yuvj420p(pc, bt470bg/unknown/unknown), 116x101 [SAR 96:96 DAR 116:101], 90k tbr, 90k tbn (attached pic)
+    Metadata:
+      comment         : Cover (front)
+ffmpeg error: Stream mapping:
+  Stream #0:0 -> #0:0 (mp2 (native) -> mp3 (libmp3lame))
+Press [q] to stop, [?] for help
+▶ Now playing: Genesis – Nowhere else to turn
+ffmpeg error: Output #0, mp3, to 'pipe:1':
+  Metadata:
+    TALB            : ...Calling all stations...Singles
+    TPE1            : Genesis
+    TIT2            : Nowhere else to turn
+    TRCK            : 14
+    iTunNORM        :  00000730 000006C3 00001667 000015A8 00009C85 00009C57 00006915 00007088 0003D090 0003D090
+    TSSE            : Lavf60.16.100
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, s16p, 128 kb/s
+    Metadata:
+      encoder         : Lavc60.31.102 libmp3lame
+size=       0kB time=N/A bitrate=N/A speed=N/A
+ffmpeg error: size=     290kB time=00:00:18.57 bitrate= 128.1kbits/s speed=  37x
+ffmpeg error: size=     570kB time=00:00:36.44 bitrate= 128.1kbits/s speed=36.4x
+ffmpeg error: size=     849kB time=00:00:54.30 bitrate= 128.0kbits/s speed=36.1x
+ffmpeg error: size=    1181kB time=00:01:15.59 bitrate= 128.0kbits/s speed=37.7x
+ffmpeg error: size=    1488kB time=00:01:35.24 bitrate= 128.0kbits/s speed=  38x
+ffmpeg error: size=    1788kB time=00:01:54.39 bitrate= 128.0kbits/s speed=  38x
+ffmpeg error: size=    2084kB time=00:02:13.38 bitrate= 128.0kbits/s speed=  38x
+ffmpeg error: size=    2418kB time=00:02:34.72 bitrate= 128.0kbits/s speed=38.6x
+ffmpeg error: size=    2742kB time=00:02:55.49 bitrate= 128.0kbits/s speed=38.9x
+ffmpeg error: size=    3093kB time=00:03:17.90 bitrate= 128.0kbits/s speed=39.5x
+ffmpeg error: size=    3399kB time=00:03:37.49 bitrate= 128.0kbits/s speed=39.5x
+ffmpeg error: size=    3714kB time=00:03:57.66 bitrate= 128.0kbits/s speed=39.6x
+ffmpeg error: size=    4037kB time=00:04:18.35 bitrate= 128.0kbits/s speed=39.7x
+ffmpeg error: [out#0/mp3 @ 0x6441f42d46c0] video:0kB audio:4282kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.006067%
+size=    4282kB time=00:04:33.97 bitrate= 128.0kbits/s speed=40.1x
+⏹ ffmpeg closed after 7.0s
+ffmpeg error: ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+  built with gcc 13 (Ubuntu 13.2.0-23ubuntu3)
+  configuration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared
+  libavutil      58. 29.100 / 58. 29.100
+  libavcodec     60. 31.102 / 60. 31.102
+  libavformat    60. 16.100 / 60. 16.100
+  libavdevice    60.  3.100 / 60.  3.100
+  libavfilter     9. 12.100 /  9. 12.100
+  libswscale      7.  5.100 /  7.  5.100
+  libswresample   4. 12.100 /  4. 12.100
+  libpostproc    57.  3.100 / 57.  3.100
+ffmpeg error: Input #0, mp3, from '/mnt/plex/Music/mp3/Peter Gabriel/Peter Gabriel albums/Peter Gabriel-Revisited-2001/01 - On The Air.mp3':
+  Metadata:
+    album           : Revisited
+    artist          : Peter Gabriel
+    comment         : , AG# 350286FE
+    genre           : Pop
+    title           : On The Air
+    date            : 2001
+  Duration: 00:05:33.87, start: 0.000000, bitrate: 124 kb/s
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 123 kb/s
+ffmpeg error: Stream mapping:
+  Stream #0:0 -> #0:0 (mp3 (mp3float) -> mp3 (libmp3lame))
+Press [q] to stop, [?] for help
+▶ Now playing: Peter Gabriel – On The Air
+ffmpeg error: Output #0, mp3, to 'pipe:1':
+  Metadata:
+    TALB            : Revisited
+    TPE1            : Peter Gabriel
+    comment         : , AG# 350286FE
+    TCON            : Pop
+    TIT2            : On The Air
+    TDRC            : 2001
+    TSSE            : Lavf60.16.100
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 128 kb/s
+    Metadata:
+      encoder         : Lavc60.31.102 libmp3lame
+size=       0kB time=N/A bitrate=N/A speed=N/A
+ffmpeg error: size=     279kB time=00:00:17.84 bitrate= 128.1kbits/s speed=35.7x
+ffmpeg error: size=     603kB time=00:00:38.58 bitrate= 128.0kbits/s speed=38.6x
+ffmpeg error: size=     918kB time=00:00:58.69 bitrate= 128.1kbits/s speed=39.1x
+ffmpeg error: size=    1178kB time=00:01:15.36 bitrate= 128.0kbits/s speed=37.7x
+ffmpeg error: size=    1564kB time=00:01:40.07 bitrate= 128.0kbits/s speed=  40x
+ffmpeg error: size=    1915kB time=00:02:02.54 bitrate= 128.0kbits/s speed=40.8x
+ffmpeg error: size=    2168kB time=00:02:18.76 bitrate= 128.0kbits/s speed=39.6x
+ffmpeg error: size=    2476kB time=00:02:38.43 bitrate= 128.0kbits/s speed=39.6x
+ffmpeg error: size=    2817kB time=00:03:00.29 bitrate= 128.0kbits/s speed=  40x
+ffmpeg error: size=    3144kB time=00:03:21.19 bitrate= 128.0kbits/s speed=40.2x
+ffmpeg error: size=    3470kB time=00:03:42.06 bitrate= 128.0kbits/s speed=40.4x
+ffmpeg error: size=    3779kB time=00:04:01.81 bitrate= 128.0kbits/s speed=40.3x
+ffmpeg error: size=    4119kB time=00:04:23.55 bitrate= 128.0kbits/s speed=40.5x
+ffmpeg error: size=    4406kB time=00:04:41.96 bitrate= 128.0kbits/s speed=40.3x
+ffmpeg error: size=    4645kB time=00:04:57.30 bitrate= 128.0kbits/s speed=39.6x
+ffmpeg error: size=    4939kB time=00:05:16.08 bitrate= 128.0kbits/s speed=39.5x
+ffmpeg error: [out#0/mp3 @ 0x61f15c2e6e40] video:0kB audio:5217kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.003332%
+size=    5217kB time=00:05:33.81 bitrate= 128.0kbits/s speed=39.4x
+⏹ ffmpeg closed after 8.6s
+ffmpeg error: ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+  built with gcc 13 (Ubuntu 13.2.0-23ubuntu3)
+  configuration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared
+  libavutil      58. 29.100 / 58. 29.100
+  libavcodec     60. 31.102 / 60. 31.102
+  libavformat    60. 16.100 / 60. 16.100
+  libavdevice    60.  3.100 / 60.  3.100
+  libavfilter     9. 12.100 /  9. 12.100
+  libswscale      7.  5.100 /  7.  5.100
+  libswresample   4. 12.100 /  4. 12.100
+  libpostproc    57.  3.100 / 57.  3.100
+ffmpeg error: Input #0, mp3, from '/mnt/plex/Music/mp3/Marc Lavoine/Marc Lavoine/09-Deux guitarres au soleil.mp3':
+ffmpeg error: Metadata:
+ffmpeg error: comment         :
+ffmpeg error: 000004C4 000005A8 0000211C 00001DBE 0001D4EE 0001D4EE 00008000 00008000 00035BA5 00015FBE
+ffmpeg error: publisher       :
+ffmpeg error: Universal International
+ffmpeg error: track           :
+ffmpeg error: 9
+ffmpeg error: album           :
+ffmpeg error: Marc Lavoine
+ffmpeg error: TLEN            :
+ffmpeg error: 283186
+ffmpeg error: album_artist    :
+ffmpeg error: Marc Lavoine
+ffmpeg error: title           :
+ffmpeg error: Deux guitarres au soleil
+ffmpeg error: genre           :
+ffmpeg error: Pop
+ffmpeg error: composer        :
+ffmpeg error: Marc Lavoine/Romano Musumarra
+ffmpeg error: artist          : Marc Lavoine
+    date            : 2001
+    id3v2_priv.WM/MediaClassSecondaryID: \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00
+    id3v2_priv.WM/MediaClassPrimaryID: \xbc}`\xd1#\xe3\xe2K\x86\xa1H\xa4*(D\x1e
+    id3v2_priv.WM/Provider: A\x00M\x00G\x00\x00\x00
+    id3v2_priv.WM/WMContentID: ?\xd4!\xf9\x80\xa4=E\xa5_'\xb8&\xf2\x1d\xc1
+    id3v2_priv.WM/WMCollectionID: \xf4\x99\x8b\x001\xfa\x07F\x97Er\xf1\x83\x0aD\x84
+    id3v2_priv.WM/WMCollectionGroupID: \xf4\x99\x8b\x001\xfa\x07F\x97Er\xf1\x83\x0aD\x84
+    id3v2_priv.WM/UniqueFileIdentifier: A\x00M\x00G\x00a\x00_\x00i\x00d\x00=\x00R\x00 \x00 \x00 \x005\x006\x003\x001\x008\x004\x00;\x00A\x00M\x00G\x00p\x00_\x00i\x00d\x00=\x00P\x00 \x00 \x00 \x001\x004\x001\x006\x002\x008\x00;\x00A\x00M\x00G\x00t\x00_\x00i\x00d\x00=\x00T\x00 \x00 \x005\x002\x00
+  Duration: 00:04:43.25, start: 0.025056, bitrate: 192 kb/s
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 192 kb/s
+    Metadata:
+      encoder         : LAME3.92 
+  Stream #0:1: Video: mjpeg (Baseline), yuvj420p(pc, bt470bg/unknown/unknown), 300x300, 90k tbr, 90k tbn (attached pic)
+    Metadata:
+      title           : thumbnail
+      comment         : Cover (front)
+Stream mapping:
+  Stream #0:0 -> #0:0 (mp3 (mp3float) -> mp3 (libmp3lame))
+Press [q] to stop, [?] for help
+▶ Now playing: Marc Lavoine – Deux guitarres au soleil
+ffmpeg error: Output #0, mp3, to 'pipe:1':
+ffmpeg error: Metadata:
+ffmpeg error: comment         :
+ffmpeg error: 000004C4 000005A8 0000211C 00001DBE 0001D4EE 0001D4EE 00008000 00008000 00035BA5 00015FBE
+    TPUB            : Universal International
+    TRCK            : 9
+    TALB            : Marc Lavoine
+    TLEN            : 283186
+    TPE2            : Marc Lavoine
+    TIT2            : Deux guitarres au soleil
+    TCON            : Pop
+    TCOM            : Marc Lavoine/Romano Musumarra
+    TPE1            : Marc Lavoine
+    TDRC            : 2001
+    id3v2_priv.WM/MediaClassSecondaryID: \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00
+    id3v2_priv.WM/MediaClassPrimaryID: \xbc}`\xd1#\xe3\xe2K\x86\xa1H\xa4*(D\x1e
+    id3v2_priv.WM/Provider: A\x00M\x00G\x00\x00\x00
+    id3v2_priv.WM/WMContentID: ?\xd4!\xf9\x80\xa4=E\xa5_'\xb8&\xf2\x1d\xc1
+    id3v2_priv.WM/WMCollectionID: \xf4\x99\x8b\x001\xfa\x07F\x97Er\xf1\x83\x0aD\x84
+    id3v2_priv.WM/WMCollectionGroupID: \xf4\x99\x8b\x001\xfa\x07F\x97Er\xf1\x83\x0aD\x84
+    id3v2_priv.WM/UniqueFileIdentifier: A\x00M\x00G\x00a\x00_\x00i\x00d\x00=\x00R\x00 \x00 \x00 \x005\x006\x003\x001\x008\x004\x00;\x00A\x00M\x00G\x00p\x00_\x00i\x00d\x00=\x00P\x00 \x00 \x00 \x001\x004\x001\x006\x002\x008\x00;\x00A\x00M\x00G\x00t\x00_\x00i\x00d\x00=\x00T\x00 \x00 \x005\x002\x00
+    TSSE            : Lavf60.16.100
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 128 kb/s
+    Metadata:
+      encoder         : Lavc60.31.102 libmp3lame
+size=       0kB time=N/A bitrate=N/A speed=N/A
+ffmpeg error: size=     297kB time=00:00:18.91 bitrate= 128.5kbits/s speed=37.8x
+ffmpeg error: size=     591kB time=00:00:37.74 bitrate= 128.2kbits/s speed=37.7x
+ffmpeg error: size=     848kB time=00:00:54.20 bitrate= 128.1kbits/s speed=36.1x
+ffmpeg error: size=    1136kB time=00:01:12.64 bitrate= 128.1kbits/s speed=36.2x
+ffmpeg error: size=    1404kB time=00:01:29.81 bitrate= 128.0kbits/s speed=35.8x
+ffmpeg error: size=    1684kB time=00:01:47.73 bitrate= 128.1kbits/s speed=35.8x
+ffmpeg error: size=    1949kB time=00:02:04.68 bitrate= 128.1kbits/s speed=35.6x
+ffmpeg error: size=    2253kB time=00:02:24.17 bitrate= 128.0kbits/s speed=  36x
+ffmpeg error: size=    2611kB time=00:02:47.08 bitrate= 128.0kbits/s speed=37.1x
+ffmpeg error: size=    2919kB time=00:03:06.77 bitrate= 128.0kbits/s speed=37.3x
+ffmpeg error: size=    3213kB time=00:03:25.58 bitrate= 128.0kbits/s speed=37.3x
+ffmpeg error: size=    3514kB time=00:03:44.86 bitrate= 128.0kbits/s speed=37.4x
+ffmpeg error: size=    3817kB time=00:04:04.21 bitrate= 128.0kbits/s speed=37.5x
+ffmpeg error: size=    4112kB time=00:04:23.08 bitrate= 128.0kbits/s speed=37.5x
+ffmpeg error: [out#0/mp3 @ 0x5ab609704240]
+ffmpeg error: video:0kB audio:4425kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.017941%
+size=    4426kB time=00:04:43.16 bitrate= 128.0kbits/s speed=37.9x
+⏹ ffmpeg closed after 7.6s
+ffmpeg error: ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+  built with gcc 13 (Ubuntu 13.2.0-23ubuntu3)
+  configuration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared
+  libavutil      58. 29.100 / 58. 29.100
+  libavcodec     60. 31.102 / 60. 31.102
+  libavformat    60. 16.100 / 60. 16.100
+  libavdevice    60.  3.100 / 60.  3.100
+  libavfilter     9. 12.100 /  9. 12.100
+  libswscale      7.  5.100 /  7.  5.100
+  libswresample   4. 12.100 /  4. 12.100
+  libpostproc    57.  3.100 / 57.  3.100
+ffmpeg error: Input #0, mp3, from '/mnt/plex/Music/mp3/Alain Chamfort/Elles et Lui - 2012/06 L'Ennemi Dans La Glace.mp3':
+  Metadata:
+    genre           : Chanson
+    track           : 06/12
+    album           : Elles & Lui
+    album_artist    : Alain Chamfort
+    title           : L'ennemi dans la glace
+    artist          : Alain Chamfort
+    disc            : 1/1
+    publisher       : Mercury Records
+    comment         :  
+    composer        : Alain Chamfort/Inger Asten/Marc Moulin
+    date            : 2012
+    id3v2_priv.WM/MediaClassSecondaryID: \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00
+    id3v2_priv.WM/MediaClassPrimaryID: \xbc}`\xd1#\xe3\xe2K\x86\xa1H\xa4*(D\x1e
+    id3v2_priv.WM/Provider:
+ffmpeg error: A\x00M\x00G\x00\x00\x00
+    id3v2_priv.WM/WMContentID: \x19z4>]#\x9cE\x97?=gV\x12\x0b\xbe
+    id3v2_priv.WM/WMCollectionID: \x03da@\xe1\x85dH\x98\xad\xbc@\xe2\x18\xb6l
+    id3v2_priv.WM/WMCollectionGroupID: \x03da@\xe1\x85dH\x98\xad\xbc@\xe2\x18\xb6l
+    id3v2_priv.WM/UniqueFileIdentifier: A\x00M\x00G\x00a\x00_\x00i\x00d\x00=\x00R\x00 \x00 \x002\x005\x000\x000\x006\x002\x004\x00;\x00A\x00M\x00G\x00p\x00_\x00i\x00d\x00=\x00P\x00 \x00 \x00 \x002\x000\x004\x004\x009\x003\x00;\x00A\x00M\x00G\x00t\x00_\x00i\x00d\x00=\x00T\x00 \x002\x006\x008\x00
+  Duration: 00:03:55.99, start: 0.025056, bitrate: 320 kb/s
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 320 kb/s
+    Metadata:
+      encoder         : LAME3.98r
+  Stream #0:1: Video: mjpeg (Baseline), yuvj420p(pc, bt470bg/unknown/unknown), 312x312 [SAR 1:1 DAR 1:1], 90k tbr, 90k tbn (attached pic)
+    Metadata:
+      comment         : Cover (front)
+ffmpeg error: Stream mapping:
+ffmpeg error: Stream #0:0 -> #0:0 (mp3 (mp3float) -> mp3 (libmp3lame))
+Press [q] to stop, [?] for help
+▶ Now playing: Alain Chamfort – L'ennemi dans la glace
+ffmpeg error: Output #0, mp3, to 'pipe:1':
+  Metadata:
+    TCON            : Chanson
+    TRCK            : 06/12
+    TALB            : Elles & Lui
+    TPE2            : Alain Chamfort
+    TIT2            : L'ennemi dans la glace
+    TPE1            : Alain Chamfort
+    TPOS            : 1/1
+    TPUB            : Mercury Records
+    comment         :  
+    TCOM            : Alain Chamfort/Inger Asten/Marc Moulin
+    TDRC            : 2012
+    id3v2_priv.WM/MediaClassSecondaryID: \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00
+    id3v2_priv.WM/MediaClassPrimaryID: \xbc}`\xd1#\xe3\xe2K\x86\xa1H\xa4*(D\x1e
+    id3v2_priv.WM/Provider: A\x00M\x00G\x00\x00\x00
+    id3v2_priv.WM/WMContentID: \x19z4>]#\x9cE\x97?=gV\x12\x0b\xbe
+    id3v2_priv.WM/WMCollectionID: \x03da@\xe1\x85dH\x98\xad\xbc@\xe2\x18\xb6l
+    id3v2_priv.WM/WMCollectionGroupID: \x03da@\xe1\x85dH\x98\xad\xbc@\xe2\x18\xb6l
+    id3v2_priv.WM/UniqueFileIdentifier: A\x00M\x00G\x00a\x00_\x00i\x00d\x00=\x00R\x00 \x00 \x002\x005\x000\x000\x006\x002\x004\x00;\x00A\x00M\x00G\x00p\x00_\x00i\x00d\x00=\x00P\x00 \x00 \x00 \x002\x000\x004\x004\x009\x003\x00;\x00A\x00M\x00G\x00t\x00_\x00i\x00d\x00=\x00T\x00 \x002\x006\x008\x00
+    TSSE            : Lavf60.16.100
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 128 kb/s
+    Metadata:
+      encoder         : Lavc60.31.102 libmp3lame
+size=       0kB time=N/A bitrate=N/A speed=N/A
+ffmpeg error: size=     296kB time=00:00:18.88 bitrate= 128.3kbits/s speed=37.5x
+ffmpeg error: size=     613kB time=00:00:39.18 bitrate= 128.1kbits/s speed=39.1x
+ffmpeg error: size=     906kB time=00:00:58.12 bitrate= 127.8kbits/s speed=38.7x
+ffmpeg error: size=    1126kB time=00:01:12.04 bitrate= 128.1kbits/s speed=35.9x
+ffmpeg error: size=    1401kB time=00:01:29.65 bitrate= 128.0kbits/s speed=35.8x
+ffmpeg error: size=    1672kB time=00:01:46.97 bitrate= 128.1kbits/s speed=35.6x
+ffmpeg error: size=    1952kB time=00:02:04.89 bitrate= 128.0kbits/s speed=35.6x
+ffmpeg error: size=    2223kB time=00:02:22.21 bitrate= 128.0kbits/s speed=35.5x
+ffmpeg error: size=    2531kB time=00:02:41.93 bitrate= 128.1kbits/s speed=35.9x
+ffmpeg error: size=    2766kB time=00:02:56.98 bitrate= 128.1kbits/s speed=35.3x
+ffmpeg error: size=    3081kB time=00:03:17.14 bitrate= 128.0kbits/s speed=35.8x
+ffmpeg error: size=    3348kB time=00:03:34.25 bitrate= 128.0kbits/s speed=35.6x
+ffmpeg error: size=    3584kB time=00:03:49.33 bitrate= 128.0kbits/s speed=35.2x
+ffmpeg error: [out#0/mp3 @ 0x60069193ca00] video:0kB audio:3687kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.019360%
+size=    3688kB time=00:03:55.93 bitrate= 128.1kbits/s speed=35.4x
+⏹ ffmpeg closed after 6.8s
+ffmpeg error: ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+  built with gcc 13 (Ubuntu 13.2.0-23ubuntu3)
+  configuration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared
+  libavutil      58. 29.100 / 58. 29.100
+  libavcodec     60. 31.102 / 60. 31.102
+  libavformat    60. 16.100 / 60. 16.100
+  libavdevice    60.  3.100 / 60.  3.100
+  libavfilter     9. 12.100 /  9. 12.100
+  libswscale      7.  5.100 /  7.  5.100
+  libswresample   4. 12.100 /  4. 12.100
+  libpostproc    57.  3.100 / 57.  3.100
+ffmpeg error: [mp3 @ 0x58ac7663bec0] Skipping 417 bytes of junk at 2201.
+[mp3 @ 0x58ac7663bec0] Estimating duration from bitrate, this may be inaccurate
+Input #0, mp3, from '/mnt/plex/Music/mp3/Putumayo/¡mo´vida! 2000/04 Patricia Melecio - USA  Funky Latin Boogalú.mp3':
+  Metadata:
+    album           : Mo' Vida!
+    artist          : Putumayo
+    title           : Patricia Melecio - USA / Funk
+    track           : 4
+    iTunNORM        :  0000093F 000009E1 0000383B 0000368E 0000EA77 0000EA77 00006BEA 000069D0 000138AE 00027100
+  Duration: 00:04:19.40, start: 0.000000, bitrate: 128 kb/s
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 128 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (mp3 (mp3float) -> mp3 (libmp3lame))
+Press [q] to stop, [?] for help
+▶ Now playing: Putumayo – Patricia Melecio - USA / Funk
+ffmpeg error: Output #0, mp3, to 'pipe:1':
+  Metadata:
+    TALB            : Mo' Vida!
+    TPE1            : Putumayo
+    TIT2            : Patricia Melecio - USA / Funk
+    TRCK            : 4
+    iTunNORM        :  0000093F 000009E1 0000383B 0000368E 0000EA77 0000EA77 00006BEA 000069D0 000138AE 00027100
+    TSSE            : Lavf60.16.100
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 128 kb/s
+    Metadata:
+      encoder         : Lavc60.31.102 libmp3lame
+size=       0kB time=N/A bitrate=N/A speed=N/A
+ffmpeg error: size=     340kB time=00:00:21.70 bitrate= 128.2kbits/s speed=43.4x
+ffmpeg error: size=     601kB time=00:00:38.45 bitrate= 128.0kbits/s speed=38.4x
+ffmpeg error: size=     898kB time=00:00:57.54 bitrate= 127.8kbits/s speed=38.3x
+ffmpeg error: size=    1226kB time=00:01:18.55 bitrate= 127.9kbits/s speed=39.2x
+ffmpeg error: size=    1541kB time=00:01:38.56 bitrate= 128.1kbits/s speed=39.4x
+ffmpeg error: size=    1866kB time=00:01:59.38 bitrate= 128.0kbits/s speed=39.8x
+ffmpeg error: size=    2155kB time=00:02:17.84 bitrate= 128.0kbits/s speed=39.4x
+ffmpeg error: size=    2423kB time=00:02:35.03 bitrate= 128.0kbits/s speed=38.7x
+ffmpeg error: size=    2677kB time=00:02:51.39 bitrate= 128.0kbits/s speed=38.1x
+ffmpeg error: size=    2943kB time=00:03:08.31 bitrate= 128.0kbits/s speed=37.6x
+ffmpeg error: size=    3260kB time=00:03:28.61 bitrate= 128.0kbits/s speed=37.9x
+ffmpeg error: size=    3611kB time=00:03:51.10 bitrate= 128.0kbits/s speed=38.5x
+ffmpeg error: size=    3926kB time=00:04:11.24 bitrate= 128.0kbits/s speed=38.6x
+ffmpeg error: [out#0/mp3 @ 0x58ac7663dec0] video:0kB audio:4053kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 0.006047%
+ffmpeg error: size=    4054kB time=00:04:19.37 bitrate= 128.0kbits/s speed=38.6x
+⏹ ffmpeg closed after 6.8s
+ffmpeg error: ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+  built with gcc 13 (Ubuntu 13.2.0-23ubuntu3)
+  configuration: --prefix=/usr --extra-version=3ubuntu5 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcaca --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --disable-libmfx --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libjack --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-pocketsphinx --enable-librsvg --enable-libjxl --enable-shared
+ffmpeg error: libavutil      58. 29.100 / 58. 29.100
+  libavcodec     60. 31.102 / 60. 31.102
+  libavformat    60. 16.100 / 60. 16.100
+  libavdevice    60.  3.100 / 60.  3.100
+  libavfilter     9. 12.100 /  9. 12.100
+  libswscale      7.  5.100 /  7.  5.100
+  libswresample   4. 12.100 /  4. 12.100
+  libpostproc    57.  3.100 / 57.  3.100
+ffmpeg error: [mp3 @ 0x5af0d2857ec0] Estimating duration from bitrate, this may be inaccurate
+ffmpeg error: Input #0, mp3, from '/mnt/plex/Music/mp3/Beatles/Beatles Compilation/Can't buy me love.mp3':
+  Metadata:
+    album           : Compilation
+    artist          : The Beatles
+    title           : Can't buy me love
+    track           : 05
+    iTunNORM        :  00000F0B 00000EEA 00002D4C 00002DE3 0001D505 0001D505 0000644F 000066CA 0001D505 00015F90
+  Duration: 00:02:14.98, start: 0.000000, bitrate: 197 kb/s
+ffmpeg error: Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 128 kb/s
+  Stream #0:1: Video: mjpeg (Baseline), yuvj444p(pc, bt470bg/unknown/unknown), 2274x1530 [SAR 300:300 DAR 379:255], 90k tbr, 90k tbn (attached pic)
+    Metadata:
+      comment         : Other
+ffmpeg error: Stream mapping:
+  Stream #0:0 -> #0:0 (mp3 (mp3float) -> mp3 (libmp3lame))
+Press [q] to stop, [?] for help
+▶ Now playing: The Beatles – Can't buy me love
+ffmpeg error: Output #0, mp3, to 'pipe:1':
+  Metadata:
+    TALB            : Compilation
+    TPE1            : The Beatles
+    TIT2            : Can't buy me love
+    TRCK            : 05
+    iTunNORM        :  00000F0B 00000EEA 00002D4C 00002DE3 0001D505 0001D505 0000644F 000066CA 0001D505 00015F90
+    TSSE            : Lavf60.16.100
+  Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 128 kb/s
+    Metadata:
+      encoder         : Lavc60.31.102 libmp3lame
+size=       0kB time=N/A bitrate=N/A speed=N/A
+ffmpeg error: [mp3float @ 0x5af0d287ff00] Header missing
+[aist#0:0/mp3 @ 0x5af0d2877000] Error submitting packet to decoder: Invalid data found when processing input
+[mp3float @ 0x5af0d287ff00] overread, skip -5 enddists: -2 -2
+ffmpeg error: [mp3float @ 0x5af0d287ff00] overread, skip -7 enddists: -6 -6
+ffmpeg error: [mp3float @ 0x5af0d287ff00] Header missing
+[aist#0:0/mp3 @ 0x5af0d2877000] Error submitting packet to decoder: Invalid data found when processing input
+ffmpeg error: [mp3float @ 0x5af0d287ff00] overread, skip -6 enddists: -1 -1
+ffmpeg error: size=     331kB time=00:00:21.18 bitrate= 127.9kbits/s speed=42.3x
+ffmpeg error: [mp3float @ 0x5af0d287ff00]
+ffmpeg error: Header missing
+ffmpeg error: [aist#0:0/mp3 @ 0x5af0d2877000]
+ffmpeg error: Error submitting packet to decoder: Invalid data found when processing input
+ffmpeg error: [mp3float @ 0x5af0d287ff00]
+ffmpeg error: overread, skip -8 enddists: -6 -6
+[mp3float @ 0x5af0d287ff00] overread, skip -7 enddists: -5 -5
+[mp3float @ 0x5af0d287ff00] overread, skip -5 enddists: -2 -2
+ffmpeg error: [mp3float @ 0x5af0d287ff00] Header missing
+[aist#0:0/mp3 @ 0x5af0d2877000] Error submitting packet to decoder: Invalid data found when processing input
+ffmpeg error: [mp3float @ 0x5af0d287ff00] overread, skip -9 enddists: -4 -4
+[mp3float @ 0x5af0d287ff00] overread, skip -5 enddists: -4 -4
+[mp3float @ 0x5af0d287ff00] overread, skip -5 enddists: -2 -2
+ffmpeg error: size=     658kB time=00:00:42.18 bitrate= 127.7kbits/s speed=42.1x
+ffmpeg error: [mp3float @ 0x5af0d287ff00] Header missing
+[aist#0:0/mp3 @ 0x5af0d2877000] Error submitting packet to decoder: Invalid data found when processing input
+ffmpeg error: [mp3float @ 0x5af0d287ff00] overread, skip -6 enddists: -3 -3
+ffmpeg error: [mp3float @ 0x5af0d287ff00]
+ffmpeg error: Header missing
+[aist#0:0/mp3 @ 0x5af0d2877000] Error submitting packet to decoder: Invalid data found when processing input
+ffmpeg error: [mp3float @ 0x5af0d287ff00]
+ffmpeg error: Header missing
+ffmpeg error: [aist#0:0/mp3 @ 0x5af0d2877000] Error submitting packet to decoder: Invalid data found when processing input
+ffmpeg error: [mp3float @ 0x5af0d287ff00] overread, skip -7 enddists: -3 -3
+ffmpeg error: size=    1066kB time=00:01:08.36 bitrate= 127.7kbits/s speed=45.5x
