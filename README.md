@@ -1,0 +1,83 @@
+# PapaStreams
+
+A self-hosted personal radio station for your local music library. PapaStreams shuffles your collection into a continuous MP3 stream that any device on the network can tune into — web browser, Android app, or Google Cast.
+
+## Features
+
+- Continuous shuffled radio stream transcoded on the fly with `ffmpeg`
+- Web player with now-playing metadata, album artwork, and live library stats
+- **HD / SD quality badge** and bitrate display for the currently playing track
+- Mode toggle between the full library and an HD-only (FLAC) subset
+- Skip and ban controls — banned songs move to a separate stream you can review
+- Android companion app with background playback and media-session controls
+- Google Cast support from both the web player and a dedicated cast page
+- Fast startup: seeds a handful of songs immediately and scans the full library in the background
+
+## Requirements
+
+- Node.js 18+
+- `ffmpeg` on the `PATH`
+- A directory of audio files (`.mp3`, `.flac`, `.ogg`, `.aac`, `.m4a`, `.opus`, `.wav`, `.wma`)
+
+## Quick start
+
+```bash
+git clone https://github.com/josephdahan-lab/papastreams.git
+cd papastreams
+MUSIC_DIR=/path/to/your/music ./start.sh
+```
+
+Then open <http://localhost:3000>.
+
+### Environment variables
+
+| Variable    | Default            | Description                                   |
+| ----------- | ------------------ | --------------------------------------------- |
+| `MUSIC_DIR` | `/mnt/plex/Music`  | Root directory to scan for audio files        |
+| `PORT`      | `3000`             | HTTP port for the web player and stream       |
+
+The server expects HD content under `MUSIC_DIR/FLAC` — tracks in that subtree are what the "HD Music" mode switches to.
+
+## How it works
+
+On startup the server loads a cached song list (`server/songs.cache.json`) if one exists, otherwise it seeds playback with the first 20 files it finds and kicks off a full metadata scan in the background. When the scan finishes, the library is hot-swapped in — no restart required.
+
+Clients connect to `/stream` (an infinite `audio/mpeg` response) and `/api/events` (Server-Sent Events carrying title, artist, album, artwork URL, quality, and bitrate).
+
+## API
+
+| Endpoint             | Method | Purpose                                      |
+| -------------------- | ------ | -------------------------------------------- |
+| `/stream`            | GET    | Main radio stream                            |
+| `/stream/banned`     | GET    | Stream of banned tracks                      |
+| `/api/events`        | GET    | SSE now-playing metadata                     |
+| `/api/status`        | GET    | Polling fallback for current track           |
+| `/api/stats`         | GET    | Library size, artist/album counts            |
+| `/api/artwork`       | GET    | Embedded or folder artwork for a track       |
+| `/api/skip`          | POST   | Skip the current track                      |
+| `/api/ban`           | POST   | Ban the current track                       |
+| `/api/banned`        | GET    | List of banned tracks                        |
+| `/api/unban`         | POST   | Unban a track by path                        |
+| `/api/mode`          | GET/POST | Switch between `all` and `hd` modes        |
+
+## Android app
+
+Sources live under [`android/`](android/). Build the APK with:
+
+```bash
+cd android
+./build-apk.sh
+```
+
+## Project layout
+
+```
+papastreams/
+├── server/          Node.js streaming server and web player
+│   ├── server.js
+│   ├── streamManager.js
+│   ├── musicScanner.js
+│   └── public/      Static web client
+├── android/         Kotlin Android app
+└── start.sh         Launcher script
+```
