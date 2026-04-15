@@ -2,7 +2,7 @@ import express from 'express';
 import { fileURLToPath } from 'url';
 import path from 'path';
 import fs from 'fs/promises';
-import { scanMusic, getArtwork } from './musicScanner.js';
+import { scanMusic, seedScan, getArtwork } from './musicScanner.js';
 import StreamManager from './streamManager.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -265,17 +265,36 @@ async function saveSongsToCache(songs) {
   await fs.writeFile(CACHE_FILE, JSON.stringify(songs, null, 2));
 }
 
+const LOSSLESS_EXTS = new Set(['.flac', '.wav', '.alac', '.ape']);
+
+function getQuality(song) {
+  const ext = path.extname(song.path || '').toLowerCase();
+  const lossless = song.lossless || LOSSLESS_EXTS.has(ext) || song.path?.startsWith(HD_DIR);
+  if (lossless) return 'HD';
+  if (song.bitrate && song.bitrate >= 256000) return 'HD';
+  return 'SD';
+}
+
+function formatBitrate(song) {
+  if (!song.bitrate) return null;
+  return `${Math.round(song.bitrate / 1000)} kbps`;
+}
+
 function toInfo(song, nextSong = null) {
   return {
     title: song.title,
     artist: song.artist,
     album: song.album,
     artworkUrl: `/api/artwork?song=${encodeURIComponent(song.path)}`,
+    quality: getQuality(song),
+    bitrate: formatBitrate(song),
     nextSong: nextSong ? {
       title: nextSong.title,
       artist: nextSong.artist,
       album: nextSong.album,
       artworkUrl: `/api/artwork?song=${encodeURIComponent(nextSong.path)}`,
+      quality: getQuality(nextSong),
+      bitrate: formatBitrate(nextSong),
     } : null,
   };
 }
@@ -308,51 +327,69 @@ stream.on('songChange', song => {
 });
 
 // ── Startup ───────────────────────────────────────────────────────────────────
-let songs;
-try {
-  songs = await loadSongsFromCache();
-  console.log(`Loaded ${songs.length} songs from cache`);
-} catch (e) {
-  console.log(`No cache found, scanning ${MUSIC_DIR} …`);
-  songs = await scanMusic(MUSIC_DIR);
-  if (songs.length === 0) {
-    console.error('No audio files found. Exiting.');
-    process.exit(1);
-  }
-  await saveSongsToCache(songs);
+function applySongs(songs) {
+  const bannedPaths = new Set(bannedList.map(s => s.path));
+  const mainSongs = songs.filter(song => !bannedPaths.has(song.path));
+  const bannedSongs = songs.filter(song => bannedPaths.has(song.path));
+  allSongs = mainSongs;
+  const filtered = currentMode === 'hd'
+    ? mainSongs.filter(s => s.path.startsWith(HD_DIR))
+    : mainSongs;
+  stream.loadSongs(filtered);
+  bannedStream.loadSongs(bannedSongs);
+  return { mainSongs, bannedSongs };
 }
 
-// Load banned songs and filter them out
 bannedList = await loadBanned();
-const bannedPaths = new Set(bannedList.map(s => s.path));
-const mainSongs = songs.filter(song => !bannedPaths.has(song.path));
-const bannedSongs = songs.filter(song => bannedPaths.has(song.path));
-
 if (bannedList.length > 0) {
   console.log(`Loaded ${bannedList.length} banned songs`);
 }
 
-allSongs = mainSongs;
-stream.loadSongs(mainSongs);
-bannedStream.loadSongs(bannedSongs);
+let cachedSongs = null;
+try {
+  cachedSongs = await loadSongsFromCache();
+  console.log(`Loaded ${cachedSongs.length} songs from cache`);
+  applySongs(cachedSongs);
+} catch {
+  console.log(`No cache found — seeding with a few songs so playback can start …`);
+  try {
+    const seed = await seedScan(MUSIC_DIR, 20);
+    if (seed.length > 0) {
+      console.log(`Seeded ${seed.length} songs; full scan will run in background.`);
+      applySongs(seed);
+    } else {
+      console.error(`No audio files found in ${MUSIC_DIR}.`);
+    }
+  } catch (e) {
+    console.error('Seed scan failed:', e);
+  }
+}
 
-const stats = computeStats(mainSongs);
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`\nPapaStreams is live!`);
   console.log(`  Web player  : http://localhost:${PORT}`);
   console.log(`  Audio stream : http://localhost:${PORT}/stream\n`);
-  console.log(`  Library:`);
-  console.log(`    ${stats.songs} songs`);
-  console.log(`    ${stats.artists} artists`);
-  console.log(`    ${stats.albums} albums`);
-  console.log(`    ${formatBytes(stats.totalSize)} total\n`);
+  if (cachedSongs) {
+    const stats = computeStats(cachedSongs);
+    console.log(`  Library:`);
+    console.log(`    ${stats.songs} songs`);
+    console.log(`    ${stats.artists} artists`);
+    console.log(`    ${stats.albums} albums`);
+    console.log(`    ${formatBytes(stats.totalSize)} total\n`);
+  }
 });
 
-// Background refresh
+// Background scan/refresh — runs on every start, also fills in missing bitrate data
 setTimeout(async () => {
   try {
+    console.log(`Scanning ${MUSIC_DIR} in background…`);
     const newSongs = await scanMusic(MUSIC_DIR);
+    if (newSongs.length === 0) {
+      console.error('Background scan found no audio files.');
+      return;
+    }
     await saveSongsToCache(newSongs);
+    applySongs(newSongs);
     const newStats = computeStats(newSongs);
     console.log(`Library refreshed: ${newStats.songs} songs, ${newStats.artists} artists, ${newStats.albums} albums, ${formatBytes(newStats.totalSize)}`);
   } catch (e) {

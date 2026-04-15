@@ -5,5 +5,33 @@
     "artist": "The Black Eyed Peas",
     "album": "Behind the Front",
     "bannedAt": 1775971761880
+  },
+  {
+    "path": "/mnt/plex/Music/mp3/Compilations/USA Top 100 Chart 18 January 2014 iTunes - the.HH/21 White Walls (feat. ScHoolboy Q & Hollis).m4a",
+    "title": "White Walls (feat. ScHoolboy Q & Hollis)",
+    "artist": "Macklemore & Ryan Lewis",
+    "album": "Billboard Hot 100 (18/01/14)",
+    "bannedAt": 1776268581823
+  },
+  {
+    "path": "/mnt/plex/Music/mp3/U2/The Best of _ 1980-1990 & B-Sides/09-The Unforgettable Fire.mp3",
+    "title": "The Unforgettable Fire",
+    "artist": "U2",
+    "album": "The Best of : 1980-1990 & B-Sides",
+    "bannedAt": 1776269685741
+  },
+  {
+    "path": "/mnt/plex/Music/mp3/Florent Pagny/Ma Liberte De Chanter Live Acoustique/CD 2/07. Rester Vrai.mp3",
+    "title": "Rester Vrai",
+    "artist": "Florent Pagny",
+    "album": "Ma Liberte De Chanter (Live Acoustique)",
+    "bannedAt": 1776269693480
+  },
+  {
+    "path": "/mnt/plex/Music/mp3/The Black Eyed Peas/The Black Eyed Peas - Elephunk Special Edition/01. Hands Up.mp3",
+    "title": "Hands Up",
+    "artist": "The Black Eyed Peas",
+    "album": "Elephunk",
+    "bannedAt": 1776269695707
   }
 ]

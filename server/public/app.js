@@ -15,6 +15,8 @@ const titleEl    = document.getElementById('songTitle');
 const artistEl   = document.getElementById('songArtist');
 const albumEl    = document.getElementById('songAlbum');
 const artworkEl  = document.getElementById('songArtwork');
+const qualityEl  = document.getElementById('qualityBadge');
+const bitrateEl  = document.getElementById('bitrateLabel');
 
 let isPlaying = false;
 
@@ -23,6 +25,16 @@ function updateSongInfo(data) {
   titleEl.textContent  = data.title  || 'Unknown';
   artistEl.textContent = data.artist || '';
   albumEl.textContent  = data.album  || '';
+
+  if (data.quality) {
+    qualityEl.textContent = data.quality;
+    qualityEl.classList.toggle('hd', data.quality === 'HD');
+    qualityEl.classList.toggle('sd', data.quality === 'SD');
+    qualityEl.style.display = 'inline-block';
+  } else {
+    qualityEl.style.display = 'none';
+  }
+  bitrateEl.textContent = data.bitrate || '';
 
   // Load artwork
   if (data.artworkUrl) {

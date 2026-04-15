@@ -11,6 +11,45 @@ export async function scanMusic(dir) {
   return songs;
 }
 
+// Fast seed scan — returns up to `limit` songs with no metadata parsing,
+// so the server can start playing immediately while the full scan runs.
+export async function seedScan(dir, limit = 20) {
+  const songs = [];
+  await seedWalk(dir, songs, limit);
+  return songs;
+}
+
+async function seedWalk(dir, songs, limit) {
+  if (songs.length >= limit) return;
+  let entries;
+  try {
+    entries = await readdir(dir, { withFileTypes: true });
+  } catch {
+    return;
+  }
+  for (const entry of entries) {
+    if (songs.length >= limit) return;
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      await seedWalk(fullPath, songs, limit);
+    } else if (entry.isFile() && SUPPORTED.has(path.extname(entry.name).toLowerCase())) {
+      const ext = path.extname(entry.name);
+      let size = 0;
+      try { size = fs.statSync(fullPath).size; } catch { /* ignore */ }
+      songs.push({
+        path: fullPath,
+        title: path.basename(entry.name, ext),
+        artist: 'Unknown Artist',
+        album: 'Unknown Album',
+        size,
+        bitrate: null,
+        lossless: false,
+        codec: null,
+      });
+    }
+  }
+}
+
 async function walk(dir, songs) {
   let entries;
   try {
@@ -44,6 +83,9 @@ async function parseSong(filePath) {
       artist: meta.common.artist || meta.common.albumartist || 'Unknown Artist',
       album: meta.common.album || 'Unknown Album',
       size,
+      bitrate: meta.format.bitrate || null,
+      lossless: meta.format.lossless || false,
+      codec: meta.format.codec || null,
     };
   } catch {
     const ext = path.extname(filePath);
