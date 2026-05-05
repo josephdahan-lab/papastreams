@@ -13,26 +13,14 @@
       <a href="/" class="back-link">← Back to Player</a>
       <h1>🚫 Banned Songs</h1>
       <p id="bannedCount" class="count">Loading...</p>
+      <p class="hint">Pick a user to see their banned-songs playlist.</p>
     </div>
 
-    <button id="playBannedBtn" class="play-banned-btn">
-      <svg viewBox="0 0 24 24" fill="currentColor">
-        <path d="M8 5v14l11-7z"/>
-      </svg>
-      Play Banned Stream
-    </button>
-
-    <div class="now-playing-banned">
-      <img id="bannedArtwork" class="np-artwork-banned" src="" alt="Album artwork" style="display: none;">
-      <div id="bannedTitle" class="np-title-banned">No song playing</div>
-    </div>
-
-    <div id="bannedList" class="banned-list">
-      <p class="loading">Loading banned songs...</p>
+    <div id="userDirectory" class="user-directory">
+      <p class="loading">Loading users…</p>
     </div>
   </div>
 
-  <audio id="bannedAudio" preload="none"></audio>
   <script src="banned.js"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@ import { EventEmitter } from 'events';
 import { spawn } from 'child_process';
 
 export default class StreamManager extends EventEmitter {
-  constructor() {
+  constructor(resolver) {
     super();
     this.songs = [];
     this.currentIndex = 0;
@@ -11,6 +11,10 @@ export default class StreamManager extends EventEmitter {
     this.isPlaying = false;
     this.ffmpeg = null;
     this.clients = new Set();
+    // Optional: called right before a song is played. Lets callers swap in a
+    // higher-quality variant of the same track at play time. Must be pure and
+    // safe to call repeatedly (we call it on every playback event).
+    this.resolve = typeof resolver === 'function' ? resolver : (s => s);
   }
 
   loadSongs(songs) {
@@ -29,12 +33,18 @@ export default class StreamManager extends EventEmitter {
   }
 
   getCurrentSong() {
-    return this.songs[this.currentIndex] ?? null;
+    return this.resolve(this.songs[this.currentIndex] ?? null);
   }
 
   getNextSong() {
     if (this.songs.length <= 1) return null;
-    return this.songs[(this.currentIndex + 1) % this.songs.length];
+    return this.resolve(this.songs[(this.currentIndex + 1) % this.songs.length]);
+  }
+
+  // Raw entry at currentIndex (pre-resolution) — used when callers need the
+  // exact object living in this.songs, e.g. to remove it from the list.
+  getRawCurrentSong() {
+    return this.songs[this.currentIndex] ?? null;
   }
 
   addClient(res) {
@@ -49,7 +59,9 @@ export default class StreamManager extends EventEmitter {
 
   _play() {
     if (this.songs.length === 0) return;
-    const song = this.songs[this.currentIndex];
+    // Resolve at play time so higher-quality variants get picked up when the
+    // library changes without reshuffling the playlist.
+    const song = this.resolve(this.songs[this.currentIndex]);
 
     this.resumeWallTime = Date.now();
     const startTime = Date.now();
@@ -122,11 +134,16 @@ export default class StreamManager extends EventEmitter {
   }
 
   _advance() {
+    const finishedSong = this.resolve(this.songs[this.currentIndex]);
     this.ffmpeg?.kill('SIGKILL');
     this.ffmpeg = null;
     this.isPlaying = false;
     this.currentIndex = (this.currentIndex + 1) % this.songs.length;
     this.seekToSec = 0;
+    // Emit event when a song finishes (for tracking play counts)
+    if (finishedSong) {
+      this.emit('songFinished', finishedSong);
+    }
     if (this.clients.size > 0) {
       setTimeout(() => this._play(), 300);
     }
@@ -145,6 +162,39 @@ export default class StreamManager extends EventEmitter {
       } else if (index < this.currentIndex) {
         this.currentIndex = Math.max(0, this.currentIndex - 1);
       }
+    }
+  }
+
+  // Remove all entries whose path is in `paths`. Safe against multiple matches:
+  // only triggers one skip/restart if the currently-playing song is removed.
+  removeByPaths(paths) {
+    const set = new Set(paths);
+    if (set.size === 0) return;
+    const indices = [];
+    for (let i = 0; i < this.songs.length; i++) {
+      if (set.has(this.songs[i].path)) indices.push(i);
+    }
+    if (indices.length === 0) return;
+    const currentWasRemoved = indices.includes(this.currentIndex);
+    for (let j = indices.length - 1; j >= 0; j--) {
+      const i = indices[j];
+      this.songs.splice(i, 1);
+      if (i < this.currentIndex) this.currentIndex--;
+    }
+    if (this.songs.length === 0) {
+      this.ffmpeg?.kill('SIGKILL');
+      this.ffmpeg = null;
+      this.isPlaying = false;
+      this.currentIndex = 0;
+      return;
+    }
+    if (currentWasRemoved) {
+      if (this.currentIndex >= this.songs.length) this.currentIndex = 0;
+      this.seekToSec = 0;
+      this.ffmpeg?.kill('SIGKILL');
+      this.ffmpeg = null;
+      this.isPlaying = false;
+      if (this.clients.size > 0) setTimeout(() => this._play(), 300);
     }
   }
 

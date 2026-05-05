@@ -5,17 +5,24 @@ import path from 'path';
 
 const SUPPORTED = new Set(['.mp3', '.flac', '.ogg', '.aac', '.m4a', '.opus', '.wav', '.wma']);
 
-export async function scanMusic(dir) {
+export async function scanMusic(dirs) {
+  const list = Array.isArray(dirs) ? dirs : [dirs];
   const songs = [];
-  await walk(dir, songs);
+  for (const d of list) {
+    await walk(d, songs);
+  }
   return songs;
 }
 
 // Fast seed scan — returns up to `limit` songs with no metadata parsing,
 // so the server can start playing immediately while the full scan runs.
-export async function seedScan(dir, limit = 20) {
+export async function seedScan(dirs, limit = 20) {
+  const list = Array.isArray(dirs) ? dirs : [dirs];
   const songs = [];
-  await seedWalk(dir, songs, limit);
+  for (const d of list) {
+    if (songs.length >= limit) break;
+    await seedWalk(d, songs, limit);
+  }
   return songs;
 }
 

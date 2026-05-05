@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PapaStreams — Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="player admin-card">
+    <h1 class="logo-main">Papa<span>Streams</span></h1>
+    <h2 class="auth-title">Admin</h2>
+    <div class="user-bar">
+      <span id="userName" class="user-name"></span>
+      <button id="logoutBtn" class="user-link">Logout</button>
+    </div>
+    <div id="adminError" class="auth-error"></div>
+
+    <section class="admin-section">
+      <h3 class="admin-section-title">Users</h3>
+      <table class="admin-table" id="usersTable">
+        <thead>
+          <tr><th>Username</th><th>Role</th><th>Hours</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <h4 class="admin-subtitle">Add user</h4>
+      <form id="createUserForm" class="auth-form inline-form">
+        <input type="text" id="newUsername" placeholder="username" required>
+        <input type="password" id="newPassword" placeholder="password" required>
+        <label class="inline-check">
+          <input type="checkbox" id="newIsAdmin"> Admin
+        </label>
+        <button type="submit" class="auth-btn">Create</button>
+      </form>
+    </section>
+
+    <section class="admin-section">
+      <h3 class="admin-section-title">Music Folders</h3>
+      <p class="admin-hint">Changes trigger a background rescan.</p>
+      <ul id="foldersList" class="folders-list"></ul>
+      <form id="addFolderForm" class="auth-form inline-form">
+        <input type="text" id="newFolder" placeholder="/path/to/music" required>
+        <button type="submit" class="auth-btn">Add folder</button>
+      </form>
+    </section>
+
+    <div class="nav-buttons">
+      <a href="index.html" class="nav-pill">← Back to player</a>
+    </div>
+  </div>
+  <script src="admin.js"></script>
+</body>
+</html>

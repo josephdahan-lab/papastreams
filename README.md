@@ -4,14 +4,28 @@ A self-hosted personal radio station for your local music library. PapaStreams s
 
 ## Features
 
+- User accounts with persistent "remember me" sessions per device
+- Dedicated admin account that manages users and music folders (no listening)
+- Top listeners leaderboard on the main page
 - Continuous shuffled radio stream transcoded on the fly with `ffmpeg`
 - Web player with now-playing metadata, album artwork, and live library stats
 - **HD / SD quality badge** and bitrate display for the currently playing track
-- Mode toggle between the full library and an HD-only (FLAC) subset
+- Mode toggle between the full library and an HD-only (lossless) subset
+- Multi-folder music library, configurable from the admin page
 - Skip and ban controls — banned songs move to a separate stream you can review
 - Android companion app with background playback and media-session controls
 - Google Cast support from both the web player and a dedicated cast page
 - Fast startup: seeds a handful of songs immediately and scans the full library in the background
+
+## Default admin credentials
+
+On first launch PapaStreams creates an admin account:
+
+| Username | Password |
+| -------- | -------- |
+| `admin`  | `admin`  |
+
+Sign in at `/login.html` with these credentials to reach the admin page. **Change the password immediately** from the admin UI — the default exists only to bootstrap the first user. The admin account is restricted to the admin interface: it can create, edit, and delete users and manage music folders, but cannot listen to the stream.
 
 ## Requirements
 
@@ -31,12 +45,12 @@ Then open <http://localhost:3000>.
 
 ### Environment variables
 
-| Variable    | Default            | Description                                   |
-| ----------- | ------------------ | --------------------------------------------- |
-| `MUSIC_DIR` | `/mnt/plex/Music`  | Root directory to scan for audio files        |
-| `PORT`      | `3000`             | HTTP port for the web player and stream       |
+| Variable    | Default            | Description                                                          |
+| ----------- | ------------------ | -------------------------------------------------------------------- |
+| `MUSIC_DIR` | `/mnt/plex/Music`  | Seed folder used only when `settings.json` doesn't exist yet         |
+| `PORT`      | `3000`             | HTTP port for the web player and stream                              |
 
-The server expects HD content under `MUSIC_DIR/FLAC` — tracks in that subtree are what the "HD Music" mode switches to.
+After first launch, the music folder list lives in `server/settings.json` and is managed from the admin UI — you can add or remove folders there and the server will rescan in the background. "HD Music" mode now filters by lossless codec / extension (`.flac`, `.wav`, `.alac`, `.ape`) rather than a fixed folder.
 
 ## How it works
 

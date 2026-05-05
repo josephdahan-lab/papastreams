@@ -168,7 +168,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun refreshPlayButton(playing: Boolean = playerService?.isPlaying() ?: false) {
-        binding.playBtn.text    = if (playing) "■" else "▶"
+        binding.playBtn.text    = if (playing) "⏸" else "▶"
         binding.statusText.text = if (playing) "Listening live" else "Tap to listen"
     }
 

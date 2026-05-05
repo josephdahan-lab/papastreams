@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PapaStreams — Create account</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="player auth-card">
+    <h1 class="logo-main">Papa<span>Streams</span></h1>
+    <h2 class="auth-title">Create account</h2>
+    <form id="registerForm" class="auth-form">
+      <label>
+        Username
+        <input type="text" id="username" autocomplete="username" required>
+      </label>
+      <label>
+        Password
+        <input type="password" id="password" autocomplete="new-password" minlength="4" required>
+      </label>
+      <div id="registerError" class="auth-error"></div>
+      <button type="submit" class="auth-btn">Create account</button>
+    </form>
+    <div class="auth-switch">
+      Already have an account? <a href="login.html">Sign in</a>
+    </div>
+  </div>
+  <script src="login.js"></script>
+</body>
+</html>

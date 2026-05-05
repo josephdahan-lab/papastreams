@@ -1,138 +1,65 @@
-const bannedAudio = document.getElementById('bannedAudio');
-const bannedList = document.getElementById('bannedList');
-const bannedCount = document.getElementById('bannedCount');
-const playBannedBtn = document.getElementById('playBannedBtn');
-const bannedArtwork = document.getElementById('bannedArtwork');
-const bannedTitle = document.getElementById('bannedTitle');
+const directoryEl = document.getElementById('userDirectory');
+const bannedCountEl = document.getElementById('bannedCount');
 
-let currentlyPlaying = null;
+let currentUserId = null;
 
-// Load banned songs list
-async function loadBannedList() {
+async function fetchMe() {
   try {
-    const res = await fetch('/api/banned');
-    const songs = await res.json();
+    const me = await fetch('/api/me').then(r => r.json());
+    currentUserId = me.user ? me.user.id : null;
+  } catch {
+    currentUserId = null;
+  }
+}
 
-    bannedCount.textContent = `${songs.length} song${songs.length !== 1 ? 's' : ''}`;
+async function loadDirectory() {
+  try {
+    const res = await fetch('/api/banned/all');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const { playlists } = await res.json();
 
-    if (songs.length === 0) {
-      bannedList.innerHTML = '<p class="empty">No banned songs yet. All songs are available!</p>';
+    const total = playlists.reduce((n, p) => n + p.songs.length, 0);
+    bannedCountEl.textContent =
+      `${playlists.length} user${playlists.length !== 1 ? 's' : ''} · ${total} banned song${total !== 1 ? 's' : ''}`;
+
+    if (playlists.length === 0) {
+      directoryEl.innerHTML = '<p class="empty">No banned songs yet.</p>';
       return;
     }
 
-    bannedList.innerHTML = songs.map(song => `
-      <div class="banned-row" data-path="${encodeURIComponent(song.path)}">
-        <div class="song-info">
-          <div class="song-title">${escapeHtml(song.title)}</div>
-          <div class="song-meta">${escapeHtml(song.artist)} • ${escapeHtml(song.album)}</div>
-        </div>
-        <button class="unban-btn" title="Unban this song">Unban</button>
-      </div>
-    `).join('');
+    directoryEl.innerHTML = playlists.map(pl => {
+      const isMine = pl.userId === currentUserId;
+      const label = pl.isLegacy
+        ? 'Legacy'
+        : (isMine ? `${pl.username} (you)` : pl.username);
+      const href = `banned-user.html?owner=${encodeURIComponent(pl.userId)}`;
+      return `
+        <a class="user-row${isMine ? ' own' : ''}${pl.isLegacy ? ' legacy' : ''}" href="${href}">
+          <div class="user-row-main">
+            <div class="user-row-name"></div>
+            <div class="user-row-meta">${pl.songs.length} banned song${pl.songs.length !== 1 ? 's' : ''}</div>
+          </div>
+          <span class="user-row-chevron">›</span>
+        </a>
+      `;
+    }).join('');
 
-    // Wire up unban buttons
-    document.querySelectorAll('.unban-btn').forEach(btn => {
-      btn.addEventListener('click', async (e) => {
-        const row = e.target.closest('.banned-row');
-        const path = decodeURIComponent(row.dataset.path);
-        await unbanSong(path, row);
-      });
+    // Insert usernames safely (avoid HTML injection)
+    const rows = directoryEl.querySelectorAll('.user-row');
+    playlists.forEach((pl, i) => {
+      const isMine = pl.userId === currentUserId;
+      const nameEl = rows[i].querySelector('.user-row-name');
+      nameEl.textContent = pl.isLegacy
+        ? 'Legacy'
+        : (isMine ? `${pl.username} (you)` : pl.username);
     });
   } catch (e) {
     console.error('Failed to load banned songs:', e);
-    bannedList.innerHTML = '<p class="error">Failed to load banned songs</p>';
+    directoryEl.innerHTML = '<p class="error">Failed to load banned songs</p>';
   }
 }
 
-// Play banned stream
-playBannedBtn.addEventListener('click', async () => {
-  try {
-    bannedAudio.src = '/stream/banned';
-    await bannedAudio.play();
-    playBannedBtn.classList.add('playing');
-    connectBannedSSE();
-  } catch (e) {
-    console.error('Failed to play banned stream:', e);
-    alert('Could not play banned stream. Try again.');
-  }
-});
-
-// Connect to banned stream SSE
-function connectBannedSSE() {
-  const es = new EventSource('/api/events/banned');
-  es.onmessage = e => {
-    const data = JSON.parse(e.data);
-    currentlyPlaying = data.title;
-    bannedTitle.textContent = data.title || 'Unknown';
-
-    // Load artwork
-    if (data.artworkUrl) {
-      bannedArtwork.src = data.artworkUrl;
-      bannedArtwork.style.display = 'block';
-      bannedArtwork.onerror = () => {
-        bannedArtwork.style.display = 'none';
-      };
-    } else {
-      bannedArtwork.style.display = 'none';
-    }
-
-    updateCurrentlyPlaying();
-  };
-  es.onerror = () => {
-    es.close();
-    setTimeout(connectBannedSSE, 3000);
-  };
-}
-
-// Update currently playing highlight
-function updateCurrentlyPlaying() {
-  document.querySelectorAll('.banned-row').forEach(row => {
-    const title = row.querySelector('.song-title').textContent;
-    if (title === currentlyPlaying) {
-      row.classList.add('now-playing');
-    } else {
-      row.classList.remove('now-playing');
-    }
-  });
-}
-
-// Unban a song
-async function unbanSong(path, row) {
-  try {
-    const res = await fetch('/api/unban', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ path }),
-    });
-
-    if (res.ok) {
-      row.remove();
-      const count = parseInt(bannedCount.textContent);
-      bannedCount.textContent = `${Math.max(0, count - 1)} song${count - 2 !== 1 ? 's' : ''}`;
-
-      if (document.querySelectorAll('.banned-row').length === 0) {
-        bannedList.innerHTML = '<p class="empty">No banned songs yet. All songs are available!</p>';
-      }
-    } else {
-      alert('Failed to unban song');
-    }
-  } catch (e) {
-    console.error('Unban failed:', e);
-    alert('Failed to unban song');
-  }
-}
-
-// Utility: escape HTML
-function escapeHtml(text) {
-  const div = document.createElement('div');
-  div.textContent = text;
-  return div.innerHTML;
-}
-
-// Stop banned stream when audio ends
-bannedAudio.addEventListener('ended', () => {
-  playBannedBtn.classList.remove('playing');
-});
-
-// Load on page load
-loadBannedList();
+(async () => {
+  await fetchMe();
+  await loadDirectory();
+})();

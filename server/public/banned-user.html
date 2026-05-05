@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banned Songs - PapaStreams</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="banned-style.css">
+</head>
+<body class="banned-page">
+  <div class="banned-container">
+    <div class="banned-header">
+      <a href="banned.html" class="back-link">← All users</a>
+      <h1 id="ownerHeading">🚫 Banned Songs</h1>
+      <p id="ownerMeta" class="count">Loading…</p>
+    </div>
+
+    <div class="playlist-actions">
+      <button id="playBtn" class="play-playlist-btn" disabled>
+        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="icon-stop" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h12v12H6z"/></svg>
+        <span class="btn-label">Play</span>
+      </button>
+      <button id="unbanAllBtn" class="unban-all-btn" hidden>Unban all</button>
+    </div>
+
+    <div class="now-playing-banned" id="nowPlaying" hidden>
+      <img id="nowPlayingArt" class="np-artwork-banned" src="" alt="Album artwork" style="display:none">
+      <div id="nowPlayingTitle" class="np-title-banned">No song playing</div>
+    </div>
+
+    <div id="songList" class="banned-list">
+      <p class="loading">Loading…</p>
+    </div>
+  </div>
+
+  <audio id="bannedAudio" preload="none"></audio>
+  <script src="banned-user.js"></script>
+</body>
+</html>

@@ -45,6 +45,205 @@ body.banned-page {
   color: var(--muted);
 }
 
+.hint {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 4px;
+  opacity: 0.7;
+}
+
+.playlist-section {
+  margin-bottom: 18px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+}
+
+.playlist-section.own {
+  border-color: rgba(200, 80, 192, 0.35);
+  background: rgba(200, 80, 192, 0.06);
+}
+
+.playlist-section.legacy {
+  border-style: dashed;
+  opacity: 0.85;
+}
+
+.playlist-section.playing {
+  border-color: rgba(76, 175, 80, 0.45);
+  background: rgba(76, 175, 80, 0.07);
+}
+
+.playlist-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+
+.playlist-owner {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.owner-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.owner-count {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.play-playlist-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+  color: white;
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(200, 80, 192, 0.3);
+  transition: transform 0.12s ease;
+}
+
+.play-playlist-btn:hover { transform: scale(1.03); }
+.play-playlist-btn:active { transform: scale(0.97); }
+
+.play-playlist-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.play-playlist-btn .icon-stop { display: none; }
+.play-playlist-btn.playing {
+  background: linear-gradient(135deg, #4CAF50, #45a049);
+  box-shadow: 0 4px 14px rgba(76, 175, 80, 0.35);
+}
+.play-playlist-btn.playing .icon-play { display: none; }
+.play-playlist-btn.playing .icon-stop { display: inline-block; }
+
+.playlist-songs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── User directory (banned.html) ───────────────────────────────────────── */
+.user-directory {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.user-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  color: var(--text);
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+}
+
+.user-row:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateX(2px);
+}
+
+.user-row.own {
+  border-color: rgba(200, 80, 192, 0.45);
+  background: rgba(200, 80, 192, 0.08);
+}
+
+.user-row.legacy {
+  border-style: dashed;
+  opacity: 0.85;
+}
+
+.user-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.user-row-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.user-row-meta {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.user-row-chevron {
+  font-size: 1.4rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* ── Per-user playlist page (banned-user.html) ──────────────────────────── */
+.playlist-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.playlist-actions .play-playlist-btn {
+  flex: 1;
+  justify-content: center;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+}
+
+.unban-all-btn {
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 107, 107, 0.35);
+  background: rgba(255, 107, 107, 0.08);
+  color: #ff8a8a;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.12s ease;
+}
+
+.unban-all-btn:hover:not(:disabled) {
+  background: rgba(255, 107, 107, 0.18);
+}
+
+.unban-all-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.unban-all-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .now-playing-banned {
   display: flex;
   flex-direction: column;

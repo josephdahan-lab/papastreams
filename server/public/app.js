@@ -1,9 +1,10 @@
 const audio      = document.getElementById('audio');
 audio.crossOrigin = 'anonymous';
-const playBtn    = document.getElementById('playBtn');
 const castBtn    = document.getElementById('castBtn');
+const playPauseBtn = document.getElementById('playPauseBtn');
 const skipBtn    = document.getElementById('skipBtn');
 const banBtn     = document.getElementById('banBtn');
+const likeBtn    = document.getElementById('likeBtn');
 const volumeEl   = document.getElementById('volume');
 const liveBadge  = document.getElementById('liveBadge');
 const statSongs   = document.getElementById('statSongs');
@@ -17,14 +18,41 @@ const albumEl    = document.getElementById('songAlbum');
 const artworkEl  = document.getElementById('songArtwork');
 const qualityEl  = document.getElementById('qualityBadge');
 const bitrateEl  = document.getElementById('bitrateLabel');
+const userNameEl = document.getElementById('userName');
+const adminLink  = document.getElementById('adminLink');
+const logoutBtn  = document.getElementById('logoutBtn');
+const leaderboardListEl = document.getElementById('leaderboardList');
 
-let isPlaying = false;
+// Tracks which song paths the current user has liked. Populated at boot, then
+// kept in sync as the user likes/unlikes from the player.
+const likedPaths = new Set();
+let currentSongPath = null;
+
+async function loadLikedPaths() {
+  try {
+    const res = await fetch('/api/liked');
+    if (!res.ok) return;
+    const list = await res.json();
+    likedPaths.clear();
+    for (const s of list) if (s && s.path) likedPaths.add(s.path);
+    reflectLikeState();
+  } catch {}
+}
+
+function reflectLikeState() {
+  const liked = currentSongPath && likedPaths.has(currentSongPath);
+  likeBtn.classList.toggle('liked', !!liked);
+  likeBtn.title = liked ? 'Unlike this song' : 'Like this song';
+  likeBtn.setAttribute('aria-label', liked ? 'Unlike song' : 'Like song');
+}
 
 // ── Now playing (SSE) ──────────────────────────────────────────────────────
 function updateSongInfo(data) {
   titleEl.textContent  = data.title  || 'Unknown';
   artistEl.textContent = data.artist || '';
   albumEl.textContent  = data.album  || '';
+  currentSongPath      = data.path || null;
+  reflectLikeState();
 
   if (data.quality) {
     qualityEl.textContent = data.quality;
@@ -82,36 +110,137 @@ function connectSSE() {
   };
 }
 
-// ── Play / Pause ───────────────────────────────────────────────────────────
-playBtn.addEventListener('click', async () => {
-  if (isPlaying) {
-    audio.pause();
-    audio.src = '';
-    isPlaying = false;
-    playBtn.classList.remove('playing');
-    liveBadge.style.opacity = '0.5';
-  } else {
+// ── Autoplay ───────────────────────────────────────────────────────────────
+// Browsers block audio autoplay with sound until the user has interacted with
+// the page. To still get the stream flowing immediately we try unmuted first,
+// then fall back to muted autoplay (which browsers always allow). The first
+// user interaction anywhere unmutes so sound kicks in seamlessly.
+let streamStarted = false;
+
+async function startStream() {
+  if (streamStarted) return;
+  if (!audio.src || audio.src === window.location.href) {
     audio.src = '/stream';
-    audio.volume = parseFloat(volumeEl.value);
-    try {
-      await audio.play();
-      isPlaying = true;
-      playBtn.classList.add('playing');
-      liveBadge.style.opacity = '1';
-    } catch (e) {
-      console.error('Playback error:', e);
-    }
   }
+  audio.volume = parseFloat(volumeEl.value);
+  audio.muted = false;
+  try {
+    await audio.play();
+    streamStarted = true;
+    liveBadge.style.opacity = '1';
+    return;
+  } catch {
+    // Fall through to muted autoplay
+  }
+  try {
+    audio.muted = true;
+    await audio.play();
+    streamStarted = true;
+    liveBadge.style.opacity = '0.5';
+    armUnmuteOnGesture();
+  } catch {
+    // Last resort: wait for any gesture and retry unmuted.
+    streamStarted = false;
+    liveBadge.style.opacity = '0.5';
+    armRetryOnGesture();
+  }
+}
+
+function armUnmuteOnGesture() {
+  const unmute = () => {
+    audio.muted = false;
+    liveBadge.style.opacity = '1';
+  };
+  const opts = { once: true, capture: true };
+  ['pointerdown', 'keydown', 'touchstart'].forEach(ev =>
+    window.addEventListener(ev, unmute, opts)
+  );
+}
+
+function armRetryOnGesture() {
+  const retry = () => { startStream(); };
+  const opts = { once: true, capture: true };
+  ['pointerdown', 'keydown', 'touchstart'].forEach(ev =>
+    window.addEventListener(ev, retry, opts)
+  );
+}
+
+// If audio errors out (network hiccup, server restart), reconnect after a
+// short backoff so listeners don't have to refresh.
+audio.addEventListener('error', () => {
+  liveBadge.style.opacity = '0.5';
+  streamStarted = false;
+  setTimeout(() => {
+    if (pauseMode === 'stop') return;
+    audio.src = '';
+    startStream();
+  }, 2000);
 });
 
-audio.addEventListener('error', () => {
-  isPlaying = false;
-  playBtn.classList.remove('playing');
+audio.addEventListener('playing', () => {
+  liveBadge.style.opacity = '1';
+});
+
+audio.addEventListener('stalled', () => {
   liveBadge.style.opacity = '0.5';
 });
 
 volumeEl.addEventListener('input', () => {
   audio.volume = parseFloat(volumeEl.value);
+});
+
+// ── Play / Pause ───────────────────────────────────────────────────────────
+// Pause behaviour depends on how many people are listening to the main stream:
+//   • If we're the only listener, stopping our connection lets the server
+//     auto-pause ffmpeg (it pauses when clients drop to 0).
+//   • If others are listening, we must not cut their audio — just mute locally.
+// `pauseMode` remembers which path we took so the resume click can undo it.
+let pauseMode = null; // null | 'mute' | 'stop'
+
+function setPlayPauseUI(paused) {
+  playPauseBtn.classList.toggle('paused', paused);
+  const label = paused ? 'Play' : 'Pause';
+  playPauseBtn.setAttribute('aria-label', label);
+  playPauseBtn.title = label;
+}
+
+async function getListenerCount() {
+  try {
+    const res = await fetch('/api/listeners');
+    if (!res.ok) return 1;
+    const { count } = await res.json();
+    return typeof count === 'number' ? count : 1;
+  } catch {
+    return 1;
+  }
+}
+
+playPauseBtn.addEventListener('click', async () => {
+  if (pauseMode) {
+    if (pauseMode === 'mute') {
+      audio.muted = false;
+    } else {
+      streamStarted = false;
+      audio.src = '';
+      await startStream();
+    }
+    pauseMode = null;
+    setPlayPauseUI(false);
+    return;
+  }
+
+  const count = await getListenerCount();
+  if (count > 1) {
+    audio.muted = true;
+    pauseMode = 'mute';
+  } else {
+    audio.pause();
+    audio.src = '';
+    streamStarted = false;
+    liveBadge.style.opacity = '0.5';
+    pauseMode = 'stop';
+  }
+  setPlayPauseUI(true);
 });
 
 // ── Skip / Ban ──────────────────────────────────────────────────────────
@@ -132,6 +261,35 @@ banBtn.addEventListener('click', async () => {
     }
   } catch (e) {
     console.error('Ban failed:', e);
+  }
+});
+
+likeBtn.addEventListener('click', async () => {
+  if (!currentSongPath) return;
+  const alreadyLiked = likedPaths.has(currentSongPath);
+  // Optimistic toggle
+  const path = currentSongPath;
+  if (alreadyLiked) likedPaths.delete(path);
+  else likedPaths.add(path);
+  reflectLikeState();
+  likeBtn.classList.add('pulse');
+  setTimeout(() => likeBtn.classList.remove('pulse'), 300);
+
+  try {
+    const res = alreadyLiked
+      ? await fetch('/api/unlike', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ path }),
+        })
+      : await fetch('/api/like', { method: 'POST' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  } catch (e) {
+    console.error('Like toggle failed:', e);
+    // Roll back the optimistic change
+    if (alreadyLiked) likedPaths.add(path);
+    else likedPaths.delete(path);
+    reflectLikeState();
   }
 });
 
@@ -259,6 +417,65 @@ themeToggle.addEventListener('click', () => {
 // Restore saved preference
 applyTheme(localStorage.getItem('papastreams-theme') || 'dark');
 
+// ── Auth / user ────────────────────────────────────────────────────────────
+logoutBtn.addEventListener('click', async () => {
+  await fetch('/api/logout', { method: 'POST' });
+  window.location.href = 'login.html';
+});
+
+async function loadLeaderboard() {
+  try {
+    const res = await fetch('/api/leaderboard');
+    if (!res.ok) return;
+    const { leaderboard } = await res.json();
+    leaderboardListEl.innerHTML = '';
+    if (!leaderboard.length) {
+      leaderboardListEl.innerHTML = '<li class="leaderboard-empty">No listeners yet</li>';
+      return;
+    }
+    leaderboard.forEach((u, i) => {
+      const li = document.createElement('li');
+      li.className = 'leaderboard-row';
+      li.innerHTML = `
+        <span class="lb-rank">${i + 1}</span>
+        <span class="lb-name"></span>
+        <span class="lb-hours">${u.hours.toFixed(2)} h</span>
+      `;
+      li.querySelector('.lb-name').textContent = u.username;
+      leaderboardListEl.appendChild(li);
+    });
+  } catch {}
+}
+
+async function bootstrap() {
+  let me;
+  try {
+    me = await fetch('/api/me').then(r => r.json());
+  } catch {
+    window.location.href = 'login.html';
+    return;
+  }
+  if (!me.user) {
+    window.location.href = 'login.html';
+    return;
+  }
+  if (me.user.username.toLowerCase() === 'admin') {
+    // The built-in admin account cannot listen — send it to the admin page.
+    window.location.href = 'admin.html';
+    return;
+  }
+  userNameEl.textContent = me.user.username;
+  if (me.user.isAdmin) {
+    adminLink.style.display = 'inline-block';
+  }
+
+  connectSSE();
+  loadStats();
+  loadLeaderboard();
+  loadLikedPaths();
+  setInterval(loadLeaderboard, 30000);
+  startStream();
+}
+
 // ── Boot ───────────────────────────────────────────────────────────────────
-connectSSE();
-loadStats();
+bootstrap();

@@ -1,37 +1,141 @@
-[
-  {
-    "path": "/mnt/plex/Music/mp3/The Black Eyed Peas/The Black Eyed Peas - Behind The Front/07. Be Free.mp3",
-    "title": "Be Free",
-    "artist": "The Black Eyed Peas",
-    "album": "Behind the Front",
-    "bannedAt": 1775971761880
-  },
-  {
-    "path": "/mnt/plex/Music/mp3/Compilations/USA Top 100 Chart 18 January 2014 iTunes - the.HH/21 White Walls (feat. ScHoolboy Q & Hollis).m4a",
-    "title": "White Walls (feat. ScHoolboy Q & Hollis)",
-    "artist": "Macklemore & Ryan Lewis",
-    "album": "Billboard Hot 100 (18/01/14)",
-    "bannedAt": 1776268581823
-  },
-  {
-    "path": "/mnt/plex/Music/mp3/U2/The Best of _ 1980-1990 & B-Sides/09-The Unforgettable Fire.mp3",
-    "title": "The Unforgettable Fire",
-    "artist": "U2",
-    "album": "The Best of : 1980-1990 & B-Sides",
-    "bannedAt": 1776269685741
-  },
-  {
-    "path": "/mnt/plex/Music/mp3/Florent Pagny/Ma Liberte De Chanter Live Acoustique/CD 2/07. Rester Vrai.mp3",
-    "title": "Rester Vrai",
-    "artist": "Florent Pagny",
-    "album": "Ma Liberte De Chanter (Live Acoustique)",
-    "bannedAt": 1776269693480
-  },
-  {
-    "path": "/mnt/plex/Music/mp3/The Black Eyed Peas/The Black Eyed Peas - Elephunk Special Edition/01. Hands Up.mp3",
-    "title": "Hands Up",
-    "artist": "The Black Eyed Peas",
-    "album": "Elephunk",
-    "bannedAt": 1776269695707
-  }
-]
+{
+  "_legacy": [
+    {
+      "path": "/mnt/plex/Music/mp3/The Black Eyed Peas/The Black Eyed Peas - Behind The Front/07. Be Free.mp3",
+      "title": "Be Free",
+      "artist": "The Black Eyed Peas",
+      "album": "Behind the Front",
+      "bannedAt": 1775971761880
+    },
+    {
+      "path": "/mnt/plex/Music/mp3/Compilations/USA Top 100 Chart 18 January 2014 iTunes - the.HH/21 White Walls (feat. ScHoolboy Q & Hollis).m4a",
+      "title": "White Walls (feat. ScHoolboy Q & Hollis)",
+      "artist": "Macklemore & Ryan Lewis",
+      "album": "Billboard Hot 100 (18/01/14)",
+      "bannedAt": 1776268581823
+    },
+    {
+      "path": "/mnt/plex/Music/mp3/U2/The Best of _ 1980-1990 & B-Sides/09-The Unforgettable Fire.mp3",
+      "title": "The Unforgettable Fire",
+      "artist": "U2",
+      "album": "The Best of : 1980-1990 & B-Sides",
+      "bannedAt": 1776269685741
+    },
+    {
+      "path": "/mnt/plex/Music/mp3/The Black Eyed Peas/The Black Eyed Peas - Elephunk Special Edition/01. Hands Up.mp3",
+      "title": "Hands Up",
+      "artist": "The Black Eyed Peas",
+      "album": "Elephunk",
+      "bannedAt": 1776269695707
+    },
+    {
+      "path": "/mnt/plex/Music/mp3/Compilations/MTV Hits 2004 Vol.6/11_-_Usher_-_Burn_[mp3.elizov.com].mp3",
+      "title": "Burn",
+      "artist": "Usher",
+      "album": "MTV Hits 2004 - vol 6",
+      "bannedAt": 1776274898094
+    }
+  ],
+  "540dc82c-f15d-436b-8a38-fd1932f6eba3": [
+    {
+      "path": "/mnt/plex/Music/mp3/Eric Clapton/The First Time I Met The Blues/05 Freight Loader.mp3",
+      "title": "Freight Loader",
+      "artist": "Eric Clapton",
+      "album": "The First Time I Met The Blues",
+      "bannedAt": 1776406846429
+    },
+    {
+      "path": "/mnt/plex/Music/mp3/Madonna/Madonna - 1999 - Frozen/16 - Papa Don't Preach.mp3",
+      "title": "Papa Don't Preach",
+      "artist": "Madonna",
+      "album": "Frozen",
+      "bannedAt": 1776406848651
+    },
+    {
+      "path": "/mnt/plex/Music/mp3/Sanseverino/Le tango des gens/Sanseverino - Le tango des gens - 00 - 08 Le Tango Des Gens - Sanseve.mp3",
+      "title": "Maigrir",
+      "artist": "Sanseverino",
+      "album": "Le Tango des gens",
+      "bannedAt": 1776406858737
+    },
+    {
+      "path": "/mnt/plex/Music/FLAC/Henri Salvador/Henri Salvador/05-Ma doudou.flac",
+      "title": "Ma doudou",
+      "artist": "Henri Salvador",
+      "album": "Henri Salvador",
+      "bannedAt": 1776462051581
+    },
+    {
+      "path": "/mnt/plex/Music/mp3/Kim Wilde/Love Is...._/09 A Miracle's Coming.mp3",
+      "title": "A Miracle's Coming",
+      "artist": "Kim Wilde",
+      "album": "Love Is.....",
+      "bannedAt": 1776462205289
+    },
+    {
+      "path": "/mnt/plex/Music/mp3/Brooklyn Funk Essentials/Make Them Like It/08 - Jump Around Sound.mp3",
+      "title": "Jump Around Sound",
+      "artist": "Brooklyn Funk Essentials",
+      "album": "Make Them Like It",
+      "bannedAt": 1776462589306
+    },
+    {
+      "path": "/mnt/plex/Music/mp3/Compilations/Tubes Rentree 2012/cd 2/06-Michael Mind Project feat dante thomas-Feeling So Blue (Radio Edit).mp3",
+      "title": "Feeling So Blue (Radio Edit)",
+      "artist": "Michael Mind Project feat dante thomas",
+      "album": "Tubes Rentree 2012",
+      "bannedAt": 1776462860970
+    },
+    {
+      "path": "/mnt/plex/Music/mp3/Stevie Wonder/Fulfillingness' First Finale/05 Creepin'.mp3",
+      "title": "Creepin'",
+      "artist": "Stevie Wonder",
+      "album": "Fulfillingness' First Finale",
+      "bannedAt": 1776808470871
+    },
+    {
+      "path": "/mnt/plex/Music/mp3/Compilations/Billboard Top 100 of 1991/1991  039  Madonna - Justify My Love.mp3",
+      "title": "Justify My Love",
+      "artist": "Madonna",
+      "album": "Bilboard Top 100 of 1991",
+      "bannedAt": 1777911219483
+    },
+    {
+      "path": "/mnt/plex/Music/mp3/Claude Francois/Claude Francois - Integrale (1962-1979)/1998 - 07- Cette annee la (Remix Rick Pier o'Neil & Stevie H).mp3",
+      "title": "Cette Année La",
+      "artist": "Claude François",
+      "album": "Danse Ma Vie",
+      "bannedAt": 1777911775908
+    },
+    {
+      "path": "/mnt/plex/Music/mp3/A trier/Tricia/Toni Braxton - Spanish Guitar.mp3",
+      "title": "Spanish Guitar",
+      "artist": "Toni Braxton",
+      "album": "Unknown Album",
+      "bannedAt": 1777911777951
+    },
+    {
+      "path": "/mnt/plex/Music/mp3/Compilations/Billboard 2003 Top 100 Hits/026 - Black Eyed Peas - Where Is The Love.mp3",
+      "title": "Where Is The Love",
+      "artist": "The black Eyed Peas",
+      "album": "Billboard Top 100 Hits Of 2003",
+      "bannedAt": 1777912029465
+    },
+    {
+      "path": "/mnt/plex/Music/mp3/U2/U2 - U22 (2012)/CD1/10 - Elevation.mp3",
+      "title": "Elevation",
+      "artist": "U2",
+      "album": "U22",
+      "bannedAt": 1777913259750
+    }
+  ],
+  "2e1e6ee7-1052-480b-ab49-9e1478acf4aa": [
+    {
+      "path": "/mnt/plex/Music/mp3/Compilations/The Official UK Top 40 Singles Chart 12-08-2012/10 Karmin - Brokenhearted.mp3",
+      "title": "Brokenhearted",
+      "artist": "Karmin",
+      "album": "The Official Uk Top 40 Singles Chart 12-08-2012",
+      "bannedAt": 1776468432742
+    }
+  ]
+}
