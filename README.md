@@ -83,15 +83,45 @@ cd android
 ./build-apk.sh
 ```
 
+## Deployment
+
+PapaStreams runs as a systemd service with automatic restart on failure:
+
+```bash
+sudo cp papastreams.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now papastreams.service
+```
+
+Check status:
+
+```bash
+sudo systemctl status papastreams
+```
+
+The service is also monitored by the [papaMonitor](https://github.com/josephdahan-lab/papamonitor) watchdog, which checks port 3000 every 2 minutes and restarts the service if it stops responding.
+
 ## Project layout
 
 ```
 papastreams/
-├── server/          Node.js streaming server and web player
+├── server/              Node.js streaming server and web player
 │   ├── server.js
 │   ├── streamManager.js
 │   ├── musicScanner.js
-│   └── public/      Static web client
-├── android/         Kotlin Android app
-└── start.sh         Launcher script
+│   ├── passwordReset.js
+│   └── public/          Static web client
+├── android/             Kotlin Android app
+├── papastreams.service  systemd unit file
+└── start.sh             Launcher script
 ```
+
+## Changelog
+
+### v1.1.0 (2026-07-22)
+- Added systemd service unit for reliable auto-restart and boot startup
+- Added password reset via email (nodemailer + dotenv)
+- Added `.gitignore`
+
+### v1.0.0
+- Initial release with user accounts, HD/SD modes, banned playlists, Cast support, and Android app

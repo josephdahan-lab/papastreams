@@ -2,9 +2,14 @@ import express from 'express';
 import { fileURLToPath } from 'url';
 import path from 'path';
 import fs from 'fs/promises';
+import dotenv from 'dotenv';
 import { scanMusic, seedScan, getArtwork } from './musicScanner.js';
 import StreamManager from './streamManager.js';
 import AuthStore, { parseCookies } from './auth.js';
+import PasswordResetManager from './passwordReset.js';
+
+// Load environment variables
+dotenv.config();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -17,6 +22,7 @@ const PLAYCOUNTS_FILE = path.join(__dirname, 'playcounts.json');
 const USERS_FILE = path.join(__dirname, 'users.json');
 const SESSIONS_FILE = path.join(__dirname, 'sessions.json');
 const SETTINGS_FILE = path.join(__dirname, 'settings.json');
+const RESET_TOKENS_FILE = path.join(__dirname, 'reset-tokens.json');
 
 const LOSSLESS_EXTS = new Set(['.flac', '.wav', '.alac', '.ape']);
 
@@ -90,6 +96,22 @@ await loadSettings();
 
 const auth = new AuthStore(USERS_FILE, SESSIONS_FILE);
 await auth.load();
+
+const passwordReset = new PasswordResetManager(RESET_TOKENS_FILE);
+await passwordReset.load();
+
+// Initialize email transporter from environment variables
+if (process.env.EMAIL_USER && process.env.EMAIL_PASSWORD) {
+  passwordReset.initializeTransporter({
+    type: process.env.EMAIL_TYPE || 'gmail', // 'gmail' or 'smtp'
+    email: process.env.EMAIL_USER,
+    password: process.env.EMAIL_PASSWORD,
+    // For custom SMTP:
+    host: process.env.SMTP_HOST,
+    port: process.env.SMTP_PORT,
+    secure: process.env.SMTP_SECURE === 'true',
+  });
+}
 
 const stream = new StreamManager(s => resolveBestVariant(s));
 const metaClients = new Set();
@@ -259,6 +281,76 @@ app.post('/api/logout', async (req, res) => {
   res.setHeader('Set-Cookie', 'ps_session=; Path=/; HttpOnly; Max-Age=0; SameSite=Lax');
   res.json({ ok: true });
 });
+
+// ── Password Reset endpoints ──────────────────────────────────────────────────
+app.post('/api/forgot-password', async (req, res) => {
+  try {
+    const { username, email } = req.body || {};
+    
+    if (!username || !email) {
+      return res.status(400).json({ error: 'Username and email are required' });
+    }
+
+    const user = auth.findByUsername(username);
+    if (!user) {
+      // Don't reveal whether user exists for security
+      return res.json({ message: 'If the account exists, a reset code will be sent to the email' });
+    }
+
+    const result = await passwordReset.requestPasswordReset(user, email);
+    res.json(result);
+  } catch (e) {
+    res.status(400).json({ error: e.message });
+  }
+});
+
+app.post('/api/reset-password', async (req, res) => {
+  try {
+    const { token, code, newPassword } = req.body || {};
+
+    if (!token || !code || !newPassword) {
+      return res.status(400).json({ error: 'Token, code, and new password are required' });
+    }
+
+    if (newPassword.length < 4) {
+      return res.status(400).json({ error: 'Password must be at least 4 characters' });
+    }
+
+    // Validate token and code
+    const userId = await passwordReset.completePasswordReset(token, code);
+
+    // Update user password
+    const user = await auth.updateUser(userId, { password: newPassword });
+
+    res.json({
+      success: true,
+      message: 'Password reset successful',
+      user: auth.publicUser(user),
+    });
+  } catch (e) {
+    res.status(400).json({ error: e.message });
+  }
+});
+
+app.post('/api/validate-reset-token', async (req, res) => {
+  try {
+    const { token, code } = req.body || {};
+
+    if (!token || !code) {
+      return res.status(400).json({ error: 'Token and code are required' });
+    }
+
+    const tokenData = passwordReset.validateResetToken(token, code);
+    res.json({
+      valid: true,
+      username: tokenData.username,
+      message: 'Reset token is valid',
+    });
+  } catch (e) {
+    res.status(400).json({ error: e.message, valid: false });
+  }
+});
+
 
 app.get('/api/me', (req, res) => {
   res.json({ user: req.user ? auth.publicUser(req.user) : null });
