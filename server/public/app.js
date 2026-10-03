@@ -243,6 +243,11 @@ playPauseBtn.addEventListener('click', async () => {
   setPlayPauseUI(true);
 });
 
+// Pause the radio when jumping to All Blues so the two don't play over each other.
+document.getElementById('allBluesLink').addEventListener('click', () => {
+  if (!pauseMode) playPauseBtn.click();
+});
+
 // ── Skip / Ban ──────────────────────────────────────────────────────────
 skipBtn.addEventListener('click', async () => {
   try {

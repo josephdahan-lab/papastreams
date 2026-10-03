@@ -1,6 +1,6 @@
 {
   "name": "papastreams-server",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "PapaStreams - Personal Radio Station Server",
   "type": "module",
   "main": "server.js",

@@ -15,7 +15,8 @@ A self-hosted personal radio station for your local music library. PapaStreams s
 - Skip and ban controls — banned songs move to a separate stream you can review
 - Android companion app with background playback and media-session controls
 - Google Cast support from both the web player and a dedicated cast page
-- Fast startup: seeds a handful of songs immediately and scans the full library in the background
+- Fast startup from a cached song list, with a standalone batch scanner for (re)building the library
+- **All Blues bookmark** at the top of the player that opens KNKX On Demand's *All Blues with John Kessler* in a new tab and pauses the radio
 
 ## Default admin credentials
 
@@ -54,7 +55,15 @@ After first launch, the music folder list lives in `server/settings.json` and is
 
 ## How it works
 
-On startup the server loads a cached song list (`server/songs.cache.json`) if one exists, otherwise it seeds playback with the first 20 files it finds and kicks off a full metadata scan in the background. When the scan finishes, the library is hot-swapped in — no restart required.
+On startup the server loads the cached song list (`server/songs.cache.json`). The automatic background rescan on startup is disabled; to build or refresh the cache, run the standalone batch scanner and then restart the service:
+
+```bash
+cd server
+node batch-scan.js /path/to/your/music
+sudo systemctl restart papastreams
+```
+
+The batch scanner reads metadata in parallel batches and writes the whole cache in one go, which is much faster than the old in-process scan on large libraries. Adding or removing folders from the admin UI still triggers a rescan.
 
 Clients connect to `/stream` (an infinite `audio/mpeg` response) and `/api/events` (Server-Sent Events carrying title, artist, album, artwork URL, quality, and bitrate).
 
@@ -110,6 +119,7 @@ papastreams/
 │   ├── streamManager.js
 │   ├── musicScanner.js
 │   ├── passwordReset.js
+│   ├── batch-scan.js    Standalone library scanner
 │   └── public/          Static web client
 ├── android/             Kotlin Android app
 ├── papastreams.service  systemd unit file
@@ -117,6 +127,12 @@ papastreams/
 ```
 
 ## Changelog
+
+### v1.2.0 (2026-10-03)
+- Added an **All Blues on KNKX** bookmark to the top of the web player; it opens KNKX On Demand in a new tab and pauses (or mutes, if others are listening) the radio
+- Disabled the automatic background rescan on startup; added `batch-scan.js` for building the song cache
+- Android: default server URL changed to `http://192.168.1.21:3000`; Gradle wrapper scripts added to the repo
+- `.gitignore` now excludes Android build output and `local.properties`
 
 ### v1.1.0 (2026-07-22)
 - Added systemd service unit for reliable auto-restart and boot startup

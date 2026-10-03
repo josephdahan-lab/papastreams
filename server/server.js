@@ -1206,7 +1206,7 @@ app.listen(PORT, '0.0.0.0', () => {
   }
 });
 
-// Background rescan — runs on every start, also fills in missing bitrate data
-setTimeout(() => {
-  rescanAndApply().catch(e => console.error('Background scan failed:', e));
-}, 1000);
+// Background rescan disabled — use the standalone batch scanner instead.
+// setTimeout(() => {
+//   rescanAndApply().catch(e => console.error('Background scan failed:', e));
+// }, 1000);

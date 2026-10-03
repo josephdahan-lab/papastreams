@@ -316,7 +316,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     companion object {
-        const val DEFAULT_URL = "http://192.168.1.100:3000"
+        const val DEFAULT_URL = "http://192.168.1.21:3000"
         const val PREF_URL    = "server_url"
     }
 }

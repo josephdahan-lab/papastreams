@@ -683,6 +683,12 @@ body.light .np-artwork {
   gap: 10px;
 }
 
+.bookmarks {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
 .nav-pill {
   text-decoration: none;
   display: inline-flex;

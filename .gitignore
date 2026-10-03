@@ -95,3 +95,8 @@ songs.cache.json
 sessions.json
 users.json
 reset-tokens.json
+# Android build output and machine-specific config
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
