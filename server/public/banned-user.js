@@ -100,7 +100,7 @@ playBtn.addEventListener('click', async () => {
     return;
   }
   try {
-    bannedAudio.src = `/stream/banned/${encodeURIComponent(ownerId)}`;
+    bannedAudio.src = `/stream/banned/${encodeURIComponent(ownerId)}${bannedAudio.canPlayType('audio/aac') ? '?format=aac' : ''}`; // MP3 starts a minute late in Chrome
     await bannedAudio.play();
     isPlaying = true;
     connectSSE();
@@ -110,6 +110,11 @@ playBtn.addEventListener('click', async () => {
     alert('Could not play this playlist.');
   }
 });
+
+// Paused from a headset or the lock screen: after a minute the connection ends, so the server doesn't play for nobody.
+let pauseTimer = null;
+bannedAudio.addEventListener('pause', () => { pauseTimer = setTimeout(() => { if (isPlaying) stopPlayback(); }, 60000); });
+bannedAudio.addEventListener('play', () => clearTimeout(pauseTimer));
 
 function stopPlayback() {
   if (eventSource) { eventSource.close(); eventSource = null; }

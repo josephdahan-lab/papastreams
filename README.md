@@ -1,6 +1,6 @@
 # PapaStreams
 
-A self-hosted personal radio station for your local music library. PapaStreams shuffles your collection into a continuous MP3 stream that any device on the network can tune into — web browser, Android app, or Google Cast.
+A self-hosted personal radio station for your local music library. PapaStreams shuffles your collection into a continuous stream that any device on the network can tune into — web browser, Android app, or Google Cast.
 
 ## Features
 
@@ -9,14 +9,15 @@ A self-hosted personal radio station for your local music library. PapaStreams s
 - Top listeners leaderboard on the main page
 - Continuous shuffled radio stream transcoded on the fly with `ffmpeg`
 - Web player with now-playing metadata, album artwork, and live library stats
-- **HD / SD quality badge** and bitrate display for the currently playing track
+- **HD / SD quality badge** (HD means lossless, the same as in HD Music) and bitrate display for the currently playing track
 - Mode toggle between the full library and an HD-only (lossless) subset
 - Multi-folder music library, configurable from the admin page
+- Plays only while somebody listens: with nobody connected no `ffmpeg` runs, and the web player disconnects when it is paused or when the browser blocks its sound
 - Skip and ban controls — banned songs move to a separate stream you can review
 - Android companion app with background playback and media-session controls
 - Google Cast support from both the web player and a dedicated cast page
 - Fast startup from a cached song list, with a standalone batch scanner for (re)building the library
-- **All Blues bookmark** at the top of the player that opens KNKX On Demand's *All Blues with John Kessler* in a new tab and pauses the radio
+- **Top radio stations** at the bottom of the player: links to other radios, now KNKX On Demand's *All Blues with John Kessler*, which opens in a new tab and pauses the radio (the icon belongs to KNKX)
 
 ## Login
 
@@ -44,7 +45,7 @@ Then open <http://localhost:3000>.
 
 | Variable    | Default            | Description                                                          |
 | ----------- | ------------------ | -------------------------------------------------------------------- |
-| `MUSIC_DIR` | `/mnt/plex/Music`  | Seed folder used only when `settings.json` doesn't exist yet         |
+| `MUSIC_DIR` | `/nas/Music`       | Seed folder used only when `settings.json` doesn't exist yet         |
 | `PORT`      | `3000`             | HTTP port for the web player and stream                              |
 
 After first launch, the music folder list lives in `server/settings.json` and is managed from the admin UI — you can add or remove folders there and the server will rescan in the background. "HD Music" mode now filters by lossless codec / extension (`.flac`, `.wav`, `.alac`, `.ape`) rather than a fixed folder.
@@ -61,7 +62,7 @@ sudo systemctl restart papastreams
 
 The batch scanner reads metadata in parallel batches and writes the whole cache in one go, which is much faster than the old in-process scan on large libraries. Adding or removing folders from the admin UI still triggers a rescan.
 
-Clients connect to `/stream` (an infinite `audio/mpeg` response) and `/api/events` (Server-Sent Events carrying title, artist, album, artwork URL, quality, and bitrate).
+Clients connect to `/stream` (an infinite `audio/mpeg` response, or `audio/aac` with `?format=aac`, which the web player uses because Chrome plays a live MP3 only after a minute) and `/api/events` (Server-Sent Events carrying title, artist, album, artwork URL, quality, and bitrate).
 
 ## API
 
@@ -123,6 +124,15 @@ papastreams/
 ```
 
 ## Changelog
+
+### v1.4.0 (2026-12-25)
+- The radio starts in about 2 seconds in Chrome: the web player gets AAC, the Android app and cast devices still get MP3
+- A "Start the radio" button while the browser blocks the sound, instead of playing silently
+- Music is made only while somebody is connected; pausing disconnects, and switching between all music and HD no longer leaves extra `ffmpeg` processes
+- All Blues moved to "Top radio stations" at the bottom of the player
+- Long titles wrap, the lists are centered, text is easier to read, the volume is remembered, the browser tab shows the song
+- HD means lossless everywhere
+- The default music folder is `/nas/Music`; a scan that finds nothing keeps the old song list
 
 ### v1.3.0 (2026-12-24)
 - Shared login of the Papa apps; own user names, passwords, sessions and password mails removed (listening hours are kept)

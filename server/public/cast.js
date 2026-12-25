@@ -17,3 +17,10 @@ startCast.addEventListener('click', async () => {
     alert('Playback was blocked. Please allow audio playback and try again.');
   }
 });
+
+// Paused for a minute: end the connection, so the server doesn't play for nobody. Play connects again.
+let pauseTimer = null;
+castAudio.addEventListener('pause', () => {
+  pauseTimer = setTimeout(() => { if (castAudio.paused && (castAudio.remote?.state || 'disconnected') === 'disconnected') castAudio.load(); }, 60000);
+});
+castAudio.addEventListener('play', () => clearTimeout(pauseTimer));

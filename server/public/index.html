@@ -23,12 +23,6 @@
       <a href="admin.html" id="adminLink" class="user-link" style="display: none;">Admin</a>
     </div>
 
-    <div class="bookmarks">
-      <a href="https://ondemand.knkx.org/library/shows/749f5e44-6c39-4745-ae10-db50f1941109"
-         id="allBluesLink" class="nav-pill" target="_blank" rel="noopener"
-         title="All Blues with John Kessler — KNKX On Demand (opens in a new tab)">🎸 All Blues on KNKX</a>
-    </div>
-
     <div class="live-badge" id="liveBadge">
       <span class="live-dot"></span>
       <span>LIVE</span>
@@ -48,6 +42,14 @@
         <span id="qualityBadge" class="quality-badge" style="display: none;"></span>
         <span id="bitrateLabel" class="bitrate-label"></span>
       </div>
+    </div>
+
+    <div id="startBox" class="start-box" hidden>
+      <button id="startBtn" class="start-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        Start the radio
+      </button>
+      <p id="startHint" class="start-hint"></p>
     </div>
 
     <div class="controls">
@@ -93,7 +95,7 @@
       <svg class="vol-icon" viewBox="0 0 24 24" fill="currentColor">
         <path d="M18.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM5 9v6h4l5 5V4L9 9H5z"/>
       </svg>
-      <input type="range" id="volume" class="volume-slider" min="0" max="1" step="0.01" value="0.8">
+      <input type="range" id="volume" class="volume-slider" aria-label="Volume" min="0" max="1" step="0.01" value="0.8">
     </div>
 
     <div class="library-stats">
@@ -118,6 +120,18 @@
     <div class="leaderboard">
       <h3 class="leaderboard-title">🏆 Top Listeners</h3>
       <ol id="leaderboardList" class="leaderboard-list"></ol>
+    </div>
+
+    <div class="stations">
+      <h3 class="leaderboard-title">Top radio stations</h3>
+      <a id="allBluesLink" class="station" target="_blank" rel="noopener"
+         href="https://ondemand.knkx.org/library/shows/749f5e44-6c39-4745-ae10-db50f1941109">
+        <img src="knkx.png" alt="" width="44" height="44">
+        <span>
+          <span class="station-name">All Blues</span>
+          <span class="station-note">Blues show on KNKX. Opens in a new tab and pauses your radio.</span>
+        </span>
+      </a>
     </div>
   </div>
 

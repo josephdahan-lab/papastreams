@@ -4,6 +4,9 @@
   padding: 0;
 }
 
+/* Hidden stays hidden, also for elements whose class sets a display. */
+[hidden] { display: none !important; }
+
 :root {
   --accent-a: #c850c0;
   --accent-b: #4158d0;
@@ -11,8 +14,8 @@
   --card-bg:  rgba(255, 255, 255, 0.06);
   --border:   rgba(255, 255, 255, 0.10);
   --text:     #ffffff;
-  --muted:    rgba(255, 255, 255, 0.55);
-  --dim:      rgba(255, 255, 255, 0.30);
+  --muted:    rgba(255, 255, 255, 0.72);
+  --dim:      rgba(255, 255, 255, 0.58);
   --radius:   22px;
   --slider-bg: rgba(255, 255, 255, 0.15);
   --slider-thumb: #ffffff;
@@ -24,8 +27,8 @@ body.light {
   --card-bg:  rgba(255, 255, 255, 0.75);
   --border:   rgba(0, 0, 0, 0.10);
   --text:     #1a1a1a;
-  --muted:    rgba(0, 0, 0, 0.55);
-  --dim:      rgba(0, 0, 0, 0.35);
+  --muted:    rgba(0, 0, 0, 0.72);
+  --dim:      rgba(0, 0, 0, 0.62);
   --slider-bg: rgba(0, 0, 0, 0.15);
   --slider-thumb: #333333;
   --card-shadow: rgba(0, 0, 0, 0.12);
@@ -147,6 +150,12 @@ body.light .np-artwork {
   border-color: rgba(0, 0, 0, 0.08);
 }
 
+/* Darker green and red, readable on white */
+body.light .user-link,
+body.light .quality-badge.hd { color: #15803d; }
+body.light .quality-badge.sd { color: #475569; }
+body.light .live-badge { color: #a31212; }
+
 /* ── Mode toggle ── */
 .mode-toggle {
   display: flex;
@@ -202,16 +211,18 @@ body.light .np-artwork {
 }
 
 .np-title {
+  max-width: 100%;
   font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
   margin-bottom: 3px;
 }
 
 .np-artist {
+  max-width: 100%;
   font-size: 0.85rem;
   color: var(--muted);
   font-weight: 500;
@@ -221,6 +232,7 @@ body.light .np-artwork {
 }
 
 .np-album {
+  max-width: 100%;
   font-size: 0.75rem;
   color: var(--dim);
   margin-top: 2px;
@@ -242,7 +254,7 @@ body.light .np-artwork {
 
 .user-name {
   font-weight: 600;
-  color: var(--fg, #e2e8f0);
+  color: var(--text);
 }
 
 .user-link {
@@ -683,10 +695,48 @@ body.light .np-artwork {
   gap: 10px;
 }
 
-.bookmarks {
+/* ── Top radio stations: links to other radios ── */
+.stations {
+  width: 100%;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.station {
   display: flex;
-  justify-content: center;
-  margin-top: 12px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 12px;
+  color: var(--text);
+  text-align: left;
+  text-decoration: none;
+}
+
+.station:hover {
+  background: var(--border);
+}
+
+.station:focus-visible {
+  outline: 3px solid var(--text);
+}
+
+.station img {
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.station-name {
+  display: block;
+  font-weight: 600;
+}
+
+.station-note {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
 }
 
 .nav-pill {
@@ -711,6 +761,46 @@ body.light .np-artwork {
   border-color: rgba(255, 255, 255, 0.15);
 }
 
+/* ── Start button, shown while the browser blocks the sound ── */
+.start-box {
+  width: 100%;
+  text-align: center;
+}
+
+.start-btn {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  border-radius: 28px;
+  background: var(--text);
+  color: var(--bg);
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.start-btn:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+.start-btn svg {
+  width: 26px;
+  height: 26px;
+}
+
+.start-hint {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
 /* ── Volume ── */
 .volume-row {
   width: 100%;
@@ -730,17 +820,36 @@ body.light .np-artwork {
   flex: 1;
   -webkit-appearance: none;
   appearance: none;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--slider-bg);
-  outline: none;
+  min-width: 0;
+  height: 44px; /* easy to grab; the negative margin keeps the row as low as before */
+  margin: -12px 0;
+  border-radius: 22px;
+  background: transparent;
   cursor: pointer;
+}
+
+.volume-slider:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: -6px;
+}
+
+.volume-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--slider-bg);
+}
+
+.volume-slider::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--slider-bg);
 }
 
 .volume-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 16px;
-  height: 16px;
+  width: 22px;
+  height: 22px;
+  margin-top: -7px;
   border-radius: 50%;
   background: var(--slider-thumb);
   cursor: pointer;
@@ -748,8 +857,8 @@ body.light .np-artwork {
 }
 
 .volume-slider::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: var(--slider-thumb);
   cursor: pointer;

@@ -6,6 +6,8 @@ const skipBtn    = document.getElementById('skipBtn');
 const banBtn     = document.getElementById('banBtn');
 const likeBtn    = document.getElementById('likeBtn');
 const volumeEl   = document.getElementById('volume');
+const startBox   = document.getElementById('startBox');
+const startBtn   = document.getElementById('startBtn');
 const liveBadge  = document.getElementById('liveBadge');
 const statSongs   = document.getElementById('statSongs');
 const statArtists = document.getElementById('statArtists');
@@ -50,6 +52,7 @@ function updateSongInfo(data) {
   titleEl.textContent  = data.title  || 'Unknown';
   artistEl.textContent = data.artist || '';
   albumEl.textContent  = data.album  || '';
+  document.title = [data.title, data.artist, 'PapaStreams'].filter(Boolean).join(' - ');
   currentSongPath      = data.path || null;
   reflectLikeState();
 
@@ -97,74 +100,82 @@ function connectSSE() {
   };
 }
 
-// ── Autoplay ───────────────────────────────────────────────────────────────
-// Browsers block audio autoplay with sound until the user has interacted with
-// the page. To still get the stream flowing immediately we try unmuted first,
-// then fall back to muted autoplay (which browsers always allow). The first
-// user interaction anywhere unmutes so sound kicks in seamlessly.
-let streamStarted = false;
+// ── Playing ────────────────────────────────────────────────────────────────
+// The server makes music only while somebody is connected. So this page connects only to be heard: a pause ends
+// the connection, and nothing is played silently while the browser blocks the sound.
+let playing = false; // what the listener wants
+let retryTimer = null, retryWait = 2000, pauseTimer = null;
 
-async function startStream() {
-  if (streamStarted) return;
-  if (!audio.src || audio.src === window.location.href) {
-    audio.src = '/stream';
-  }
+// Chrome starts a live AAC stream in 2 seconds, but a live MP3 only after a minute.
+const streamUrl = audio.canPlayType('audio/aac') ? '/stream?format=aac' : '/stream';
+
+function showPlaying(on) {
+  playing = on;
+  playPauseBtn.classList.toggle('paused', !on);
+  playPauseBtn.title = on ? 'Pause' : 'Play';
+  playPauseBtn.setAttribute('aria-label', playPauseBtn.title);
+  if (!on) liveBadge.style.opacity = '0.5';
+}
+
+async function startRadio() {
+  clearTimeout(retryTimer);
+  clearTimeout(pauseTimer);
+  startBox.hidden = true;
+  showPlaying(true);
+  audio.src = streamUrl; // a new connection, so it is live from here
   audio.volume = parseFloat(volumeEl.value);
-  audio.muted = false;
   try {
     await audio.play();
-    streamStarted = true;
-    liveBadge.style.opacity = '1';
-    return;
-  } catch {
-    // Fall through to muted autoplay
-  }
-  try {
-    audio.muted = true;
-    await audio.play();
-    streamStarted = true;
-    liveBadge.style.opacity = '0.5';
-    armUnmuteOnGesture();
-  } catch {
-    // Last resort: wait for any gesture and retry unmuted.
-    streamStarted = false;
-    liveBadge.style.opacity = '0.5';
-    armRetryOnGesture();
+  } catch (e) {
+    if (e.name !== 'NotAllowedError') return; // stopped meanwhile, or the 'error' event below tries again
+    stopRadio();
+    startBox.hidden = false;
   }
 }
 
-function armUnmuteOnGesture() {
-  const unmute = () => {
-    audio.muted = false;
-    liveBadge.style.opacity = '1';
-  };
-  const opts = { once: true, capture: true };
-  ['pointerdown', 'keydown', 'touchstart'].forEach(ev =>
-    window.addEventListener(ev, unmute, opts)
-  );
+function stopRadio() {
+  clearTimeout(retryTimer);
+  clearTimeout(pauseTimer);
+  showPlaying(false);
+  audio.removeAttribute('src');
+  audio.load(); // ends the connection
 }
 
-function armRetryOnGesture() {
-  const retry = () => { startStream(); };
-  const opts = { once: true, capture: true };
-  ['pointerdown', 'keydown', 'touchstart'].forEach(ev =>
-    window.addEventListener(ev, retry, opts)
-  );
-}
+// Browsers play sound only after a click, unless the listener allowed sound for this site. Then any click will do.
+const inFirefox = /Firefox\//.test(navigator.userAgent), inChrome = /Chrome\//.test(navigator.userAgent) && !/Edg|OPR|Mobile/.test(navigator.userAgent);
+document.getElementById('startHint').textContent = 'Your browser blocks sound until you click. To let the radio start by itself, ' + (
+  inChrome ? 'click the icon left of the web address, open “Site settings” and set “Sound” to “Allow”.'
+    : inFirefox ? 'click the autoplay icon left of the web address and choose “Allow Audio and Video”.'
+      : 'allow sound or autoplay for this site in the browser settings.');
+startBtn.addEventListener('click', startRadio);
+window.addEventListener('click', e => {
+  if (!startBox.hidden && !e.target.closest('a, #startBox, #playPauseBtn')) startRadio();
+}, true);
 
-// If audio errors out (network hiccup, server restart), reconnect after a
-// short backoff so listeners don't have to refresh.
-audio.addEventListener('error', () => {
+// The connection broke (network, server restart): try again, less and less often.
+function reconnect() {
+  if (!playing) return;
   liveBadge.style.opacity = '0.5';
-  streamStarted = false;
-  setTimeout(() => {
-    if (pauseMode === 'stop') return;
-    audio.src = '';
-    startStream();
-  }, 2000);
+  clearTimeout(retryTimer);
+  retryTimer = setTimeout(startRadio, retryWait);
+  retryWait = Math.min(retryWait * 2, 30000);
+}
+audio.addEventListener('error', reconnect);
+audio.addEventListener('ended', reconnect);
+
+// Paused from outside the page: a headset, the lock screen, a phone call. After a minute the connection ends, so
+// the server doesn't play for nobody. Continuing before that goes back to live.
+audio.addEventListener('pause', () => {
+  if (!playing || audio.ended) return;
+  showPlaying(false);
+  pauseTimer = setTimeout(stopRadio, 60000);
+});
+audio.addEventListener('play', () => {
+  if (!playing) startRadio();
 });
 
 audio.addEventListener('playing', () => {
+  retryWait = 2000;
   liveBadge.style.opacity = '1';
 });
 
@@ -172,68 +183,20 @@ audio.addEventListener('stalled', () => {
   liveBadge.style.opacity = '0.5';
 });
 
+// The volume is remembered on this device.
+const savedVolume = parseFloat(localStorage.getItem('papastreams-volume'));
+if (savedVolume >= 0 && savedVolume <= 1) volumeEl.value = savedVolume;
+
 volumeEl.addEventListener('input', () => {
   audio.volume = parseFloat(volumeEl.value);
+  localStorage.setItem('papastreams-volume', volumeEl.value);
 });
 
 // ── Play / Pause ───────────────────────────────────────────────────────────
-// Pause behaviour depends on how many people are listening to the main stream:
-//   • If we're the only listener, stopping our connection lets the server
-//     auto-pause ffmpeg (it pauses when clients drop to 0).
-//   • If others are listening, we must not cut their audio — just mute locally.
-// `pauseMode` remembers which path we took so the resume click can undo it.
-let pauseMode = null; // null | 'mute' | 'stop'
-
-function setPlayPauseUI(paused) {
-  playPauseBtn.classList.toggle('paused', paused);
-  const label = paused ? 'Play' : 'Pause';
-  playPauseBtn.setAttribute('aria-label', label);
-  playPauseBtn.title = label;
-}
-
-async function getListenerCount() {
-  try {
-    const res = await fetch('/api/listeners');
-    if (!res.ok) return 1;
-    const { count } = await res.json();
-    return typeof count === 'number' ? count : 1;
-  } catch {
-    return 1;
-  }
-}
-
-playPauseBtn.addEventListener('click', async () => {
-  if (pauseMode) {
-    if (pauseMode === 'mute') {
-      audio.muted = false;
-    } else {
-      streamStarted = false;
-      audio.src = '';
-      await startStream();
-    }
-    pauseMode = null;
-    setPlayPauseUI(false);
-    return;
-  }
-
-  const count = await getListenerCount();
-  if (count > 1) {
-    audio.muted = true;
-    pauseMode = 'mute';
-  } else {
-    audio.pause();
-    audio.src = '';
-    streamStarted = false;
-    liveBadge.style.opacity = '0.5';
-    pauseMode = 'stop';
-  }
-  setPlayPauseUI(true);
-});
+playPauseBtn.addEventListener('click', () => (playing ? stopRadio() : startRadio()));
 
 // Pause the radio when jumping to All Blues so the two don't play over each other.
-document.getElementById('allBluesLink').addEventListener('click', () => {
-  if (!pauseMode) playPauseBtn.click();
-});
+document.getElementById('allBluesLink').addEventListener('click', stopRadio);
 
 // ── Skip / Ban ──────────────────────────────────────────────────────────
 skipBtn.addEventListener('click', async () => {
@@ -397,8 +360,8 @@ async function bootstrap() {
   loadStats();
   loadLeaderboard();
   loadLikedPaths();
-  setInterval(loadLeaderboard, 30000);
-  startStream();
+  setInterval(() => { if (!document.hidden) loadLeaderboard(); }, 30000);
+  startRadio();
 }
 
 // ── Boot ───────────────────────────────────────────────────────────────────

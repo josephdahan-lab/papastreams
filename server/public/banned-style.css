@@ -1,7 +1,7 @@
 /* Banned Songs Page Styles */
 
 body.banned-page {
-  align-items: flex-start;
+  justify-content: flex-start;
   padding-top: 20px;
 }
 

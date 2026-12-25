@@ -10,7 +10,7 @@ export default class StreamManager extends EventEmitter {
     this.resumeWallTime = 0;
     this.isPlaying = false;
     this.ffmpeg = null;
-    this.clients = new Set();
+    this.clients = new Map(); // response -> 'mp3' or 'aac'
     // Optional: called right before a song is played. Lets callers swap in a
     // higher-quality variant of the same track at play time. Must be pure and
     // safe to call repeatedly (we call it on every playback event).
@@ -47,8 +47,8 @@ export default class StreamManager extends EventEmitter {
     return this.songs[this.currentIndex] ?? null;
   }
 
-  addClient(res) {
-    this.clients.add(res);
+  addClient(res, format = 'mp3') {
+    this.clients.set(res, format);
     if (!this.isPlaying) this._play();
   }
 
@@ -58,7 +58,10 @@ export default class StreamManager extends EventEmitter {
   }
 
   _play() {
-    if (this.songs.length === 0) return;
+    this.ffmpeg?.kill('SIGKILL'); // never two at once
+    this.ffmpeg = null;
+    this.isPlaying = false;
+    if (this.songs.length === 0 || this.clients.size === 0) return;
     // Resolve at play time so higher-quality variants get picked up when the
     // library changes without reshuffling the playlist.
     const song = this.resolve(this.songs[this.currentIndex]);
@@ -71,19 +74,17 @@ export default class StreamManager extends EventEmitter {
       '-re',
       '-ss', this.seekToSec.toString(),
       '-i', song.path,
-      '-vn',
-      '-acodec', 'libmp3lame',
-      '-ab', '128k',
-      '-ar', '44100',
-      '-f', 'mp3',
-      'pipe:1',
+      '-vn', '-acodec', 'libmp3lame', '-ab', '128k', '-ar', '44100', '-f', 'mp3', 'pipe:1',
+      // The same music as AAC for the web player: Chrome plays a live MP3 only after a minute of it.
+      '-vn', '-acodec', 'aac', '-ab', '160k', '-ar', '44100', '-ac', '2', '-f', 'adts', 'pipe:3',
     ];
 
-    this.ffmpeg = spawn('ffmpeg', args, { stdio: ['ignore', 'pipe', 'pipe'] });
+    const ffmpeg = this.ffmpeg = spawn('ffmpeg', args, { stdio: ['ignore', 'pipe', 'pipe', 'pipe'] });
 
     let metadataEmitted = false;
 
-    this.ffmpeg.stdout.on('data', chunk => {
+    const send = format => chunk => {
+      if (this.ffmpeg !== ffmpeg) return; // the rest of a song that was stopped
       // Emit metadata only once, when audio starts streaming
       if (!metadataEmitted && this.seekToSec === 0) {
         console.log(`▶ Now playing: ${song.artist} – ${song.title}`);
@@ -91,18 +92,21 @@ export default class StreamManager extends EventEmitter {
         metadataEmitted = true;
       }
 
-      for (const client of this.clients) {
+      for (const [client, wants] of this.clients) {
+        if (wants !== format) continue;
         try {
           client.write(chunk);
-          // Somebody whose network can't follow would fill the memory: end it, the player connects again.
-          if (client.writableLength > 4 * 1024 * 1024) client.destroy();
+          // Somebody who takes no music for about a minute has gone or paused: end it, a player that still listens connects again.
+          if (client.writableLength > 1024 * 1024) client.destroy();
         } catch {
           this.clients.delete(client);
         }
       }
-    });
+    };
+    ffmpeg.stdout.on('data', send('mp3'));
+    ffmpeg.stdio[3].on('data', send('aac'));
 
-    this.ffmpeg.stderr.on('data', data => {
+    ffmpeg.stderr.on('data', data => {
       const msg = data.toString().trim();
       // Suppress non-critical MP3 decoding warnings
       const ignoredPatterns = [
@@ -119,12 +123,12 @@ export default class StreamManager extends EventEmitter {
       }
     });
 
-    this.ffmpeg.on('close', () => {
+    ffmpeg.on('close', () => {
       const duration = (Date.now() - startTime) / 1000;
       console.log(`⏹ ffmpeg closed after ${duration.toFixed(1)}s`);
-      if (this.isPlaying) this._advance();
+      if (this.ffmpeg === ffmpeg) this._advance();
     });
-    this.ffmpeg.on('error', e => console.error('ffmpeg could not start:', e.message));
+    ffmpeg.on('error', e => console.error('ffmpeg could not start:', e.message));
   }
 
   _pause() {
@@ -149,7 +153,7 @@ export default class StreamManager extends EventEmitter {
       this.emit('songFinished', finishedSong);
     }
     if (this.clients.size > 0) {
-      setTimeout(() => this._play(), 300);
+      setTimeout(() => { if (!this.isPlaying) this._play(); }, 300);
     }
   }
 
@@ -198,7 +202,7 @@ export default class StreamManager extends EventEmitter {
       this.ffmpeg?.kill('SIGKILL');
       this.ffmpeg = null;
       this.isPlaying = false;
-      if (this.clients.size > 0) setTimeout(() => this._play(), 300);
+      if (this.clients.size > 0) setTimeout(() => { if (!this.isPlaying) this._play(); }, 300);
     }
   }
 

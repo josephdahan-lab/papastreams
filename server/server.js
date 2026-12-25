@@ -98,8 +98,9 @@ async function loadSettings() {
     }
   } catch {}
   if (!musicDirs.length) {
-    musicDirs = [process.env.MUSIC_DIR || '/mnt/plex/Music'];
+    musicDirs = [process.env.MUSIC_DIR || '/nas/Music'];
   }
+  for (const d of musicDirs) if (!(await fs.stat(d).catch(() => null))?.isDirectory()) console.error(`The music folder ${d} can't be found. The saved song list is still used.`);
 }
 
 async function saveSettings() {
@@ -234,8 +235,10 @@ app.use((req, res, next) => {
 });
 
 // Plays a stream to one listener and counts the time, minute by minute so it shows while somebody listens.
+// The web pages ask for ?format=aac; the Android app and cast devices get MP3.
 function play(req, res, manager) {
-  res.setHeader('Content-Type', 'audio/mpeg');
+  const format = req.query.format === 'aac' ? 'aac' : 'mp3';
+  res.setHeader('Content-Type', format === 'aac' ? 'audio/aac' : 'audio/mpeg');
   res.setHeader('Cache-Control', 'no-cache, no-store');
   res.flushHeaders();
   if (req.method === 'HEAD') return res.end();
@@ -249,7 +252,7 @@ function play(req, res, manager) {
     if (person !== EMERGENCY) papa.total(person.username, 'Hours listened', +(person.totalMs / 3600000).toFixed(2));
   };
   const timer = setInterval(count, 60000);
-  manager.addClient(res);
+  manager.addClient(res, format);
   res.on('close', () => { clearInterval(timer); manager.removeClient(res); if (owed + Date.now() - since > 30000) owed += 30000; count(); });
 }
 
@@ -829,10 +832,9 @@ async function saveSongsToCache(songs) {
   await writeJson(CACHE_FILE, songs, 0);
 }
 
+// HD means lossless, the same rule as the "HD Music" button.
 function getQuality(song) {
-  if (isHdSong(song)) return 'HD';
-  if (song.bitrate && song.bitrate >= 256000) return 'HD';
-  return 'SD';
+  return isHdSong(song) ? 'HD' : 'SD';
 }
 
 function formatBitrate(song) {
@@ -962,12 +964,14 @@ likedByUser = await loadLikes();
 playCounts = await loadPlayCounts();
 console.log(`Loaded play counts for ${Object.keys(playCounts).length} tracks`);
 
+let scans = 0;
 async function rescanAndApply() {
+  const scan = ++scans;
   console.log(`Scanning music dirs: ${musicDirs.join(', ')} …`);
   const newSongs = await scanMusic(musicDirs);
+  if (scan !== scans) return; // the folders were changed again meanwhile: the later scan counts
   if (newSongs.length === 0) {
-    console.error('Scan found no audio files.');
-    applySongs([]);
+    console.error('Scan found no audio files; the old list is kept.');
     return;
   }
   await saveSongsToCache(newSongs);
