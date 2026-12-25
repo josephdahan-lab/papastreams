@@ -100,3 +100,9 @@ android/.gradle/
 android/build/
 android/app/build/
 android/local.properties
+
+# What people like, ban and listen to
+server/likes.json
+server/banned.json
+server/playcounts.json
+server/settings.json

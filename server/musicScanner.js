@@ -1,16 +1,19 @@
 import { parseFile } from 'music-metadata';
 import fs from 'fs';
-import { readdir } from 'fs/promises';
+import { readdir, stat } from 'fs/promises';
 import path from 'path';
 
 const SUPPORTED = new Set(['.mp3', '.flac', '.ogg', '.aac', '.m4a', '.opus', '.wav', '.wma']);
 
-export async function scanMusic(dirs) {
-  const list = Array.isArray(dirs) ? dirs : [dirs];
-  const songs = [];
-  for (const d of list) {
-    await walk(d, songs);
-  }
+// Reads the tags of 32 files at a time: one after the other takes many times longer, mostly waiting for the disk.
+export async function scanMusic(dirs, progress = () => {}) {
+  const files = [];
+  for (const d of Array.isArray(dirs) ? dirs : [dirs]) await walk(d, files);
+  const songs = new Array(files.length);
+  let next = 0, done = 0;
+  await Promise.all(Array.from({ length: 32 }, async () => {
+    while (next < files.length) { const i = next++; songs[i] = await parseSong(files[i]); progress(++done, files.length); }
+  }));
   return songs;
 }
 
@@ -57,7 +60,7 @@ async function seedWalk(dir, songs, limit) {
   }
 }
 
-async function walk(dir, songs) {
+async function walk(dir, files) {
   let entries;
   try {
     entries = await readdir(dir, { withFileTypes: true });
@@ -68,9 +71,9 @@ async function walk(dir, songs) {
   for (const entry of entries) {
     const fullPath = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      await walk(fullPath, songs);
+      await walk(fullPath, files);
     } else if (entry.isFile() && SUPPORTED.has(path.extname(entry.name).toLowerCase())) {
-      songs.push(await parseSong(fullPath));
+      files.push(fullPath);
     }
   }
 }
@@ -78,7 +81,7 @@ async function walk(dir, songs) {
 async function parseSong(filePath) {
   let size = 0;
   try {
-    size = fs.statSync(filePath).size;
+    size = (await stat(filePath)).size;
   } catch { /* ignore */ }
 
   try {

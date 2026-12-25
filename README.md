@@ -18,15 +18,11 @@ A self-hosted personal radio station for your local music library. PapaStreams s
 - Fast startup from a cached song list, with a standalone batch scanner for (re)building the library
 - **All Blues bookmark** at the top of the player that opens KNKX On Demand's *All Blues with John Kessler* in a new tab and pauses the radio
 
-## Default admin credentials
+## Login
 
-On first launch PapaStreams creates an admin account:
+PapaStreams uses the shared login of the Papa apps (PapaLogin): log in once and every app is open. People, passwords and roles are managed there. *Use* is needed to listen, *manage* for the admin page (music folders). The key of this app is in `~/.config/papalogin/papastreams.json`; without that file nobody can come in.
 
-| Username | Password |
-| -------- | -------- |
-| `admin`  | `admin`  |
-
-Sign in at `/login.html` with these credentials to reach the admin page. **Change the password immediately** from the admin UI — the default exists only to bootstrap the first user. The admin account is restricted to the admin interface: it can create, edit, and delete users and manage music folders, but cannot listen to the stream.
+A cast device can't log in, so the player gives it an address with a ticket that works for 12 hours.
 
 ## Requirements
 
@@ -127,6 +123,11 @@ papastreams/
 ```
 
 ## Changelog
+
+### v1.3.0 (2026-12-24)
+- Shared login of the Papa apps; own user names, passwords, sessions and password mails removed (listening hours are kept)
+- Casting works with a ticket instead of an open address
+- Faster library scan, play counts saved less often, slow listeners no longer fill the memory
 
 ### v1.2.0 (2026-10-03)
 - Added an **All Blues on KNKX** bookmark to the top of the web player; it opens KNKX On Demand in a new tab and pauses (or mutes, if others are listening) the radio

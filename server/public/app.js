@@ -20,7 +20,6 @@ const qualityEl  = document.getElementById('qualityBadge');
 const bitrateEl  = document.getElementById('bitrateLabel');
 const userNameEl = document.getElementById('userName');
 const adminLink  = document.getElementById('adminLink');
-const logoutBtn  = document.getElementById('logoutBtn');
 const leaderboardListEl = document.getElementById('leaderboardList');
 
 // Tracks which song paths the current user has liked. Populated at boot, then
@@ -83,24 +82,12 @@ function updateSongInfo(data) {
       artwork: data.artworkUrl ? [{ src: data.artworkUrl }] : [],
     });
   }
-
-  // Update Cast metadata if session is active
-  if (castSession) {
-    loadStreamOnCast(data);
-  }
 }
 
 function connectSSE() {
   const es = new EventSource('/api/events');
   es.onmessage = e => {
     const data = JSON.parse(e.data);
-    console.log('SSE event received:', {
-      title: data.title,
-      artist: data.artist,
-      album: data.album,
-      hasNextSong: !!data.nextSong,
-      timestamp: new Date().toLocaleTimeString()
-    });
     updateSongInfo(data);
   };
   es.onerror   = () => {
@@ -324,57 +311,6 @@ castBtn.addEventListener('click', () => {
   window.open('cast.html', 'cast', 'width=500,height=600');
 });
 
-function createCastMediaInfo(title, artist, album, artworkUrl) {
-  const streamUrl = `${window.location.origin}/stream`;
-
-  const mediaInfo = new chrome.cast.media.MediaInfo(streamUrl, 'audio/mpeg');
-
-  const metadata = new chrome.cast.media.MusicTrackMediaMetadata();
-  metadata.title = title || 'PapaStreams';
-  metadata.artist = artist || '';
-  metadata.albumName = album || '';
-
-  if (artworkUrl) {
-    try {
-      const fullArtworkUrl = artworkUrl.startsWith('http')
-        ? artworkUrl
-        : `${window.location.origin}${artworkUrl}`;
-      const img = new chrome.cast.media.Image(fullArtworkUrl);
-      metadata.images = [img];
-    } catch (e) {
-      console.warn('[Cast] Failed to set artwork:', e);
-    }
-  }
-
-  mediaInfo.metadata = metadata;
-  mediaInfo.customData = { source: 'papastreams' };
-
-  return mediaInfo;
-}
-
-function loadStreamOnCast(songData = null) {
-  if (!castSession) {
-    console.warn('[Cast] No active cast session');
-    return;
-  }
-
-  try {
-    const mediaInfo = songData
-      ? createCastMediaInfo(songData.title, songData.artist, songData.album, songData.artworkUrl)
-      : createCastMediaInfo('PapaStreams', '', '', null);
-
-    const request = new chrome.cast.media.LoadRequest(mediaInfo);
-    request.autoplay = true;
-
-    console.log('[Cast] Loading stream on device...');
-    castSession.loadMedia(request)
-      .then(() => console.log('[Cast] Stream loaded successfully'))
-      .catch(e => console.error('[Cast] Failed to load stream:', e));
-  } catch (e) {
-    console.error('[Cast] Error creating media info:', e);
-  }
-}
-
 // ── Mode toggle (All / HD) ────────────────────────────────────────────────
 const modeAllBtn = document.getElementById('modeAll');
 const modeHdBtn  = document.getElementById('modeHd');
@@ -423,11 +359,6 @@ themeToggle.addEventListener('click', () => {
 applyTheme(localStorage.getItem('papastreams-theme') || 'dark');
 
 // ── Auth / user ────────────────────────────────────────────────────────────
-logoutBtn.addEventListener('click', async () => {
-  await fetch('/api/logout', { method: 'POST' });
-  window.location.href = 'login.html';
-});
-
 async function loadLeaderboard() {
   try {
     const res = await fetch('/api/leaderboard');
@@ -453,26 +384,14 @@ async function loadLeaderboard() {
 }
 
 async function bootstrap() {
-  let me;
-  try {
-    me = await fetch('/api/me').then(r => r.json());
-  } catch {
-    window.location.href = 'login.html';
-    return;
-  }
-  if (!me.user) {
-    window.location.href = 'login.html';
-    return;
-  }
-  if (me.user.username.toLowerCase() === 'admin') {
-    // The built-in admin account cannot listen — send it to the admin page.
-    window.location.href = 'admin.html';
-    return;
-  }
+  const me = await fetch('/api/me').then(r => r.json());
+  if (!me.user) return; // logged out: the notice at the bottom has the link
   userNameEl.textContent = me.user.username;
   if (me.user.isAdmin) {
     adminLink.style.display = 'inline-block';
   }
+  // "Look only" people listen; these buttons change things for everybody.
+  if (!me.canChange) for (const b of [skipBtn, banBtn, likeBtn, modeAllBtn, modeHdBtn]) { b.disabled = true; b.title = 'Your role can only listen'; }
 
   connectSSE();
   loadStats();

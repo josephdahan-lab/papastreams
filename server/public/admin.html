@@ -12,28 +12,19 @@
     <h2 class="auth-title">Admin</h2>
     <div class="user-bar">
       <span id="userName" class="user-name"></span>
-      <button id="logoutBtn" class="user-link">Logout</button>
     </div>
     <div id="adminError" class="auth-error"></div>
 
     <section class="admin-section">
-      <h3 class="admin-section-title">Users</h3>
+      <h3 class="admin-section-title">Listeners</h3>
       <table class="admin-table" id="usersTable">
         <thead>
-          <tr><th>Username</th><th>Role</th><th>Hours</th><th></th></tr>
+          <tr><th>Name</th><th>Hours</th><th>Since</th></tr>
         </thead>
         <tbody></tbody>
       </table>
 
-      <h4 class="admin-subtitle">Add user</h4>
-      <form id="createUserForm" class="auth-form inline-form">
-        <input type="text" id="newUsername" placeholder="username" required>
-        <input type="password" id="newPassword" placeholder="password" required>
-        <label class="inline-check">
-          <input type="checkbox" id="newIsAdmin"> Admin
-        </label>
-        <button type="submit" class="auth-btn">Create</button>
-      </form>
+      <p class="admin-hint">People, passwords and roles are the same for all Papa apps: <a id="peopleLink" style="color:inherit" href="#">open PapaLogin</a>.</p>
     </section>
 
     <section class="admin-section">
@@ -50,6 +41,7 @@
       <a href="index.html" class="nav-pill">← Back to player</a>
     </div>
   </div>
+  <script src="/papa-login/bar.js?v=2" defer></script>
   <script src="admin.js"></script>
 </body>
 </html>

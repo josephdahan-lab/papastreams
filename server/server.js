@@ -1,17 +1,33 @@
 import express from 'express';
 import { fileURLToPath } from 'url';
 import path from 'path';
+import crypto from 'crypto';
+import { createRequire } from 'module';
 import fs from 'fs/promises';
 import dotenv from 'dotenv';
 import { scanMusic, seedScan, getArtwork } from './musicScanner.js';
 import StreamManager from './streamManager.js';
-import AuthStore, { parseCookies } from './auth.js';
-import PasswordResetManager from './passwordReset.js';
+import People, { writeJson } from './people.js';
 
 // Load environment variables
 dotenv.config();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+const require = createRequire(import.meta.url);
+
+// The shared login of all Papa apps (see github papalogin). "Look only" people may listen; skipping, liking and
+// banning need "use"; the admin page needs "manage".
+const papa = require('./papa-auth.cjs').create({
+  app: 'papastreams', version: require('./package.json').version,
+  manage: [['*', '/admin.html'], ['*', /^\/api\/admin\//]],
+  features: [
+    ['POST', '/api/skip', 'Skip a song'], ['POST', '/api/like', 'Like a song'], ['POST', '/api/ban', 'Ban a song'],
+    ['POST', '/api/mode', 'Switch All / HD'], ['GET', '/cast.html', 'Cast'],
+    ['GET', /^\/stream\/liked\//, 'Play liked songs'], ['GET', /^\/stream\/banned\//, 'Play banned songs']
+  ],
+  token: (req, p) => (req.method === 'GET' || req.method === 'HEAD') && p === '/stream' && !!castPerson(req)
+});
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -20,9 +36,7 @@ const BANNED_FILE = path.join(__dirname, 'banned.json');
 const LIKES_FILE = path.join(__dirname, 'likes.json');
 const PLAYCOUNTS_FILE = path.join(__dirname, 'playcounts.json');
 const USERS_FILE = path.join(__dirname, 'users.json');
-const SESSIONS_FILE = path.join(__dirname, 'sessions.json');
 const SETTINGS_FILE = path.join(__dirname, 'settings.json');
-const RESET_TOKENS_FILE = path.join(__dirname, 'reset-tokens.json');
 
 const LOSSLESS_EXTS = new Set(['.flac', '.wav', '.alac', '.ape']);
 
@@ -89,28 +103,23 @@ async function loadSettings() {
 }
 
 async function saveSettings() {
-  await fs.writeFile(SETTINGS_FILE, JSON.stringify({ musicDirs }, null, 2));
+  await writeJson(SETTINGS_FILE, { musicDirs });
 }
 
 await loadSettings();
 
-const auth = new AuthStore(USERS_FILE, SESSIONS_FILE);
-await auth.load();
+const people = new People(USERS_FILE);
+await people.load();
 
-const passwordReset = new PasswordResetManager(RESET_TOKENS_FILE);
-await passwordReset.load();
-
-// Initialize email transporter from environment variables
-if (process.env.EMAIL_USER && process.env.EMAIL_PASSWORD) {
-  passwordReset.initializeTransporter({
-    type: process.env.EMAIL_TYPE || 'gmail', // 'gmail' or 'smtp'
-    email: process.env.EMAIL_USER,
-    password: process.env.EMAIL_PASSWORD,
-    // For custom SMTP:
-    host: process.env.SMTP_HOST,
-    port: process.env.SMTP_PORT,
-    secure: process.env.SMTP_SECURE === 'true',
-  });
+// A Chromecast fetches the music itself and can't log in, so the cast page gives it an address with a signed
+// ticket: for /stream only, for one person, 12 hours.
+const CAST_KEY = crypto.randomBytes(32);
+const castMac = body => crypto.createHmac('sha256', CAST_KEY).update(body).digest('base64url');
+const castTicket = person => { const body = `${person.id}.${Date.now() + 12 * 3600000}`; return `${body}.${castMac(body)}`; };
+function castPerson(req) {
+  const [id, until, mac] = String(new URL(req.url, 'http://x').searchParams.get('cast') || '').split('.');
+  if (!mac || mac.length !== 43 || !crypto.timingSafeEqual(Buffer.from(mac.padEnd(43).slice(0, 43)), Buffer.from(castMac(`${id}.${until}`)))) return null;
+  return Number(until) > Date.now() ? people.findById(id) : null;
 }
 
 const stream = new StreamManager(s => resolveBestVariant(s));
@@ -184,11 +193,11 @@ function getUserLikedStream(userId) {
 function pickLikedPlayable(likedEntry) {
   const k = songKey(likedEntry);
   if (k && bestByKey.has(k)) return bestByKey.get(k);
-  return fullLibrary.find(s => s.path === likedEntry.path) || null;
+  return byPath.get(likedEntry.path) || null;
 }
 
 function isValidLikeOwner(id) {
-  return !!auth.findById(id);
+  return !!people.findById(id);
 }
 
 // Given a stored banned entry, pick the playable library song to put in the
@@ -197,12 +206,12 @@ function isValidLikeOwner(id) {
 function pickBannedPlayable(bannedEntry) {
   const k = songKey(bannedEntry);
   if (k && bestByKey.has(k)) return bestByKey.get(k);
-  return fullLibrary.find(s => s.path === bannedEntry.path) || null;
+  return byPath.get(bannedEntry.path) || null;
 }
 
 function isValidBannedOwner(id) {
   if (id === '_legacy') return true;
-  return !!auth.findById(id);
+  return !!people.findById(id);
 }
 
 let bannedByUser = {};   // { [userId]: Song[] }  (special key "_legacy" for pre-migration)
@@ -210,210 +219,90 @@ let likedByUser  = {};   // { [userId]: Song[] }
 let playCounts = {};  // In-memory play counts cache
 let currentMode = 'all'; // 'all' or 'hd'
 let allSongs = [];       // full unfiltered song list (minus banned)
-let fullLibrary = [];    // full library incl. banned — used to restore songs on unban
+let byPath = new Map();  // full library incl. banned, by file — used to restore songs on unban
 
+app.disable('x-powered-by');
+app.use(papa.middleware);
 app.use(express.json());
 
-// Allow all origins (local network radio)
+// req.user is the listener; the emergency administrator is one too, but is not kept in the list.
+const EMERGENCY = { id: 'emergency', username: 'emergency', totalMs: 0 };
 app.use((req, res, next) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  req.user = req.papa.emergency ? EMERGENCY : req.papa.service === 'token' ? castPerson(req) : people.of(req.papa);
+  if (!req.user) return res.status(403).json({ error: 'Only for people.' });
   next();
 });
 
-// Attach req.user from the ps_session cookie
-app.use((req, res, next) => {
-  const cookies = parseCookies(req.headers.cookie);
-  req.sessionToken = cookies.ps_session || null;
-  req.user = auth.userFromToken(req.sessionToken);
-  next();
-});
-
-function requireAuth(req, res, next) {
-  if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
-  next();
+// Plays a stream to one listener and counts the time, minute by minute so it shows while somebody listens.
+function play(req, res, manager) {
+  res.setHeader('Content-Type', 'audio/mpeg');
+  res.setHeader('Cache-Control', 'no-cache, no-store');
+  res.flushHeaders();
+  if (req.method === 'HEAD') return res.end();
+  const person = req.user;
+  let since = Date.now(), owed = 0;
+  const count = () => {
+    const ms = Date.now() - since; since += ms; owed += ms;
+    people.add(person, ms);
+    const minutes = Math.floor(owed / 60000); owed -= minutes * 60000;
+    if (minutes) papa.count(person.username, 'Minutes listened', minutes);
+    if (person !== EMERGENCY) papa.total(person.username, 'Hours listened', +(person.totalMs / 3600000).toFixed(2));
+  };
+  const timer = setInterval(count, 60000);
+  manager.addClient(res);
+  res.on('close', () => { clearInterval(timer); manager.removeClient(res); if (owed + Date.now() - since > 30000) owed += 30000; count(); });
 }
 
-function requireAdmin(req, res, next) {
-  if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
-  if (!req.user.isAdmin) return res.status(403).json({ error: 'Forbidden' });
-  next();
+// Sends the song information as it changes.
+function events(req, res, manager, clients) {
+  res.setHeader('Content-Type', 'text/event-stream');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.flushHeaders();
+  const current = manager.getCurrentSong();
+  if (current) res.write(`data: ${JSON.stringify(toInfo(current, manager.getNextSong()))}\n\n`);
+  clients.add(res);
+  res.on('close', () => clients.delete(res));
 }
-
-function blockAdminListening(req, res, next) {
-  // Only the built-in "admin" account is locked out of listening.
-  // Other admin-role users can still use the player.
-  if (req.user && req.user.username.toLowerCase() === 'admin') {
-    return res.status(403).json({ error: 'The built-in admin account cannot listen to music' });
-  }
-  next();
-}
-
-function setSessionCookie(res, token) {
-  res.setHeader('Set-Cookie', `ps_session=${token}; Path=/; HttpOnly; Max-Age=31536000; SameSite=Lax`);
-}
-
-// ── Auth endpoints ────────────────────────────────────────────────────────────
-app.post('/api/register', async (req, res) => {
-  try {
-    const { username, password } = req.body || {};
-    const user = await auth.register(username, password);
-    const { token } = await auth.login(username, password);
-    setSessionCookie(res, token);
-    res.json({ user: auth.publicUser(user) });
-  } catch (e) {
-    res.status(400).json({ error: e.message });
-  }
-});
-
-app.post('/api/login', async (req, res) => {
-  try {
-    const { username, password } = req.body || {};
-    const { token, user } = await auth.login(username, password);
-    setSessionCookie(res, token);
-    res.json({ user: auth.publicUser(user) });
-  } catch (e) {
-    res.status(401).json({ error: e.message });
-  }
-});
-
-app.post('/api/logout', async (req, res) => {
-  await auth.logout(req.sessionToken);
-  res.setHeader('Set-Cookie', 'ps_session=; Path=/; HttpOnly; Max-Age=0; SameSite=Lax');
-  res.json({ ok: true });
-});
-
-// ── Password Reset endpoints ──────────────────────────────────────────────────
-app.post('/api/forgot-password', async (req, res) => {
-  try {
-    const { username, email } = req.body || {};
-    
-    if (!username || !email) {
-      return res.status(400).json({ error: 'Username and email are required' });
-    }
-
-    const user = auth.findByUsername(username);
-    if (!user) {
-      // Don't reveal whether user exists for security
-      return res.json({ message: 'If the account exists, a reset code will be sent to the email' });
-    }
-
-    const result = await passwordReset.requestPasswordReset(user, email);
-    res.json(result);
-  } catch (e) {
-    res.status(400).json({ error: e.message });
-  }
-});
-
-app.post('/api/reset-password', async (req, res) => {
-  try {
-    const { token, code, newPassword } = req.body || {};
-
-    if (!token || !code || !newPassword) {
-      return res.status(400).json({ error: 'Token, code, and new password are required' });
-    }
-
-    if (newPassword.length < 4) {
-      return res.status(400).json({ error: 'Password must be at least 4 characters' });
-    }
-
-    // Validate token and code
-    const userId = await passwordReset.completePasswordReset(token, code);
-
-    // Update user password
-    const user = await auth.updateUser(userId, { password: newPassword });
-
-    res.json({
-      success: true,
-      message: 'Password reset successful',
-      user: auth.publicUser(user),
-    });
-  } catch (e) {
-    res.status(400).json({ error: e.message });
-  }
-});
-
-app.post('/api/validate-reset-token', async (req, res) => {
-  try {
-    const { token, code } = req.body || {};
-
-    if (!token || !code) {
-      return res.status(400).json({ error: 'Token and code are required' });
-    }
-
-    const tokenData = passwordReset.validateResetToken(token, code);
-    res.json({
-      valid: true,
-      username: tokenData.username,
-      message: 'Reset token is valid',
-    });
-  } catch (e) {
-    res.status(400).json({ error: e.message, valid: false });
-  }
-});
-
 
 app.get('/api/me', (req, res) => {
-  res.json({ user: req.user ? auth.publicUser(req.user) : null });
+  res.json({ user: people.show(req.user, req.papa.level === 'manage'), canChange: req.papa.level !== 'view' });
 });
 
-app.get('/api/leaderboard', requireAuth, (req, res) => {
-  res.json({ leaderboard: auth.leaderboard(10) });
+app.get('/api/cast-ticket', (req, res) => res.json({ url: `/stream?cast=${castTicket(req.user)}` }));
+
+app.get('/api/leaderboard', (req, res) => {
+  res.json({ leaderboard: people.leaderboard(10) });
 });
 
 // Current listener count on the main stream. Drives the play/pause behaviour
 // on the client: if this user is the only listener they may actually pause the
 // shared ffmpeg process; otherwise pausing only mutes locally.
-app.get('/api/listeners', requireAuth, (req, res) => {
+app.get('/api/listeners', (req, res) => {
   res.json({ count: stream.clients.size });
 });
 
-// Admin — users
-app.get('/api/admin/users', requireAdmin, (req, res) => {
-  res.json({ users: auth.users.map(u => auth.publicUser(u)) });
-});
-
-app.post('/api/admin/users', requireAdmin, async (req, res) => {
-  try {
-    const { username, password, isAdmin } = req.body || {};
-    const user = await auth.register(username, password);
-    if (isAdmin === true) {
-      await auth.setAdmin(user.id, true);
-    }
-    res.json({ user: auth.publicUser(user) });
-  } catch (e) {
-    res.status(400).json({ error: e.message });
-  }
-});
-
-app.post('/api/admin/users/:id', requireAdmin, async (req, res) => {
-  try {
-    const user = await auth.updateUser(req.params.id, req.body || {});
-    res.json({ user: auth.publicUser(user) });
-  } catch (e) {
-    res.status(400).json({ error: e.message });
-  }
-});
-
-app.post('/api/admin/users/:id/delete', requireAdmin, async (req, res) => {
-  if (req.params.id === req.user.id) {
-    return res.status(400).json({ error: "You can't delete yourself" });
-  }
-  await auth.deleteUser(req.params.id);
-  res.json({ ok: true });
+// Admin — listening time. People, passwords and roles are in PapaLogin.
+app.get('/api/admin/users', (req, res) => {
+  res.json({ users: people.users.map(u => people.show(u)) });
 });
 
 // Admin — settings
-app.get('/api/admin/settings', requireAdmin, (req, res) => {
+app.get('/api/admin/settings', (req, res) => {
   res.json({ musicDirs });
 });
 
-app.post('/api/admin/settings', requireAdmin, async (req, res) => {
+app.post('/api/admin/settings', async (req, res) => {
   const { musicDirs: dirs } = req.body || {};
   if (!Array.isArray(dirs) || !dirs.length ||
       dirs.some(d => typeof d !== 'string' || !d.trim())) {
     return res.status(400).json({ error: 'musicDirs must be a non-empty array of folder paths' });
   }
-  musicDirs = dirs.map(d => d.trim()).filter(Boolean);
+  const wanted = [...new Set(dirs.map(d => path.resolve(d.trim())))];
+  for (const d of wanted) {
+    const st = await fs.stat(d).catch(() => null);
+    if (!/^\/(nas|mnt|media|home|srv)\/./.test(d) || !st?.isDirectory()) return res.status(400).json({ error: `${d} isn't a folder under /nas, /mnt, /media, /srv or /home` });
+  }
+  musicDirs = wanted;
   await saveSettings();
   res.json({ musicDirs });
   // Trigger background rescan
@@ -442,7 +331,7 @@ async function loadBanned() {
 }
 
 async function saveBanned() {
-  await fs.writeFile(BANNED_FILE, JSON.stringify(bannedByUser, null, 2));
+  await writeJson(BANNED_FILE, bannedByUser);
 }
 
 function getAllBannedPaths() {
@@ -479,7 +368,7 @@ async function loadLikes() {
 }
 
 async function saveLikes() {
-  await fs.writeFile(LIKES_FILE, JSON.stringify(likedByUser, null, 2));
+  await writeJson(LIKES_FILE, likedByUser);
 }
 
 function userLikeList(userId) {
@@ -497,53 +386,24 @@ async function loadPlayCounts() {
   }
 }
 
-async function savePlayCounts(counts) {
-  await fs.writeFile(PLAYCOUNTS_FILE, JSON.stringify(counts, null, 2));
-}
+// Written at most every 15 seconds: rewriting the file for each song is wasted work.
+let playCountsTimer = null;
+const savePlayCounts = () => { clearTimeout(playCountsTimer); playCountsTimer = null; return writeJson(PLAYCOUNTS_FILE, playCounts, 0); };
 
 async function incrementPlayCount(songPath) {
   playCounts[songPath] = (playCounts[songPath] || 0) + 1;
-  await savePlayCounts(playCounts);
+  playCountsTimer ||= setTimeout(() => savePlayCounts().catch(e => console.error('Saving the play counts failed:', e.message)), 15000);
   return playCounts[songPath];
 }
 
 // ── Audio stream ──────────────────────────────────────────────────────────────
-app.get('/stream', requireAuth, blockAdminListening, (req, res) => {
-  res.setHeader('Content-Type', 'audio/mpeg');
-  res.setHeader('Cache-Control', 'no-cache, no-store');
-  res.setHeader('Connection', 'keep-alive');
-  res.setHeader('Transfer-Encoding', 'chunked');
-  res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.flushHeaders();
-
-  const userId = req.user.id;
-  const startedAt = Date.now();
-  stream.addClient(res);
-  req.on('close', () => {
-    stream.removeClient(res);
-    auth.addListenMs(userId, Date.now() - startedAt);
-  });
-});
+app.get('/stream', (req, res) => play(req, res, stream));
 
 // ── Server-Sent Events (metadata) ─────────────────────────────────────────────
-app.get('/api/events', requireAuth, (req, res) => {
-  res.setHeader('Content-Type', 'text/event-stream');
-  res.setHeader('Cache-Control', 'no-cache');
-  res.setHeader('Connection', 'keep-alive');
-  res.flushHeaders();
-
-  // Send current song immediately on connect
-  const current = stream.getCurrentSong();
-  if (current) {
-    res.write(`data: ${JSON.stringify(toInfo(current, stream.getNextSong()))}\n\n`);
-  }
-
-  metaClients.add(res);
-  req.on('close', () => metaClients.delete(res));
-});
+app.get('/api/events', (req, res) => events(req, res, stream, metaClients));
 
 // ── Status (polling fallback) ─────────────────────────────────────────────────
-app.get('/api/status', requireAuth, (req, res) => {
+app.get('/api/status', (req, res) => {
   const song = stream.getCurrentSong();
   res.json(song ? toInfo(song, stream.getNextSong()) : {
     title: 'PapaStreams', artist: 'Starting up…', album: '', nextSong: null,
@@ -551,7 +411,7 @@ app.get('/api/status', requireAuth, (req, res) => {
 });
 
 // ── Library stats ─────────────────────────────────────────────────────────────
-app.get('/api/stats', requireAuth, (req, res) => {
+app.get('/api/stats', (req, res) => {
   const songs = stream.songs;
   const artists = new Set();
   const albums = new Set();
@@ -572,46 +432,40 @@ app.get('/api/stats', requireAuth, (req, res) => {
 });
 
 // ── Play counts ───────────────────────────────────────────────────────────────
-app.get('/api/playcount/:path', requireAuth, async (req, res) => {
-  const counts = await loadPlayCounts();
-  const decodedPath = decodeURIComponent(req.params.path);
-  const count = counts[decodedPath] || 0;
-  res.json({ path: decodedPath, count });
+app.get('/api/playcount/:path', (req, res) => {
+  res.json({ path: req.params.path, count: Object.hasOwn(playCounts, req.params.path) ? playCounts[req.params.path] : 0 });
 });
 
-app.get('/api/playcounts', requireAuth, async (req, res) => {
-  const counts = await loadPlayCounts();
-  res.json(counts);
-});
+app.get('/api/playcounts', (req, res) => res.json(playCounts));
 
 // ── Artwork (current song or specific) ────────────────────────────────────────
-app.get('/api/artwork', requireAuth, async (req, res) => {
+app.get('/api/artwork', async (req, res) => {
   let songPath = req.query.song;
   if (!songPath) {
     const song = stream.getCurrentSong();
     if (!song) return res.status(404).end();
     songPath = song.path;
-  }
+  } else if (!byPath.has(songPath)) return res.status(404).end(); // only files of the music library
 
   const art = await getArtwork(songPath);
   if (!art) return res.status(404).end();
 
-  res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Cache-Control', req.query.song ? 'private, max-age=86400' : 'no-cache');
   if (art.filePath) {
     res.sendFile(art.filePath);
   } else {
-    res.setHeader('Content-Type', art.mimeType || 'image/jpeg');
+    res.setHeader('Content-Type', /^image\/(jpe?g|png|gif|webp|bmp)$/i.test(art.mimeType) ? art.mimeType : 'image/jpeg');
     res.end(art.data);
   }
 });
 
 // ── Control endpoints ─────────────────────────────────────────────────────────
-app.post('/api/skip', requireAuth, (req, res) => {
+app.post('/api/skip', (req, res) => {
   stream.skip();
   res.json({ ok: true });
 });
 
-app.post('/api/ban', requireAuth, async (req, res) => {
+app.post('/api/ban', async (req, res) => {
   const song = stream.getCurrentSong();
   if (!song) return res.status(400).json({ error: 'No song playing' });
 
@@ -666,12 +520,12 @@ app.post('/api/ban', requireAuth, async (req, res) => {
 });
 
 // Current user's personal banned playlist (kept as a flat array for backwards compat)
-app.get('/api/banned', requireAuth, (req, res) => {
+app.get('/api/banned', (req, res) => {
   res.json(userBanList(req.user.id));
 });
 
 // Public view: every user's banned playlist plus any legacy orphans
-app.get('/api/banned/all', requireAuth, (req, res) => {
+app.get('/api/banned/all', (req, res) => {
   const playlists = [];
   for (const [key, songs] of Object.entries(bannedByUser)) {
     if (!Array.isArray(songs) || songs.length === 0) continue;
@@ -684,7 +538,7 @@ app.get('/api/banned/all', requireAuth, (req, res) => {
       });
       continue;
     }
-    const user = auth.findById(key);
+    const user = people.findById(key);
     if (!user) continue; // user was deleted — skip orphaned list
     playlists.push({
       userId: user.id,
@@ -701,7 +555,7 @@ app.get('/api/banned/all', requireAuth, (req, res) => {
   res.json({ playlists });
 });
 
-app.post('/api/unban-all', requireAuth, async (req, res) => {
+app.post('/api/unban-all', async (req, res) => {
   // The caller can clear their own list, or the legacy (orphan) list.
   const requestedOwner = req.body && req.body.owner;
   const targetId = requestedOwner === '_legacy' ? '_legacy' : req.user.id;
@@ -730,7 +584,7 @@ app.post('/api/unban-all', requireAuth, async (req, res) => {
     if (isPathBannedByAnyone(entry.path) || keyStillBanned) continue;
 
     const toRestore = pickBannedPlayable(entry) ||
-                      fullLibrary.find(s => s.path === entry.path);
+                      byPath.get(entry.path);
     if (!toRestore) continue;
     const eligibleForCurrentMode = currentMode !== 'hd' || isHdSong(toRestore);
     const alreadyInStream = entryKey
@@ -746,7 +600,7 @@ app.post('/api/unban-all', requireAuth, async (req, res) => {
   res.json({ ok: true, removed: removedEntries.length });
 });
 
-app.post('/api/unban', requireAuth, async (req, res) => {
+app.post('/api/unban', async (req, res) => {
   const { path: songPath, owner: requestedOwner } = req.body || {};
   if (!songPath) return res.status(400).json({ error: 'Path required' });
 
@@ -778,7 +632,7 @@ app.post('/api/unban', requireAuth, async (req, res) => {
     .some(arr => arr.some(s => songKey(s) === removedKey));
   if (!isPathBannedByAnyone(songPath) && !keyStillBanned) {
     const toRestore = pickBannedPlayable(removed) ||
-                      fullLibrary.find(s => s.path === songPath);
+                      byPath.get(songPath);
     if (toRestore) {
       const eligibleForCurrentMode = currentMode !== 'hd' || isHdSong(toRestore);
       const alreadyInStream = removedKey
@@ -798,7 +652,7 @@ app.post('/api/unban', requireAuth, async (req, res) => {
 });
 
 // ── Likes ─────────────────────────────────────────────────────────────────────
-app.post('/api/like', requireAuth, async (req, res) => {
+app.post('/api/like', async (req, res) => {
   const song = stream.getCurrentSong();
   if (!song) return res.status(400).json({ error: 'No song playing' });
 
@@ -828,7 +682,7 @@ app.post('/api/like', requireAuth, async (req, res) => {
   res.json({ ok: true, song: likedSong });
 });
 
-app.post('/api/unlike', requireAuth, async (req, res) => {
+app.post('/api/unlike', async (req, res) => {
   const { path: songPath } = req.body || {};
   if (!songPath) return res.status(400).json({ error: 'Path required' });
 
@@ -847,7 +701,7 @@ app.post('/api/unlike', requireAuth, async (req, res) => {
   res.json({ ok: true });
 });
 
-app.post('/api/unlike-all', requireAuth, async (req, res) => {
+app.post('/api/unlike-all', async (req, res) => {
   const userId = req.user.id;
   const list = likedByUser[userId];
   if (!list || list.length === 0) {
@@ -864,16 +718,16 @@ app.post('/api/unlike-all', requireAuth, async (req, res) => {
 });
 
 // Current user's liked songs
-app.get('/api/liked', requireAuth, (req, res) => {
+app.get('/api/liked', (req, res) => {
   res.json(userLikeList(req.user.id));
 });
 
 // Public view: every user's liked playlist
-app.get('/api/liked/all', requireAuth, (req, res) => {
+app.get('/api/liked/all', (req, res) => {
   const playlists = [];
   for (const [key, songs] of Object.entries(likedByUser)) {
     if (!Array.isArray(songs) || songs.length === 0) continue;
-    const user = auth.findById(key);
+    const user = people.findById(key);
     if (!user) continue; // orphaned — user was deleted
     playlists.push({
       userId: user.id,
@@ -886,11 +740,11 @@ app.get('/api/liked/all', requireAuth, (req, res) => {
 });
 
 // ── Music mode (All / HD) ─────────────────────────────────────────────────
-app.get('/api/mode', requireAuth, (req, res) => {
+app.get('/api/mode', (req, res) => {
   res.json({ mode: currentMode });
 });
 
-app.post('/api/mode', requireAuth, (req, res) => {
+app.post('/api/mode', (req, res) => {
   const { mode } = req.body;
   if (mode !== 'all' && mode !== 'hd') {
     return res.status(400).json({ error: 'Mode must be "all" or "hd"' });
@@ -924,7 +778,7 @@ app.post('/api/mode', requireAuth, (req, res) => {
 });
 
 // ── Per-user banned streams ───────────────────────────────────────────────────
-app.get('/stream/banned/:ownerId', requireAuth, blockAdminListening, (req, res) => {
+app.get('/stream/banned/:ownerId', (req, res) => {
   const ownerId = req.params.ownerId;
   if (!isValidBannedOwner(ownerId)) {
     return res.status(404).json({ error: 'Unknown banned playlist' });
@@ -932,45 +786,20 @@ app.get('/stream/banned/:ownerId', requireAuth, blockAdminListening, (req, res) 
   if (!(bannedByUser[ownerId] && bannedByUser[ownerId].length)) {
     return res.status(404).json({ error: 'This banned playlist is empty' });
   }
-  res.setHeader('Content-Type', 'audio/mpeg');
-  res.setHeader('Cache-Control', 'no-cache, no-store');
-  res.setHeader('Connection', 'keep-alive');
-  res.setHeader('Transfer-Encoding', 'chunked');
-  res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.flushHeaders();
-
-  const listenerId = req.user.id;
-  const startedAt = Date.now();
-  const sm = getUserBannedStream(ownerId);
-  sm.addClient(res);
-  req.on('close', () => {
-    sm.removeClient(res);
-    auth.addListenMs(listenerId, Date.now() - startedAt);
-  });
+  play(req, res, getUserBannedStream(ownerId));
 });
 
-app.get('/api/events/banned/:ownerId', requireAuth, (req, res) => {
+app.get('/api/events/banned/:ownerId', (req, res) => {
   const ownerId = req.params.ownerId;
   if (!isValidBannedOwner(ownerId)) {
     return res.status(404).json({ error: 'Unknown banned playlist' });
   }
-  res.setHeader('Content-Type', 'text/event-stream');
-  res.setHeader('Cache-Control', 'no-cache');
-  res.setHeader('Connection', 'keep-alive');
-  res.flushHeaders();
-
   const sm = getUserBannedStream(ownerId);
-  const clients = userBannedMetaClients.get(ownerId);
-  const current = sm.getCurrentSong();
-  if (current) {
-    res.write(`data: ${JSON.stringify(toInfo(current, sm.getNextSong()))}\n\n`);
-  }
-  clients.add(res);
-  req.on('close', () => clients.delete(res));
+  events(req, res, sm, userBannedMetaClients.get(ownerId));
 });
 
 // ── Per-user liked streams ────────────────────────────────────────────────────
-app.get('/stream/liked/:ownerId', requireAuth, blockAdminListening, (req, res) => {
+app.get('/stream/liked/:ownerId', (req, res) => {
   const ownerId = req.params.ownerId;
   if (!isValidLikeOwner(ownerId)) {
     return res.status(404).json({ error: 'Unknown liked playlist' });
@@ -978,41 +807,16 @@ app.get('/stream/liked/:ownerId', requireAuth, blockAdminListening, (req, res) =
   if (!(likedByUser[ownerId] && likedByUser[ownerId].length)) {
     return res.status(404).json({ error: 'This liked playlist is empty' });
   }
-  res.setHeader('Content-Type', 'audio/mpeg');
-  res.setHeader('Cache-Control', 'no-cache, no-store');
-  res.setHeader('Connection', 'keep-alive');
-  res.setHeader('Transfer-Encoding', 'chunked');
-  res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.flushHeaders();
-
-  const listenerId = req.user.id;
-  const startedAt = Date.now();
-  const sm = getUserLikedStream(ownerId);
-  sm.addClient(res);
-  req.on('close', () => {
-    sm.removeClient(res);
-    auth.addListenMs(listenerId, Date.now() - startedAt);
-  });
+  play(req, res, getUserLikedStream(ownerId));
 });
 
-app.get('/api/events/liked/:ownerId', requireAuth, (req, res) => {
+app.get('/api/events/liked/:ownerId', (req, res) => {
   const ownerId = req.params.ownerId;
   if (!isValidLikeOwner(ownerId)) {
     return res.status(404).json({ error: 'Unknown liked playlist' });
   }
-  res.setHeader('Content-Type', 'text/event-stream');
-  res.setHeader('Cache-Control', 'no-cache');
-  res.setHeader('Connection', 'keep-alive');
-  res.flushHeaders();
-
   const sm = getUserLikedStream(ownerId);
-  const clients = userLikedMetaClients.get(ownerId);
-  const current = sm.getCurrentSong();
-  if (current) {
-    res.write(`data: ${JSON.stringify(toInfo(current, sm.getNextSong()))}\n\n`);
-  }
-  clients.add(res);
-  req.on('close', () => clients.delete(res));
+  events(req, res, sm, userLikedMetaClients.get(ownerId));
 });
 
 // ── Cache functions ───────────────────────────────────────────────────────────
@@ -1022,7 +826,7 @@ async function loadSongsFromCache() {
 }
 
 async function saveSongsToCache(songs) {
-  await fs.writeFile(CACHE_FILE, JSON.stringify(songs, null, 2));
+  await writeJson(CACHE_FILE, songs, 0);
 }
 
 function getQuality(song) {
@@ -1094,8 +898,8 @@ stream.on('songFinished', song => {
 
 // ── Startup ───────────────────────────────────────────────────────────────────
 function applySongs(songs) {
-  fullLibrary = songs.slice();
-  rebuildBestVariantIndex(fullLibrary);
+  byPath = new Map(songs.map(s => [s.path, s]));
+  rebuildBestVariantIndex(songs);
 
   const bannedPaths = getAllBannedPaths();
   const bannedKeys = new Set();
@@ -1206,7 +1010,10 @@ app.listen(PORT, '0.0.0.0', () => {
   }
 });
 
-// Background rescan disabled — use the standalone batch scanner instead.
-// setTimeout(() => {
-//   rescanAndApply().catch(e => console.error('Background scan failed:', e));
-// }, 1000);
+// Saves what is still waiting before the service stops.
+for (const signal of ['SIGTERM', 'SIGINT']) {
+  process.on(signal, async () => {
+    await Promise.allSettled([playCountsTimer && savePlayCounts(), people.timer && people.save(), papa.send()]);
+    process.exit(0);
+  });
+}

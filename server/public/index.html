@@ -21,7 +21,6 @@
     <div class="user-bar">
       <span id="userName" class="user-name"></span>
       <a href="admin.html" id="adminLink" class="user-link" style="display: none;">Admin</a>
-      <button id="logoutBtn" class="user-link">Logout</button>
     </div>
 
     <div class="bookmarks">
@@ -123,20 +122,7 @@
   </div>
 
   <audio id="audio" preload="none"></audio>
-  <script>
-    // Load Cast script with error handling
-    const castScript = document.createElement('script');
-    castScript.src = 'https://www.gstatic.com/cv/js/sender/v1/cast_sender.js';
-    castScript.async = true;
-    castScript.onerror = () => {
-      console.error('[Cast] Failed to load Google Cast script');
-      window.__castScriptError = true;
-    };
-    castScript.onload = () => {
-      console.log('[Cast] Script loaded successfully');
-    };
-    document.head.appendChild(castScript);
-  </script>
+  <script src="/papa-login/bar.js?v=2" defer></script>
   <script src="app.js"></script>
 </body>
 </html>

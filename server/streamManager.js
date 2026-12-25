@@ -94,6 +94,8 @@ export default class StreamManager extends EventEmitter {
       for (const client of this.clients) {
         try {
           client.write(chunk);
+          // Somebody whose network can't follow would fill the memory: end it, the player connects again.
+          if (client.writableLength > 4 * 1024 * 1024) client.destroy();
         } catch {
           this.clients.delete(client);
         }
@@ -122,6 +124,7 @@ export default class StreamManager extends EventEmitter {
       console.log(`⏹ ffmpeg closed after ${duration.toFixed(1)}s`);
       if (this.isPlaying) this._advance();
     });
+    this.ffmpeg.on('error', e => console.error('ffmpeg could not start:', e.message));
   }
 
   _pause() {
@@ -134,6 +137,7 @@ export default class StreamManager extends EventEmitter {
   }
 
   _advance() {
+    if (this.songs.length === 0) return;
     const finishedSong = this.resolve(this.songs[this.currentIndex]);
     this.ffmpeg?.kill('SIGKILL');
     this.ffmpeg = null;
