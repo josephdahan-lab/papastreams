@@ -3,25 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Banned Songs - PapaStreams</title>
+  <title>Banned songs - PapaStreams</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="banned-style.css">
 </head>
-<body class="banned-page">
+<body class="banned-page" data-list="banned">
   <div class="banned-container">
     <div class="banned-header">
-      <a href="/" class="back-link">← Back to Player</a>
-      <h1>🚫 Banned Songs</h1>
-      <p id="bannedCount" class="count">Loading...</p>
-      <p class="hint">Pick a user to see their banned-songs playlist.</p>
+      <a href="/" class="back-link">← Back to the radio</a>
+      <h1>🚫 Banned songs</h1>
+      <p id="count" class="count">Loading…</p>
+      <p class="hint">Your station never plays these. Only you see this list.</p>
     </div>
 
-    <div id="userDirectory" class="user-directory">
-      <p class="loading">Loading users…</p>
+    <div class="playlist-actions">
+      <button id="playBtn" class="play-playlist-btn" disabled>
+        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="icon-stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>
+        <span class="btn-label">Play</span>
+      </button>
+      <button id="allBtn" class="unban-all-btn" hidden>Unban all</button>
+    </div>
+
+    <div class="now-playing-banned" id="nowPlaying" hidden>
+      <img id="nowPlayingArt" class="np-artwork-banned" src="" alt="Album artwork" style="display:none">
+      <div id="nowPlayingTitle" class="np-title-banned">No song playing</div>
+    </div>
+
+    <div id="songList" class="banned-list">
+      <p class="loading">Loading…</p>
     </div>
   </div>
 
-  <script src="/papa-login/bar.js?v=2" defer></script>
-  <script src="banned.js"></script>
+  <div id="toast" class="list-toast" role="status" hidden></div>
+  <audio id="audio" preload="none"></audio>
+  <script src="/papa-login/bar.js?v=3" defer></script>
+  <script src="list.js"></script>
 </body>
 </html>

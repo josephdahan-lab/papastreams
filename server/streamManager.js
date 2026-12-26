@@ -22,7 +22,6 @@ export default class StreamManager extends EventEmitter {
     this._shuffle();
     this.currentIndex = 0;
     this.seekToSec = 0;
-    console.log(`Loaded ${this.songs.length} songs (shuffled)`);
   }
 
   _shuffle() {
@@ -87,7 +86,6 @@ export default class StreamManager extends EventEmitter {
       if (this.ffmpeg !== ffmpeg) return; // the rest of a song that was stopped
       // Emit metadata only once, when audio starts streaming
       if (!metadataEmitted && this.seekToSec === 0) {
-        console.log(`▶ Now playing: ${song.artist} – ${song.title}`);
         this.emit('songChange', song);
         metadataEmitted = true;
       }

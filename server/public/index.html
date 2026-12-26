@@ -79,7 +79,7 @@
           <path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12c-2.5 4.5-9.5 9-9.5 9z"/>
         </svg>
       </button>
-      <button id="banBtn" class="cast-btn" aria-label="Ban song" title="Ban this song">
+      <button id="banBtn" class="cast-btn" aria-label="Ban song" title="Never play this song for me again">
         <svg viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm-5-9h10v2H7z"/>
         </svg>
@@ -87,9 +87,10 @@
     </div>
 
     <div class="nav-buttons">
-      <a href="liked.html" class="nav-pill">❤️ Liked Songs</a>
-      <a href="banned.html" class="nav-pill">🚫 Banned Songs</a>
+      <a href="liked.html" class="nav-pill">❤️ Liked <span id="likedN"></span></a>
+      <a href="banned.html" class="nav-pill">🚫 Banned <span id="bannedN"></span></a>
     </div>
+    <p class="own-note">This station is yours alone. Skipping, liking and banning change nothing for other people.<span id="ownHours"></span></p>
 
     <div class="volume-row">
       <svg class="vol-icon" viewBox="0 0 24 24" fill="currentColor">
@@ -117,13 +118,8 @@
       </div>
     </div>
 
-    <div class="leaderboard">
-      <h3 class="leaderboard-title">🏆 Top Listeners</h3>
-      <ol id="leaderboardList" class="leaderboard-list"></ol>
-    </div>
-
     <div class="stations">
-      <h3 class="leaderboard-title">Top radio stations</h3>
+      <h3 class="section-title">Top radio stations</h3>
       <a id="allBluesLink" class="station" target="_blank" rel="noopener"
          href="https://ondemand.knkx.org/library/shows/749f5e44-6c39-4745-ae10-db50f1941109">
         <img src="knkx.png" alt="" width="44" height="44">
@@ -136,7 +132,7 @@
   </div>
 
   <audio id="audio" preload="none"></audio>
-  <script src="/papa-login/bar.js?v=2" defer></script>
+  <script src="/papa-login/bar.js?v=3" defer></script>
   <script src="app.js"></script>
 </body>
 </html>

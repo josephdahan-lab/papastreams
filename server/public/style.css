@@ -362,67 +362,22 @@ body.light .live-badge { color: #a31212; }
   color: #22c55e;
 }
 
-/* ── Leaderboard ── */
-.leaderboard {
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(148, 163, 184, 0.2);
+/* ── Whose station this is ── */
+.own-note {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--dim);
 }
 
-.leaderboard-title {
+.section-title {
   font-size: 0.85rem;
   font-weight: 600;
   margin: 0 0 8px;
   color: var(--dim);
   text-align: center;
   letter-spacing: 0.05em;
-}
-
-.leaderboard-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.leaderboard-row {
-  display: grid;
-  grid-template-columns: 24px 1fr auto;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 8px;
-  border-radius: 6px;
-  font-size: 0.8rem;
-}
-
-.leaderboard-row:nth-child(odd) {
-  background: rgba(148, 163, 184, 0.08);
-}
-
-.lb-rank {
-  font-weight: 700;
-  color: var(--dim);
-  text-align: right;
-}
-
-.lb-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.lb-hours {
-  font-variant-numeric: tabular-nums;
-  color: var(--dim);
-}
-
-.leaderboard-empty {
-  text-align: center;
-  color: var(--dim);
-  font-size: 0.75rem;
-  padding: 8px 0;
 }
 
 /* ── Admin table ── */

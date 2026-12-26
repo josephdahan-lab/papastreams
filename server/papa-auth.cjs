@@ -3,7 +3,9 @@
 // every project; change it only in papalogin/client and run papalogin/deploy/sync-clients.sh.
 //
 //   const papa = require('./papa-auth.cjs').create({ app: 'papabookmarks', version: '2.1.0', manage: [['PUT', '/api/settings']] });
-//   app.use(papa.middleware);          // before everything else; then req.papa = { user, name, level }
+//   app.use(papa.middleware);          // before everything else; then req.papa = { id, user, name, level }
+//
+// With "people: true" an app keeps things for each person: req.papa.id never changes, papa.place(folder, id) is where they go.
 //
 // Settings: ~/.config/papalogin/<app>.json, written by "node cli.js add-app" in papalogin. Without that file the
 // app answers nobody (PAPA_LOGIN=off in the environment turns the login off on purpose).
@@ -14,7 +16,7 @@ const path = require('path');
 const { promisify } = require('util');
 const scrypt = promisify(crypto.scrypt);
 
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const HOUR = 3600, DAY = 86400;
 const FRESH = 60, STALE = 15 * 60;     // seconds: how long a confirmed session is trusted before asking again
 const OFFLINE = 7 * DAY;               // how long sessions stay good when PapaLogin does not answer
@@ -22,6 +24,7 @@ const VISIT = 30 * 60;                 // a new visit is counted after this paus
 const RANK = { none: 0, view: 1, use: 2, manage: 3 };
 const PRIVATE = [/^127\./, /^10\./, /^192\.168\./, /^172\.(1[6-9]|2\d|3[01])\./, /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./, /^169\.254\./, /^::1$/, /^fd/i, /^fe[89ab]/i];
 const now = () => Math.floor(Date.now() / 1000);
+const PERSON = /^(p[0-9a-f]{16}|local|emergency)$/; // the number of a person, also the name of their folder
 const rnd = (n = 18) => crypto.randomBytes(n).toString('base64url');
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
@@ -61,7 +64,8 @@ function create(opt) {
   const seen = new Map(), used = new Map(), visits = new Map(), fails = new Map(), tickets = new Map();
   let counts = new Map(), totals = new Map(), events = [], upAt = 0, up = true, lastStep = 0;
   // Web servers also accept /API/Tiles/ or /api//tiles for /api/tiles: what needs "manage" is looked up in both spellings.
-  const plain = p => { try { p = decodeURIComponent(p); } catch { /* as it is */ } return p.toLowerCase().replace(/[\\/]+/g, '/').replace(/(.)\/$/, '$1'); };
+  // The same for /x/../admin.html: the part that sends files tidies it up.
+  const plain = p => { try { p = decodeURIComponent(p); } catch { /* as it is */ } return path.posix.normalize(p.toLowerCase().replace(/[\\/]+/g, '/')).replace(/(.)\/$/, '$1'); };
   const rule = (list, req, p) => (list || []).some(r => r instanceof RegExp ? r.test(p) : Array.isArray(r) ? (r[0] === '*' || r[0] === req.method) && (r[1] instanceof RegExp ? r[1].test(p) : r[1] === p) : r === p);
 
   // ---- talking to PapaLogin
@@ -82,20 +86,20 @@ function create(opt) {
   async function person(req, res) {
     const s = verify(cfg.key, 'session', cookies(req)[COOKIE]);
     if (!s || s.a !== id) return null;
-    if (s.k === 'emergency' && !s.s) return { user: 'emergency', name: 'Emergency administrator', level: 'manage', emergency: true };
+    if (s.k === 'emergency' && !s.s) return { user: 'emergency', name: 'Emergency administrator', level: 'manage', id: 'emergency', admin: true, welcomed: true, emergency: true };
     let k = seen.get(s.s);
     const age = k ? now() - k.at : Infinity;
     const ask = async () => {
       const a = await call('check', { s: s.s, h: hostname(req) });
-      if (a) { k = { at: now(), ok: a.ok, u: a.u, n: a.n, l: a.l, ad: a.ad, apps: a.apps }; seen.set(s.s, k); } else if (k) k.at = now() - FRESH - STALE + 30; // no answer: try again in 30 seconds
+      if (a) { k = { at: now(), ok: a.ok, i: a.i, u: a.u, n: a.n, l: a.l, ad: a.ad, f: a.f, w: a.w, st: a.st, apps: a.apps }; seen.set(s.s, k); } else if (k) k.at = now() - FRESH - STALE + 30; // no answer: try again in 30 seconds
       return a;
     };
     if (age > STALE) {
       const a = await ask();
-      if (!a) return now() - s.c < OFFLINE ? { user: s.u, name: s.n, level: s.l, offline: true, sid: s.s, apps: k?.apps } : null;
-      if (a.ok && now() - s.c > HOUR) setCookie(res, COOKIE, sign(cfg.key, 'session', { ...s, u: a.u, n: a.n, l: a.l, c: now(), e: now() + 180 * DAY }), 180 * DAY);
+      if (!a) return now() - s.c < OFFLINE ? { id: s.i, user: s.u, name: s.n, level: s.l, admin: !!k?.ad, first: !!k?.f, welcomed: true, offline: true, sid: s.s, apps: k?.apps } : null;
+      if (a.ok && (now() - s.c > HOUR || s.i !== a.i)) setCookie(res, COOKIE, sign(cfg.key, 'session', { ...s, i: a.i, u: a.u, n: a.n, l: a.l, c: now(), e: now() + 180 * DAY }), 180 * DAY);
     } else if (age > FRESH && !k.busy) { k.busy = true; ask().finally(() => { const x = seen.get(s.s); if (x) x.busy = false; }); }
-    return k.ok ? { user: k.u, name: k.n, level: k.l, admin: !!k.ad, sid: s.s, apps: k.apps } : null;
+    return k.ok ? { id: k.i, user: k.u, name: k.n, level: k.l, admin: !!k.ad, first: !!k.f, welcomed: k.w !== false, start: k.st, sid: s.s, apps: k.apps } : null;
   }
 
   // ---- counting: only names of features and numbers, sent every minute
@@ -194,7 +198,7 @@ function create(opt) {
         used.set(state, now() + 300);
         setCookie(res, name, '', 0);
         seen.delete(t.s);
-        setCookie(res, COOKIE, sign(cfg.key, 'session', { a: id, k: t.k, u: t.u, n: t.n, l: t.l, s: t.s, c: now(), e: now() + (t.k === 'emergency' ? HOUR : 180 * DAY) }), t.k === 'emergency' ? HOUR : 180 * DAY);
+        setCookie(res, COOKIE, sign(cfg.key, 'session', { a: id, k: t.k, i: t.i, u: t.u, n: t.n, l: t.l, s: t.s, c: now(), e: now() + (t.k === 'emergency' ? HOUR : 180 * DAY) }), t.k === 'emergency' ? HOUR : 180 * DAY);
         return goto(res, local(Buffer.from(next || '', 'base64url').toString()));
       }
       case '/papa-login/logout': {
@@ -220,13 +224,15 @@ function create(opt) {
       const o = req.headers.origin;
       if (o ? o.replace(/^https?:\/\//, '') !== req.headers.host : req.headers['sec-fetch-site'] && !['same-origin', 'none'].includes(req.headers['sec-fetch-site'])) { json(res, 403, { error: 'refused: not sent by this app' }); return false; }
     }
-    if (mode === 'off') { req.papa = { user: 'local', name: 'Local', level: 'manage' }; if (p.startsWith('/papa-login/')) { await own(req, res, p, u.searchParams); return false; } return true; }
+    if (mode === 'off') { req.papa = { id: 'local', user: 'local', name: 'Local', level: 'manage', admin: true, first: true, welcomed: true }; if (p.startsWith('/papa-login/')) { await own(req, res, p, u.searchParams); return false; } return true; }
     if (rule(opt.open, req, p)) return true;
     if (mode === 'broken') { reply(res, 503, page('PapaLogin isn’t set up for this app', `<p>On the server run <code>node cli.js add-app ${esc(opt.app)}</code> in the papalogin folder, then restart this app.</p>`)); return false; }
     if (p.startsWith('/papa-login/')) { await own(req, res, p, u.searchParams); return false; }
     const bearer = String(req.headers.authorization || '').match(/^Papa (.+)$/);
     if (bearer) { // another Papa app
       const t = verify(cfg.key, 'service', bearer[1]);
+      // PapaLogin itself reads what one person has here: for the counts on their profile and for "Download everything".
+      if (t && t.a === id && t.f === 'papalogin' && PERSON.test(t.p || '') && opt.people && safe && /^\/api\/mine(\/[a-z]+)?$/.test(p)) { req.papa = { id: t.p, user: t.u, name: t.n, first: !!t.o, level: 'view', service: 'papalogin' }; return true; }
       if (t && t.a === id && rule(opt.services, req, p)) { req.papa = { user: null, service: t.f, level: 'view' }; return true; }
       json(res, 401, { error: 'refused' }); return false;
     }
@@ -240,6 +246,7 @@ function create(opt) {
       return false;
     }
     if (RANK[who.level] < RANK[need]) { if (safe && !p.startsWith('/api/')) reply(res, 403, page('Not for your role', '<p>Ask the administrator.</p><p><a class="b" href="/">Back</a></p>')); else json(res, 403, { error: 'Your role can’t do this.' }); return false; }
+    if (opt.people && !PERSON.test(who.id || '')) { reply(res, 503, page('PapaLogin has to be updated or can’t be reached', '<p>This app needs it to know whose things to show.</p><p><a class="b" href="/">Try again</a></p>'), undefined, { 'Retry-After': '30' }); return false; }
     req.papa = who;
     visit(who.user);
     const f = (opt.features || []).find(([m, r]) => (m === '*' || m === req.method) && (r instanceof RegExp ? r.test(p) : r === p));
@@ -254,7 +261,33 @@ function create(opt) {
     if (mode !== 'off' && (!t || t.until < now() + 60)) { const a = await call('service', { to: app }); if (a?.ok) { t = a; tickets.set(app, t); } }
     return fetch(url, { ...options, headers: { ...options.headers, ...(t ? { Authorization: `Papa ${t.ticket}` } : {}) } });
   }
-  return { middleware, guard, count, total, send, fetchFrom, mode, version: VERSION };
+  // Where an app keeps the things of one person.
+  function place(folder, who) { const i = typeof who === 'string' ? who : who?.id; if (!PERSON.test(i || '')) throw new Error('nobody'); return path.join(folder, 'people', i); }
+  // The other people who use this app too: [{ id, name }]. Null when PapaLogin doesn't answer.
+  async function others(who) { if (mode === 'off' || !who?.sid) return []; const a = await call('people', { s: who.sid }); return a ? a.people || [] : null; }
+  // The folder of a person, made when it is not there yet. Their name goes next to it, for backups: those work without the login.
+  const cards = {};
+  function home(folder, who) {
+    const dir = place(folder, who), card = JSON.stringify({ user: who.user, name: who.name }), file = path.join(dir, 'who.json');
+    if (cards[dir] === card && fs.existsSync(file)) return dir;
+    fs.mkdirSync(dir, { recursive: true, mode: 0o700 }); fs.writeFileSync(file, card, { mode: 0o600 }); cards[dir] = card;
+    return dir;
+  }
+  // What everybody shared before "people: true" goes to the person who set this server up, one time only: copy(folder)
+  // puts it there. What was made while the login was still off comes along too.
+  const adopted = {};
+  function adopt(folder, who, copy) {
+    if (!who?.first || adopted[folder] === who.id) return;
+    const mark = path.join(folder, 'adopted.json'); let m = null;
+    try { m = JSON.parse(fs.readFileSync(mark, 'utf8')); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+    if (!m || (m.who === 'local' && who.id !== 'local')) {
+      const to = home(folder, who), from = place(folder, 'local');
+      if (m && fs.existsSync(from)) fs.cpSync(from, to, { recursive: true, force: false, preserveTimestamps: true }); else copy(to);
+      fs.writeFileSync(`${mark}.tmp`, JSON.stringify({ who: who.id, when: new Date().toISOString() }), { mode: 0o600 }); fs.renameSync(`${mark}.tmp`, mark);
+    }
+    adopted[folder] = who.id;
+  }
+  return { place, home, adopt, others, loginUrl: req => (cfg ? `${loginUrl(req)}/papa/` : ''), middleware, guard, count, total, send, fetchFrom, mode, version: VERSION };
 }
 
 const BAR_CSS = `.papa-top{position:relative;z-index:2147483000;display:flex;align-items:center;gap:6px;box-sizing:border-box;height:48px;padding:0 12px;background:#1f1639;border-bottom:3px solid;border-image:linear-gradient(90deg,#ffc83d,#ff7a4d,#ff4f8b,#a63df5,#3d7bff,#12c2a9) 1;color:#fff;font:14px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}

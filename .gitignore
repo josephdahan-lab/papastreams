@@ -106,3 +106,4 @@ server/likes.json
 server/banned.json
 server/playcounts.json
 server/settings.json
+server/data/

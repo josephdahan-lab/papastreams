@@ -22,7 +22,6 @@ const qualityEl  = document.getElementById('qualityBadge');
 const bitrateEl  = document.getElementById('bitrateLabel');
 const userNameEl = document.getElementById('userName');
 const adminLink  = document.getElementById('adminLink');
-const leaderboardListEl = document.getElementById('leaderboardList');
 
 // Tracks which song paths the current user has liked. Populated at boot, then
 // kept in sync as the user likes/unlikes from the player.
@@ -209,8 +208,9 @@ skipBtn.addEventListener('click', async () => {
 
 banBtn.addEventListener('click', async () => {
   try {
-    const res = await fetch('/api/ban', { method: 'POST' });
+    const res = await fetch('/api/ban', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: currentSongPath }) });
     if (res.ok) {
+      showCounts(undefined, (await res.json()).count);
       banBtn.classList.add('banned');
       setTimeout(() => banBtn.classList.remove('banned'), 300);
     }
@@ -237,8 +237,9 @@ likeBtn.addEventListener('click', async () => {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ path }),
         })
-      : await fetch('/api/like', { method: 'POST' });
+      : await fetch('/api/like', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path }) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    showCounts((await res.json()).count);
   } catch (e) {
     console.error('Like toggle failed:', e);
     // Roll back the optimistic change
@@ -322,45 +323,30 @@ themeToggle.addEventListener('click', () => {
 applyTheme(localStorage.getItem('papastreams-theme') || 'dark');
 
 // ── Auth / user ────────────────────────────────────────────────────────────
-async function loadLeaderboard() {
-  try {
-    const res = await fetch('/api/leaderboard');
-    if (!res.ok) return;
-    const { leaderboard } = await res.json();
-    leaderboardListEl.innerHTML = '';
-    if (!leaderboard.length) {
-      leaderboardListEl.innerHTML = '<li class="leaderboard-empty">No listeners yet</li>';
-      return;
-    }
-    leaderboard.forEach((u, i) => {
-      const li = document.createElement('li');
-      li.className = 'leaderboard-row';
-      li.innerHTML = `
-        <span class="lb-rank">${i + 1}</span>
-        <span class="lb-name"></span>
-        <span class="lb-hours">${u.hours.toFixed(2)} h</span>
-      `;
-      li.querySelector('.lb-name').textContent = u.username;
-      leaderboardListEl.appendChild(li);
-    });
-  } catch {}
+function showCounts(liked, banned) {
+  if (liked !== undefined) document.getElementById('likedN').textContent = `· ${liked}`;
+  if (banned !== undefined) document.getElementById('bannedN').textContent = `· ${banned}`;
+}
+function showHours(h) {
+  document.getElementById('ownHours').textContent = h >= 1 ? ` You have listened for ${Math.floor(h).toLocaleString()} ${Math.floor(h) === 1 ? 'hour' : 'hours'}.` : '';
 }
 
 async function bootstrap() {
   const me = await fetch('/api/me').then(r => r.json());
   if (!me.user) return; // logged out: the notice at the bottom has the link
-  userNameEl.textContent = me.user.username;
+  userNameEl.textContent = /s$/i.test(me.user.name) ? `${me.user.name}’ station` : `${me.user.name}’s station`;
+  showCounts(me.liked, me.banned);
+  showHours(me.user.hours);
   if (me.user.isAdmin) {
     adminLink.style.display = 'inline-block';
   }
-  // "Look only" people listen; these buttons change things for everybody.
+  // "Look only" people listen; these buttons need the role to use the app.
   if (!me.canChange) for (const b of [skipBtn, banBtn, likeBtn, modeAllBtn, modeHdBtn]) { b.disabled = true; b.title = 'Your role can only listen'; }
 
   connectSSE();
   loadStats();
-  loadLeaderboard();
   loadLikedPaths();
-  setInterval(() => { if (!document.hidden) loadLeaderboard(); }, 30000);
+  setInterval(() => { if (!document.hidden) fetch('/api/me').then(r => r.json()).then(m => { if (m.user) { showCounts(m.liked, m.banned); showHours(m.user.hours); } }).catch(() => {}); }, 60000);
   startRadio();
 }
 

@@ -1,20 +1,19 @@
 # PapaStreams
 
-A self-hosted personal radio station for your local music library. PapaStreams shuffles your collection into a continuous stream that any device on the network can tune into — web browser, Android app, or Google Cast.
+**Version 2.0.0** · Self-hosted radio for your local music library, with a station for each person. PapaStreams shuffles your collection into a continuous stream for the web browser and Google Cast.
 
 ## Features
 
-- User accounts with persistent "remember me" sessions per device
-- Dedicated admin account that manages users and music folders (no listening)
-- Top listeners leaderboard on the main page
+- **A station per person**: skipping, liking, banning and switching to HD change only your own radio. Nobody sees what somebody else likes or bans
+- *Liked songs* and *Banned songs* can be played as lists of their own; taking songs off has an Undo
+- Hours listened per person, shown to that person and to administrators
 - Continuous shuffled radio stream transcoded on the fly with `ffmpeg`
 - Web player with now-playing metadata, album artwork, and live library stats
 - **HD / SD quality badge** (HD means lossless, the same as in HD Music) and bitrate display for the currently playing track
 - Mode toggle between the full library and an HD-only (lossless) subset
 - Multi-folder music library, configurable from the admin page
-- Plays only while somebody listens: with nobody connected no `ffmpeg` runs, and the web player disconnects when it is paused or when the browser blocks its sound
-- Skip and ban controls — banned songs move to a separate stream you can review
-- Android companion app with background playback and media-session controls
+- Plays only while somebody listens: one `ffmpeg` for each person who is listening, none when nobody is connected, and the web player disconnects when it is paused or when the browser blocks its sound
+- Android companion app with background playback and media-session controls (it has no login yet, so it can't open a station at the moment)
 - Google Cast support from both the web player and a dedicated cast page
 - Fast startup from a cached song list, with a standalone batch scanner for (re)building the library
 - **Top radio stations** at the bottom of the player: links to other radios, now KNKX On Demand's *All Blues with John Kessler*, which opens in a new tab and pauses the radio (the icon belongs to KNKX)
@@ -46,6 +45,7 @@ Then open <http://localhost:3000>.
 | Variable    | Default            | Description                                                          |
 | ----------- | ------------------ | -------------------------------------------------------------------- |
 | `MUSIC_DIR` | `/nas/Music`       | Seed folder used only when `settings.json` doesn't exist yet         |
+| `PAPASTREAMS_DATA` | `server/data` | What people like, ban and listen to                               |
 | `PORT`      | `3000`             | HTTP port for the web player and stream                              |
 
 After first launch, the music folder list lives in `server/settings.json` and is managed from the admin UI — you can add or remove folders there and the server will rescan in the background. "HD Music" mode now filters by lossless codec / extension (`.flac`, `.wav`, `.alac`, `.ape`) rather than a fixed folder.
@@ -62,22 +62,28 @@ sudo systemctl restart papastreams
 
 The batch scanner reads metadata in parallel batches and writes the whole cache in one go, which is much faster than the old in-process scan on large libraries. Adding or removing folders from the admin UI still triggers a rescan.
 
+`server/library.js` is the one music library; `server/station.js` is the radio of one person, made when that person first comes and playing only while they listen. Their songs are in `server/data/people/<number>/` (`likes.json`, `banned.json`, `playcounts.json`, `station.json`), the hours in `server/data/listeners.json`; both stay out of git. The lists of version 1 (`server/likes.json`, `banned.json`, `users.json`, `playcounts.json`) are only read: each person gets their own songs once, by user name.
+
 Clients connect to `/stream` (an infinite `audio/mpeg` response, or `audio/aac` with `?format=aac`, which the web player uses because Chrome plays a live MP3 only after a minute) and `/api/events` (Server-Sent Events carrying title, artist, album, artwork URL, quality, and bitrate).
 
 ## API
 
+Everything here is about the station of the person who is logged in.
+
 | Endpoint             | Method | Purpose                                      |
 | -------------------- | ------ | -------------------------------------------- |
-| `/stream`            | GET    | Main radio stream                            |
-| `/stream/banned`     | GET    | Stream of banned tracks                      |
+| `/stream`            | GET    | Your radio                                   |
+| `/stream/liked`, `/stream/banned` | GET | Your liked or banned songs           |
 | `/api/events`        | GET    | SSE now-playing metadata                     |
 | `/api/status`        | GET    | Polling fallback for current track           |
 | `/api/stats`         | GET    | Library size, artist/album counts            |
 | `/api/artwork`       | GET    | Embedded or folder artwork for a track       |
 | `/api/skip`          | POST   | Skip the current track                      |
-| `/api/ban`           | POST   | Ban the current track                       |
-| `/api/banned`        | GET    | List of banned tracks                        |
-| `/api/unban`         | POST   | Unban a track by path                        |
+| `/api/like`, `/api/ban` | POST | Like or ban the current track, or `{path}`  |
+| `/api/liked`, `/api/banned` | GET | Your lists                               |
+| `/api/unlike`, `/api/unban` | POST | Take off a track by path, `-all` for all |
+| `/api/undo/liked`, `/api/undo/banned` | POST | Put back what was taken off last |
+| `/api/mine`, `/api/mine/export` | GET | Counts for the profile, everything as JSON |
 | `/api/mode`          | GET/POST | Switch between `all` and `hd` modes        |
 
 ## Android app
@@ -113,9 +119,11 @@ The service is also monitored by the [papaMonitor](https://github.com/josephdaha
 papastreams/
 ├── server/              Node.js streaming server and web player
 │   ├── server.js
-│   ├── streamManager.js
+│   ├── library.js       The music library, shared by all stations
+│   ├── station.js       The radio, likes and bans of one person
+│   ├── people.js        Hours listened
+│   ├── streamManager.js One stream: plays only while somebody listens
 │   ├── musicScanner.js
-│   ├── passwordReset.js
 │   ├── batch-scan.js    Standalone library scanner
 │   └── public/          Static web client
 ├── android/             Kotlin Android app
